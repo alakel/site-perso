@@ -1,0 +1,13 @@
+/public/
+/resources/_gen/
+/.hugo_build.lock
+node_modules/
+/_prive/
+/_archive/
+.DS_Store
+Icon
+Icon[[:cntrl:]]
+# Obsidian vault settings (vault opened on the site folder) and Python bytecode
+.obsidian/
+__pycache__/
+/_interne/

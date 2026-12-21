@@ -1,0 +1,10 @@
+{{- /* Research lines of a page as a short label: "Axe 2", "Axes 1, 3", or "". */ -}}
+{{- $numeros := slice }}
+{{- with site.GetPage "/recherches" }}
+  {{- range $i, $axe := partial "ordre.html" (dict "page" . "pages" .Sections) }}
+    {{- if in ($.Params.axes | default slice) (path.Base $axe.Path) }}{{ $numeros = $numeros | append (string (add $i 1)) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- $r := "" }}
+{{- with $numeros }}{{ $r = printf "%s %s" (i18n "axe" (len .)) (delimit . ", ") }}{{ end }}
+{{- return $r }}

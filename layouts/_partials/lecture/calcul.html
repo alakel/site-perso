@@ -1,0 +1,18 @@
+{{- /* Pages whose content is computed from the others: the glossary (concepts of the three lines)
+       and the list of research outputs, by nature. Returns a slice of dict titre, url, pages. */ -}}
+{{- $groupes := slice }}
+{{- if in (slice "/recherches/ressources/lexique" "/auteur/cv/produits") .Path }}{{ with site.GetPage "/recherches" }}
+  {{- $axes := partial "ordre.html" (dict "page" . "pages" .Sections) }}
+  {{- if eq $.Path "/recherches/ressources/lexique" }}
+    {{- range $axes }}
+      {{- with .GetPage "concepts" }}{{ $groupes = $groupes | append (dict "titre" .Parent.LinkTitle "url" .RelPermalink "pages" (sort .RegularPages "LinkTitle")) }}{{ end }}
+    {{- end }}
+  {{- else }}
+    {{- range slice "ouvrage" "publication" "communication" "logiciel" "donnees" "carte" "projet" }}
+      {{- $dates := slice }}{{ range partial "productions.html" (slice .) }}{{ $dates = $dates | append (dict "k" (partial "cle-date.html" .) "p" .) }}{{ end }}
+      {{- $pages := slice }}{{ range sort $dates "k" "desc" }}{{ $pages = $pages | append .p }}{{ end }}
+      {{- if $pages }}{{ $groupes = $groupes | append (dict "titre" (i18n (printf "groupe-%s" .)) "pages" $pages) }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}{{ end }}
+{{- return $groupes }}

@@ -1,0 +1,23 @@
+{{- /* Hugo's own hook (it steps aside as soon as a project has one), plus two rules: a PDF opens in a
+       new tab and says its format and size, an address outside the site gets rel="noopener". */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := $u.String -}}
+{{- $fichier := false -}}
+{{- if strings.HasPrefix .Destination "#" -}}
+  {{- $href = printf "%s#%s" .PageInner.RelPermalink $u.EscapedFragment -}}
+{{- else if and $href (not $u.Host) (not $u.IsAbs) -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- $cible := or (.PageInner.GetPage $path) (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+  {{- with $cible -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+    {{- with $u.EscapedFragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+    {{- $fichier = . -}}
+  {{- end -}}
+{{- else if and $u.IsAbs (not (in (slice "javascript" "vbscript" "file" "data") $u.Scheme)) -}}
+  {{- $href = $href | safeURL -}}
+{{- end -}}
+{{- $pdf := strings.HasSuffix (lower $u.Path) ".pdf" -}}
+{{- $externe := and $u.Host (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $pdf }} target="_blank"{{ end }}{{ if or $pdf $externe }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- if $pdf }} (PDF{{ with $fichier }}, {{ partial "lecture/poids.html" (len .Content) }}{{ end }}&nbsp;<span aria-hidden="true">↗</span><span class="sr">, {{ i18n "nouvelOnglet" }}</span>){{ end -}}

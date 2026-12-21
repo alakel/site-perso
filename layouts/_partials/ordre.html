@@ -1,0 +1,13 @@
+{{- /* Pages of a section in the order of data/nomenclature/ordre.yaml, then by path.
+       Context: dict with page (the section) and pages. Returns a slice of pages. */ -}}
+{{- $ordres := hugo.Data.nomenclature.ordre | default dict }}
+{{- $cle := strings.TrimPrefix "/" .page.Path }}
+{{- if partial "est-axe.html" .page }}{{ $cle = "axe" }}{{ end }}
+{{- $pages := sort .pages "Path" }}
+{{- $resultat := slice }}
+{{- with index $ordres $cle }}
+  {{- range $nom := . }}{{ range $pages }}{{ if eq (path.Base .Path) $nom }}{{ $resultat = $resultat | append . }}{{ end }}{{ end }}{{ end }}
+  {{- $pages = $pages | complement $resultat }}
+{{- end }}
+{{- range $pages }}{{ $resultat = $resultat | append . }}{{ end }}
+{{- return $resultat }}

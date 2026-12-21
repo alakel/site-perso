@@ -1,0 +1,33 @@
+{{- /* A standalone image becomes a numbered figure. The title, when given, is the caption;
+       otherwise the description is, and the alt text is left empty to avoid reading it twice. */ -}}
+{{- $src := .Destination }}
+{{- $dim := "" | safeHTMLAttr }}
+{{- $u := urls.Parse .Destination }}
+{{- if not (or $u.IsAbs $u.Host (strings.HasPrefix $u.Path "/")) }}
+  {{- $rel := strings.TrimPrefix "./" $u.Path }}
+  {{- with .PageInner.Resources.Get $rel }}{{ $src = .RelPermalink }}
+    {{- /* The space is kept before the image loads: the text does not jump, anchors stay right. */}}
+    {{- if reflect.IsImageResourceWithMeta . }}{{ $dim = printf `width="%d" height="%d"` .Width .Height | safeHTMLAttr }}{{ end }}
+  {{- else }}
+    {{- /* A bare file name: the image sits in static/img/, shared by all pages. The same link
+           reads in Obsidian (vault opened on the site folder) and here. Names are unique. */}}
+    {{- if and $rel (eq $rel (path.Base $rel)) (os.FileExists (printf "static/img/%s" $rel)) }}
+      {{- $src = printf "/img/%s" $rel }}
+      {{- if in (slice ".png" ".jpg" ".jpeg" ".gif" ".webp" ".avif") (lower (path.Ext $rel)) }}
+        {{- with images.Config (printf "/static/img/%s" $rel) }}{{ $dim = printf `width="%d" height="%d"` .Width .Height | safeHTMLAttr }}{{ end }}
+      {{- end }}
+    {{- else }}{{ errorf "%s: image %q not found in the page folder nor in static/img/ (in a folder without a French version, name it x.en.png)" $.PageInner.File.Path $.Destination }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- if not (or .PlainText .Title) }}{{ warnf "%s: image %q has no description" .PageInner.File.Path .Destination }}{{ end }}
+{{- if .IsBlock -}}
+<figure class="figure grille-9">
+  <figcaption>
+    <span class="figure-num label">Figure</span>
+    <span class="legende">{{ with .Title }}{{ . }}{{ else }}{{ .Text }}{{ end }}</span>
+  </figcaption>
+  <img src="{{ $src | safeURL }}" alt="{{ if .Title }}{{ .PlainText }}{{ end }}" {{ $dim }} loading="lazy">
+</figure>
+{{- else -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $dim }} loading="lazy">
+{{- end -}}

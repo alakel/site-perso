@@ -1,0 +1,57 @@
+{{- /* Podcast: native player without the script, the deck's own controls with it.
+       params.media: source (page resource or address), duree, onde (peaks of the episode, numbers
+       from 0 to 1, about 120 of them; without them the track is hatched, never an invented wave). */ -}}
+{{- $m := .Params.media }}
+{{- $source := $m.source | default "" }}
+{{- with $source }}{{ with $.Resources.Get . }}{{ $source = .RelPermalink }}{{ end }}{{ end }}
+{{- $chapitres := partial "media/chapitres.html" . }}
+{{- $heures := false }}{{ range $chapitres }}{{ if ge (strings.Count ":" .tc) 2 }}{{ $heures = true }}{{ end }}{{ end }}
+{{- $trace := slice }}
+{{- with $m.onde }}
+  {{- $pas := div 960.0 (len .) }}
+  {{- range $i, $c := . }}
+    {{- if or (lt $c 0) (gt $c 1) }}{{ errorf "%s: params.media.onde: %v is not between 0 and 1" $.File.Path $c }}{{ end }}
+    {{- $demi := math.Max 1 (mul 48.0 $c) }}
+    {{- $trace = $trace | append (printf "M%.1f %.1fV%.1f" (mul $pas (add $i 0.5)) (sub 60 $demi) (add 60 $demi)) }}
+  {{- end }}
+{{- end }}
+<figure class="media" data-media="audio">
+  <audio src="{{ $source }}" preload="none" controls data-audio></audio>
+  <div class="media-tete grille-9">
+    <div class="media-principal">
+      <p class="media-temps" data-temps>00:00:00</p>
+      <div class="media-onde-cadre">
+        {{- with $trace }}
+        <svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="{{ delimit . " " }}"></path></svg>
+        {{- else }}
+        <span class="media-onde-piste" aria-hidden="true"></span>
+        {{- end }}
+        <input class="media-onde" type="range" min="0" max="{{ with $m.duree }}{{ partial "media/secondes.html" . }}{{ else }}1{{ end }}" value="0" step="1" aria-label="{{ i18n "position" }}" data-position disabled>
+      </div>
+    </div>
+    {{- with $chapitres }}
+    <ol class="media-liste{{ if $heures }} media-liste--heures{{ end }}" aria-label="{{ i18n "chapitres" }}">
+      {{- range . }}
+      <li><button type="button" disabled data-tc="{{ .secondes }}" data-chapitre><span class="label">{{ .tc }}</span><span>{{ .titre }}</span></button></li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </div>
+  <div class="media-barre grille-9 label">
+    <span class="media-gauche">{{ with $m.duree }}{{ i18n "duree" }} {{ . }}{{ end }}</span>
+    <div class="media-centre" data-commandes hidden>
+      <button type="button" class="label" data-saut="-15">−15 s</button>
+      <button type="button" class="lecture-bouton label" data-lire data-pause="{{ i18n "pause" }}" data-lecture="{{ i18n "lireMedia" }}">{{ partial "media/bouton.html" $ }}<span>{{ i18n "lireMedia" }}</span></button>
+      <button type="button" class="label" data-saut="30">+30 s</button>
+      <button type="button" class="label" data-vitesse data-prefixe="{{ i18n "vitesse" }}">{{ i18n "vitesse" }} {{ lang.FormatNumber 1 1 }}×</button>
+    </div>
+    <div class="media-droite">
+      {{- with $source }}
+      <a href="{{ . }}" target="_blank" rel="noopener">{{ path.Ext . | strings.TrimPrefix "." | default "audio" | upper }} <span aria-hidden="true">↗</span><span class="sr">, {{ i18n "nouvelOnglet" }}</span></a>
+      {{- end }}
+      {{- with .CurrentSection.OutputFormats.Get "rss" }}
+      <a href="{{ .RelPermalink }}">{{ i18n "fluxRss" }}</a>
+      {{- end }}
+    </div>
+  </div>
+</figure>

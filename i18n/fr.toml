@@ -1,0 +1,289 @@
+# Interface labels.
+evitement = "Aller au contenu"
+navPrincipale = "Navigation principale"
+navParties = "Parties de l’accueil"
+navRubrique = "Parties de la rubrique"
+filAriane = "Fil d’Ariane"
+chemin = "Chemin"
+niveauSuperieur = "Niveau supérieur"
+memeNiveau = "Au même niveau"
+dansRubrique = "Dans cette rubrique"
+voletsPortrait = "Volets du portrait"
+vue = "Vue"
+accueil = "Accueil"
+clair = "Clair"
+sombre = "Sombre"
+inverser = "Clair / sombre : inverser le fond"
+precedent = "Précédent"
+suivant = "Suivant"
+etapePrecedente = "Étape précédente"
+etapeSuivante = "Étape suivante"
+sousMenus = "Sous-menus de la partie en cours"
+presentation = "Présentation"
+rubrique = "Rubrique"
+ouvrirRubrique = "Ouvrir la rubrique"
+aucuneEntree = "Aucune page pour l’instant."
+memeRubrique = "Dans la même rubrique"
+page = "Page"
+section = "Section"
+chapitre = "Chapitre"
+tableau = "Tableau"
+sommaire = "Sommaire"
+texteAVenir = "Texte à venir."
+auteur = "Auteur"
+publie = "Publié"
+lecture = "Lecture"
+depot = "Dépôt"
+doi = "DOI"
+documents = "Documents"
+lire = "Lire"
+telecharger = "Télécharger"
+nouvelOnglet = "s’ouvre dans un nouvel onglet"
+versionAuteur = "Version auteur"
+versionEditeur = "Version de l’éditeur"
+ko = "Ko"
+mo = "Mo"
+lireMedia = "Lecture"
+pause = "Pause"
+video = "Vidéo"
+ecouter = "Écouter"
+duree = "Durée"
+pleinEcran = "Plein écran"
+position = "Position dans l’épisode"
+chapitres = "Chapitres"
+vitesse = "Vitesse"
+diapositive = "Diapositive"
+diapositives = "Diapositives"
+diapoPrecedente = "Diapositive précédente"
+diapoSuivante = "Diapositive suivante"
+suivreTexte = "Suivre le texte"
+pdfDiaporama = "PDF du diaporama"
+
+# Teaching components (shortcodes etapes, verification, quiz, graphique).
+faitesLePoint = "Faites le point"
+quizJuste = "Juste."
+quizFaux = "Non."
+voirDonnees = "Voir les données"
+graphiqueSource = "Source"
+
+[minutes]
+one = "{{ .Count }} minute"
+other = "{{ .Count }} minutes"
+
+[axe]
+one = "Axe"
+other = "Axes"
+
+[entrees]
+one = "{{ .Count }} entrée"
+other = "{{ .Count }} entrées"
+
+[modules]
+other = "Modules"
+[fiches]
+other = "Fiches"
+[fiche]
+other = "Fiche"
+[texte]
+other = "Texte"
+[podcast]
+other = "Podcast"
+[diaporama]
+other = "Diaporama"
+[sansDate]
+other = "Sans date"
+[type]
+other = "Type"
+[date]
+other = "Date"
+[annee]
+other = "Année"
+[enseigne]
+other = "Enseigné en"
+[reperes]
+other = "Repères"
+[productions]
+other = "Productions"
+[chronologie]
+other = "Chronologie"
+[methodesEnseignees]
+other = "Méthodes enseignées"
+[bloc-nourrit]
+other = "Ce qui nourrit l’axe"
+[bloc-outille]
+other = "Ce qui l’outille"
+[bloc-produit]
+other = "Ce qu’il produit"
+[bloc-transmet]
+other = "Ce qui le transmet"
+[rechercher]
+other = "Rechercher"
+[rechercheLegende]
+other = "Dans les titres de toutes les pages."
+[rechercheChamp]
+other = "Titre, auteur, notion"
+[rechercheSansScript]
+other = "La recherche demande JavaScript. Les cinq parties restent accessibles par le menu."
+[rechercheRien]
+other = "Aucune page ne correspond."
+[toutLeSite]
+other = "Tout le site"
+[tousLesAxes]
+other = "Tous les axes"
+[erreur404]
+other = "Cette page n’existe pas"
+[erreur404Texte]
+other = "Elle a pu être déplacée. Le menu et la recherche mènent à toutes les autres."
+[retourAccueil]
+other = "Revenir à l’accueil"
+[niveau-L3]
+other = "Licence 3"
+[niveau-M1]
+other = "Master 1"
+[niveau-M2]
+other = "Master 2"
+[niveau-M]
+other = "Master"
+[niveau-ED]
+other = "École doctorale"
+[groupe-ouvrage]
+other = "Ouvrages"
+[groupe-publication]
+other = "Publications"
+[groupe-communication]
+other = "Communications"
+[groupe-logiciel]
+other = "Logiciels"
+[groupe-donnees]
+other = "Jeux de données"
+[groupe-carte]
+other = "Cartes"
+[groupe-projet]
+other = "Projets"
+[nature-portrait]
+other = "Portrait"
+[nature-parcours]
+other = "Parcours"
+[nature-cv]
+other = "Curriculum vitae"
+[nature-auteur]
+other = "Auteur"
+[nature-notion]
+other = "Notion"
+[nature-lecture]
+other = "Fiche de lecture"
+[nature-epistemologie]
+other = "Épistémologie"
+[nature-famille]
+other = "Famille de modules"
+[nature-module]
+other = "Module"
+[nature-seance]
+other = "Séance"
+[nature-fiche-methode]
+other = "Fiche de méthode"
+[nature-fiche-technologie]
+other = "Fiche de technologie"
+[nature-fiche-outil]
+other = "Fiche d’outil"
+[nature-axe]
+other = "Axe de recherche"
+[nature-publication]
+other = "Publication"
+[nature-ouvrage]
+other = "Ouvrage"
+[nature-communication]
+other = "Communication"
+[nature-projet]
+other = "Projet"
+[nature-logiciel]
+other = "Logiciel"
+[nature-donnees]
+other = "Données"
+[nature-carte]
+other = "Carte"
+[nature-concept]
+other = "Concept"
+[nature-note]
+other = "Note de recherche"
+[nature-bibliographie]
+other = "Bibliographie"
+[nature-entretien]
+other = "Entretien"
+[nature-cours]
+other = "Cours"
+[nature-conference]
+other = "Conférence publique"
+[nature-presse]
+other = "Presse"
+[nature-media]
+other = "Média"
+[nature-tribune]
+other = "Tribune"
+[nature-index]
+other = "Rubrique"
+[citer]
+other = "Citer en APA 7"
+[transcription]
+other = "Transcription"
+[sousTitres]
+other = "Sous-titres"
+[fluxRss]
+other = "Flux RSS"
+[invite]
+other = "Invité ou invitée"
+[avecInvite]
+other = "avec {{ . }}"
+[cadre]
+other = "Cadre"
+[transcriptionRelue]
+other = "Transcription relue"
+[pagesDocument]
+other = "{{ .Count }} p."
+[sansDateApa]
+other = "s. d."
+[dateApa]
+other = "2006, 2 January"
+[document-diaporama]
+other = "Diaporama"
+[document-version-auteur]
+other = "Version auteur"
+[document-version-editeur]
+other = "Version de l’éditeur"
+[document-transcription]
+other = "Transcription"
+[document-donnees]
+other = "Code et données"
+[nombreDiapositives]
+one = "{{ .Count }} diapositive"
+other = "{{ .Count }} diapositives"
+[references]
+other = "Références"
+[depuis]
+other = "Depuis {{ .tc }}."
+[diapositivesPlage]
+other = "Diapositives {{ .debut }} à {{ .fin }}"
+[sansAnnee]
+other = "s. d."
+[dans]
+other = "Dans"
+[directeur]
+other = "dir."
+[edition]
+other = "{{ .n }} éd."
+[volume]
+other = "vol."
+[version]
+other = "version"
+[genre-thesis]
+other = "Thèse"
+[genre-speech]
+other = "Communication"
+[genre-software]
+other = "Logiciel"
+[genre-dataset]
+other = "Jeu de données"
+[genre-motion_picture]
+other = "Vidéo"
+[rechercheEchec]
+other = "L’index n’a pas pu être chargé. Rechargez la page."

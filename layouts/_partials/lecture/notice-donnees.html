@@ -1,0 +1,33 @@
+{{- /* What is known of a page besides its text: nature, year, section, research lines, levels,
+       repositories. Context: the page. Returns a slice of dict terme and valeurs (slice of dict
+       libelle, url, externe). */ -}}
+{{- $p := . }}
+{{- $n := slice }}
+{{- /* Path and functions: the facts already written for the portrait of the home page. */}}
+{{- with index (hugo.Data.accueil | default dict) site.Language.Lang }}
+  {{- if eq $p.Path "/auteur/profil/parcours" }}{{ range .portrait.parcours.etapes }}{{ $n = $n | append (dict "terme" .annee "valeurs" (slice (dict "libelle" (.texte | safeHTML)))) }}{{ end }}{{ end }}
+  {{- if eq $p.Path "/auteur/profil/fonctions" }}{{ range .portrait.fonctions.lignes }}{{ $n = $n | append (dict "terme" .intitule "valeurs" (slice (dict "libelle" (.texte | safeHTML)))) }}{{ end }}{{ end }}
+{{- end }}
+{{- if not $n }}
+{{- with partial "nature.html" . }}
+  {{- $v := slice (dict "libelle" .) }}
+  {{- $n = $n | append (dict "terme" (i18n "type") "valeurs" $v) }}
+{{- end }}
+{{- if not .Date.IsZero }}{{ $n = $n | append (dict "terme" (i18n "date") "valeurs" (slice (dict "libelle" (.Date | time.Format ":date_long")))) }}
+{{- else if in (slice "recherches" "transmission") .Section }}{{ $a := partial "annee.html" . }}{{ with findRE `(?:19|20)\d\d-(?:19|20)\d\d` (path.Base .Path) 1 }}{{ $a = index . 0 }}{{ end }}{{ with $a }}{{ $n = $n | append (dict "terme" (i18n "annee") "valeurs" (slice (dict "libelle" .))) }}{{ end }}{{ end }}
+{{- with .Parent }}{{ if not .IsHome }}
+  {{- $n = $n | append (dict "terme" (i18n "rubrique") "valeurs" (slice (dict "libelle" (partial "court.html" .) "url" .RelPermalink))) }}
+{{- end }}{{ end }}
+{{- $axes := slice }}
+{{- range .Params.axes }}{{ with site.GetPage (printf "/recherches/%s" .) }}{{ $axes = $axes | append (dict "libelle" .LinkTitle "url" .RelPermalink) }}{{ end }}{{ end }}
+{{- with $axes }}{{ $n = $n | append (dict "terme" (i18n "axe" (len .)) "valeurs" .) }}{{ end }}
+{{- with .Params.enseigne }}
+  {{- $v := slice }}{{ range . }}{{ $v = $v | append (dict "libelle" (i18n (printf "niveau-%s" .) | default .)) }}{{ end }}
+  {{- $n = $n | append (dict "terme" (i18n "enseigne") "valeurs" $v) }}
+{{- end }}
+{{- $depots := slice }}
+{{- with .Params.hal }}{{ $depots = $depots | append (dict "libelle" (printf "HAL %s" .) "url" (printf "https://hal.science/%s" .) "externe" true) }}{{ end }}
+{{- with .Params.doi }}{{ $depots = $depots | append (dict "libelle" (printf "DOI %s" .) "url" (printf "https://doi.org/%s" .) "externe" true) }}{{ end }}
+{{- with $depots }}{{ $n = $n | append (dict "terme" (i18n "depot") "valeurs" .) }}{{ end }}
+{{- end }}
+{{- return $n }}

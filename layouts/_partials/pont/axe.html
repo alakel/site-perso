@@ -1,0 +1,48 @@
+{{- /* Four blocks of a research line (F2): what feeds it, what equips it, what it produces, what
+       passes it on. Context: the page of the line. Returns a slice of dict nom, role, groupes (slice
+       of dict titre, url, pages), total. */ -}}
+{{- $axe := . }}
+{{- $cle := path.Base .Path }}
+{{- $blocs := slice }}
+{{- $roles := dict "savoirs" "nourrit" "savoir-faire" "outille" "recherches" "produit" "transmission" "transmet" }}
+{{- range $section := slice "savoirs" "savoir-faire" "recherches" "transmission" }}{{ if site.GetPage (printf "/%s" $section) }}
+  {{- $groupes := slice }}
+  {{- $total := 0 }}
+  {{- if eq $section "recherches" }}
+    {{- $seules := slice }}
+    {{- range partial "ordre.html" (dict "page" $axe "pages" $axe.Pages) }}
+      {{- if .IsSection }}
+        {{- $pages := slice }}{{ range (partial "pont/liste.html" (dict "page" . "pages" (partial "ordre.html" (dict "page" . "pages" .Pages)))).lignes }}{{ $pages = $pages | append .page }}{{ end }}
+        {{- $groupes = $groupes | append (dict "titre" .LinkTitle "url" .RelPermalink "pages" $pages) }}
+        {{- $total = add $total (len $pages) }}
+      {{- else }}{{ $seules = $seules | append . }}{{ $total = add $total 1 }}{{ end }}
+    {{- end }}
+    {{- /* Pages outside a sub-section: outputs go by nature (English pages have no sub-sections), the
+           others are the landmarks of the line. */}}
+    {{- $reperes := slice }}{{ $types := slice }}
+    {{- range $seules }}
+      {{- if i18n (printf "groupe-%s" .Params.nature) }}{{ $types = $types | append .Params.nature }}{{ else }}{{ $reperes = $reperes | append . }}{{ end }}
+    {{- end }}
+    {{- range $t := $types | uniq }}
+      {{- $pages := slice }}{{ range (partial "pont/liste.html" (dict "page" $axe "pages" (where $seules "Params.nature" $t))).lignes }}{{ $pages = $pages | append .page }}{{ end }}
+      {{- $groupes = $groupes | append (dict "titre" (i18n (printf "groupe-%s" $t)) "pages" $pages) }}
+    {{- end }}
+    {{- with $reperes }}{{ $groupes = slice (dict "titre" (i18n "reperes") "pages" .) | append $groupes }}{{ end }}
+  {{- else }}
+    {{- with site.GetPage (printf "/%s" $section) }}
+    {{- range partial "ordre.html" (dict "page" . "pages" .Sections) }}
+      {{- /* Sessions follow their module: listing them here would drown the line. */}}
+      {{- $pages := slice }}
+      {{- range partial "ordre.html" (dict "page" . "pages" .Pages) }}
+        {{- if in (.Params.axes | default slice) $cle }}{{ $pages = $pages | append . }}{{ end }}
+      {{- end }}
+      {{- $total = add $total (len $pages) }}
+      {{- if eq $section "transmission" }}
+        {{- $r := slice }}{{ range (partial "pont/liste.html" (dict "page" . "pages" $pages)).lignes }}{{ $r = $r | append .page }}{{ end }}{{ $pages = $r }}
+      {{- end }}
+      {{- if $pages }}{{ $groupes = $groupes | append (dict "titre" .LinkTitle "url" .RelPermalink "pages" $pages) }}{{ end }}
+    {{- end }}{{ end }}
+  {{- end }}
+  {{- $blocs = $blocs | append (dict "section" $section "role" (i18n (printf "bloc-%s" (index $roles $section))) "groupes" $groupes "total" $total) }}
+{{- end }}{{ end }}
+{{- return $blocs }}

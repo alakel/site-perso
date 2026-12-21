@@ -1,0 +1,5 @@
+{{- /* Sorting key of a dated page: the finest of its date and of the date in its file name. */ -}}
+{{- $k := partial "annee.html" . }}
+{{- with findRE `^(?:19|20)\d\d-(?:0[1-9]|1[0-2])(?:-\d\d)?` (path.Base .Path) 1 }}{{ $k = index . 0 }}
+{{- else }}{{ if not (or .IsSection .Date.IsZero) }}{{ $k = .Date.Format "2006-01-02" }}{{ end }}{{ end }}
+{{- return $k }}

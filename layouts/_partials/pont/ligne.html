@@ -1,0 +1,6 @@
+{{- /* One row: code, title, format, levels of study and research lines; a plain link to the page.
+       Context: dict with page, code, etape (index of its step, or -1), sansAxe (bool). */ -}}
+{{- $p := .page }}
+{{- $axes := "" }}{{ if not .sansAxe }}{{ $axes = partial "axes-codes.html" $p }}{{ end }}
+{{- $niveaux := slice }}{{ range $p.Params.enseigne }}{{ $niveaux = $niveaux | append (i18n (printf "niveau-%s" .) | default .) }}{{ end }}
+<li{{ if ge .etape 0 }} data-ligne="{{ .etape }}"{{ end }}><a class="ligne" href="{{ $p.RelPermalink }}"><span class="ligne-code label">{{ .code }}<span class="point" aria-hidden="true"></span></span><span class="ligne-titre">{{ partial "lecture/insecables.html" $p.LinkTitle }}</span><span class="ligne-type label">{{ partial "format.html" $p }}{{ with $niveaux }} · {{ delimit . ", " }}{{ end }}{{ with $axes }} · {{ . }}{{ end }}</span></a></li>

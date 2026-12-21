@@ -1,0 +1,59 @@
+{{- /* Documents of a page (F6), then its APA 7 reference.
+       Order: author version on HAL (params.hal), params.documents as listed, the PDF files of the
+       page that are not listed, publisher version (params.doi).
+       params.documents: slice of titre, type, pages, and one of fichier (page resource), url, hal, doi. */ -}}
+{{- $page := . }}
+{{- $entrees := slice }}
+{{- $vus := slice }}
+{{- $liste := .Params.documents | default slice }}
+{{- range $liste }}{{ $vus = $vus | append .fichier .hal .doi }}{{ end }}
+{{- with .Params.hal }}{{ if not (in $vus .) }}{{ $liste = slice (dict "type" "version-auteur" "hal" .) | append $liste }}{{ end }}{{ end }}
+{{- range .Resources.Match "**.pdf" }}{{ if not (in $vus .Name) }}
+  {{- /* Without a title in "resources", Hugo gives the path: show a readable file name instead. */}}
+  {{- $liste = $liste | append (dict "titre" (cond (eq .Title .Name) (path.BaseName .Name | humanize) .Title) "fichier" .Name "pages" .Params.pages) }}
+{{- end }}{{ end }}
+{{- with .Params.doi }}{{ if not (in $vus .) }}{{ $liste = $liste | append (dict "type" "version-editeur" "doi" .) }}{{ end }}{{ end }}
+
+{{- range $liste }}
+  {{- $type := "" }}{{ with .type }}{{ $type = i18n (printf "document-%s" .) | default (humanize .) }}{{ end }}
+  {{- $infos := slice }}
+  {{- if and .titre $type }}{{ $infos = $infos | append $type }}{{ end }}
+  {{- $url := "" }}{{ $pdf := false }}{{ $poids := "" }}
+  {{- if .fichier }}
+    {{- with $page.Resources.Get .fichier }}{{ $url = .RelPermalink }}{{ $pdf = true }}{{ $poids = partial "lecture/poids.html" (len .Content) }}
+    {{- else }}{{ errorf "%s: params.documents: file %q not found in the page folder" $page.File.Path .fichier }}{{ end }}
+    {{- $infos = $infos | append "PDF" }}
+  {{- else if .hal }}{{ $url = printf "https://hal.science/%s" .hal }}{{ $infos = $infos | append (cond (strings.HasPrefix .hal "hal") .hal (printf "HAL %s" .hal)) }}
+  {{- else if .doi }}{{ $url = printf "https://doi.org/%s" .doi }}{{ $infos = $infos | append (cond (strings.Contains .doi "/zenodo.") "Zenodo" "DOI") .doi }}
+  {{- else if .url }}{{ $url = .url }}{{ $pdf = strings.HasSuffix (lower .url) ".pdf" }}{{ $infos = $infos | append (cond $pdf "PDF" (urls.Parse .url).Host) }}
+  {{- else }}{{ errorf "%s: params.documents: %q needs fichier, url, hal or doi" $page.File.Path .titre }}{{ end }}
+  {{- with .pages }}{{ $infos = $infos | append (i18n "pagesDocument" (int .)) }}{{ end }}
+  {{- with $poids }}{{ $infos = $infos | append . }}{{ end }}
+  {{- $entrees = $entrees | append (dict "titre" (.titre | default $type) "url" $url "pdf" $pdf "infos" (delimit $infos " · ")) }}
+{{- end }}
+
+{{- if or $entrees .Content }}
+<section class="documents" aria-labelledby="titre-documents">
+  <h2 class="label" id="titre-documents">{{ i18n "documents" }}</h2>
+  {{- with $entrees }}
+  <ul>
+    {{- range . }}
+    <li>
+      {{- /* On a PDF, "Lire" is the same link: only one of them is a keyboard stop. */}}
+      <a class="document" href="{{ .url }}" target="_blank" rel="noopener"{{ if .pdf }} tabindex="-1"{{ end }}><span>{{ .titre }}</span><span class="label">{{ .infos }}&nbsp;<span aria-hidden="true">↗</span><span class="sr">, {{ i18n "nouvelOnglet" }}</span></span></a>
+      {{- if .pdf }}
+      <span class="document-actions label"><a href="{{ .url }}" target="_blank" rel="noopener">{{ i18n "lire" }}<span class="sr"> {{ .titre }}, {{ i18n "nouvelOnglet" }}</span></a><a href="{{ .url }}" download>{{ i18n "telecharger" }}<span class="sr"> {{ .titre }}</span></a></span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- if .Content }}
+  <details class="citer">
+    <summary class="lien-point label"><span class="point" aria-hidden="true"></span>{{ i18n "citer" }}</summary>
+    {{- /* params.reference (Markdown) when the page stands for a publication; otherwise the web page itself. */}}
+    <p class="legende">{{ with .Params.reference }}{{ $page.RenderString . }}{{ else }}{{ replaceRE `^(\pL)\S*\s+(.+)$` "$2, $1." site.Params.auteur }} ({{ if .Date.IsZero }}{{ i18n "sansDateApa" }}{{ else }}{{ .Date | time.Format (i18n "dateApa") }}{{ end }}). <i>{{ .Title }}</i>{{ if not (findRE `[.?!…]$` .Title) }}.{{ end }} {{ .Permalink }}{{ end }}</p>
+  </details>
+  {{- end }}
+</section>
+{{- end }}

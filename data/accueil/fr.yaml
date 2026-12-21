@@ -1,0 +1,61 @@
+# Home page copy (layouts/home.html). The five parts follow the main menu, in its order.
+# Portrait copy comes from the design mockup of December 2026; the other hooks come from
+# the role of each part in the site plan. All of it is to be reviewed by Amar.
+# Bracketed text marks facts still to write. Fields may carry inline HTML (superscripts):
+# the file is trusted repository content.
+
+# One entry per main-menu section, keyed by its folder name under content/.
+# accroche: line under the title of the cell.
+# surtitre, titre, texte: optional; titre and texte default to the section title and description.
+parties:
+  auteur:
+    accroche: "Qui parle, et depuis où."
+  savoirs:
+    accroche: "Auteurs, notions, lectures."
+    surtitre: "Base de connaissances"
+  savoir-faire:
+    accroche: "Modules, séances et fiches."
+    surtitre: "Méthodologie"
+  recherches:
+    accroche: "Le programme de recherche et ses trois axes."
+    surtitre: "Programme de recherche"
+    titre: "Une herméneutique computationnelle des corpus discursifs numériques massifs"
+    texte: "Une pragmatique non normative de la constitution des sujets dans l’espace public, adossée à la science des réseaux."
+  transmission:
+    accroche: "Cours, conférences, presse, médias."
+    surtitre: "Diffusion"
+
+# Panel of the "auteur" part: identity, statement, three layers (photo, path, functions), giant word.
+portrait:
+  rail: ["Portrait", "Parcours", "Fonctions"]
+  geant: "Lakel"
+  identite:
+    - "Maître de conférences HDR en sciences de l’information et de la communication."
+    - "Université Bordeaux Montaigne. MICA, équipe E3D. Directeur de l’IRASHS."
+  devise: ["Lire les discours.", "Mesurer les réseaux."]
+  vers_programme: "Lire le programme"
+  # Path of a black-and-white portrait under static/ (for example img/portrait.jpg); empty shows the placeholder.
+  photo: ""
+  photo_alt: "Portrait d’Amar Lakel"
+  photo_vide: "Portrait, noir et blanc"
+  parcours:
+    etapes:
+      - annee: "2026"
+        texte: "Habilitation à diriger des recherches, soutenue en janvier."
+      - annee: "[Année]"
+        texte: "[Poste, établissement]"
+      - annee: "[Année]"
+        texte: "[Doctorat, discipline, établissement]"
+    lien: "Le parcours complet"
+  fonctions:
+    lignes:
+      - intitule: "Poste"
+        texte: "Maître de conférences HDR, 71<sup>e</sup> section, Université Bordeaux Montaigne."
+      - intitule: "Laboratoire"
+        texte: "MICA, équipe E3D."
+      - intitule: "Direction"
+        texte: "IRASHS."
+      - intitule: "[Autre]"
+        texte: "[Responsabilités éditoriales et scientifiques, à compléter]"
+    lien: "Toutes les fonctions"
+  cv: "CV"

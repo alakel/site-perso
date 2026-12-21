@@ -1,0 +1,2 @@
+{{- /* Formulas, rendered at build time as MathML: no style sheet, no script. */ -}}
+{{- transform.ToMath .Inner (dict "displayMode" (eq .Type "block") "output" "mathml") -}}

@@ -1,0 +1,33 @@
+{{- /* Entries cited by a page, from data/publications.json (CSL-JSON exported from Zotero).
+       Context: dict with page and cles. Returns dict appels (key to "Nom, année") and liste (HTML). */ -}}
+{{- $page := .page }}
+{{- $entrees := slice }}
+{{- range $cle := .cles }}
+  {{- $ref := false }}
+  {{- with hugo.Data.publications }}
+    {{- range first 1 (where . "citation-key" $cle) }}{{ $ref = . }}{{ end }}
+    {{- if not $ref }}{{ range first 1 (where . "id" $cle) }}{{ $ref = . }}{{ end }}{{ end }}
+  {{- end }}
+  {{- if $ref }}
+    {{- $entrees = $entrees | append (merge (partial "lecture/apa.html" (dict "ref" $ref)) (dict "cle" $cle "ref" $ref)) }}
+  {{- else }}
+    {{- errorf "%s: unknown citation key %q in data/publications.json" $page.File.Path $cle }}
+  {{- end }}
+{{- end }}
+
+{{- /* Two works that share names and year are told apart by a letter, in the order of the list. */}}
+{{- $appels := dict }}
+{{- $items := slice }}
+{{- $rangs := dict }}
+{{- range sort $entrees "tri" }}
+  {{- $e := . }}
+  {{- if gt (len (where $entrees "appel" .appel)) 1 }}
+    {{- $rang := index $rangs .appel | default 0 }}
+    {{- $rangs = merge $rangs (dict .appel (add $rang 1)) }}
+    {{- $e = partial "lecture/apa.html" (dict "ref" .ref "suffixe" (substr "abcdefghijklmnopqrstuvwxyz" $rang 1)) }}
+  {{- end }}
+  {{- $appels = merge $appels (dict .cle $e.appel) }}
+  {{- $items = $items | append (printf `<li id="ref-%s">%s</li>` .cle $e.item) }}
+{{- end }}
+{{- $liste := "" }}{{ with $items }}{{ $liste = printf "<ol>\n%s\n</ol>" (delimit . "\n") }}{{ end }}
+{{- return (dict "appels" $appels "liste" $liste) }}

@@ -1,0 +1,14 @@
+{{- /* Dated productions of the three research lines, newest first, one group per year.
+       Returns a slice of dict titre (year) and pages. */ -}}
+{{- $dates := slice }}
+{{- range partial "productions.html" (slice "publication" "ouvrage" "communication" "projet" "carte") }}
+  {{- $a := partial "annee.html" . }}{{ if $a }}{{ $dates = $dates | append (dict "a" $a "k" (partial "cle-date.html" .) "p" .) }}{{ end }}
+{{- end }}
+{{- $annees := slice }}
+{{- range sort $dates "a" "desc" }}{{ $annees = $annees | append .a }}{{ end }}
+{{- $groupes := slice }}
+{{- range $a := $annees | uniq }}
+  {{- $pages := slice }}{{ range sort (where $dates "a" $a) "k" "desc" }}{{ $pages = $pages | append .p }}{{ end }}
+  {{- $groupes = $groupes | append (dict "titre" $a "pages" $pages) }}
+{{- end }}
+{{- return $groupes }}

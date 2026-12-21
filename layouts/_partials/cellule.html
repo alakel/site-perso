@@ -1,0 +1,6 @@
+{{- /* One cell of the column of parts: a plain link to the page, one click. On the home page it also
+       stands for the window of its section ("partie", 0-based), which pont.js marks as current while
+       that window is open. Context: dict with folio, titre, accroche, url, and optional courante,
+       etat, section, partie. */ -}}
+{{- $corps := partial "cellule-corps.html" . }}
+<a class="partie" href="{{ .url }}"{{ if .courante }} aria-current="{{ .etat | default "page" }}"{{ end }}{{ if .section }} data-cellule-section{{ end }}{{ if isset . "partie" }} data-cellule-partie="{{ .partie }}" data-folio="{{ printf "%02d" .folio }}" data-libelle="{{ .titre }}"{{ end }}>{{ $corps }}</a>

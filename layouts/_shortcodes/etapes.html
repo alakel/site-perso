@@ -1,0 +1,6 @@
+{{- /* A process drawn as numbered steps. Inner: an ordered Markdown list, one item per step, each
+       item may hold a nested list. Param: titre (optional caption). No script. */ -}}
+<figure class="etapes">
+  {{- with .Get "titre" }}<figcaption class="composant-titre">{{ . | $.Page.RenderString }}</figcaption>{{ end }}
+  {{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+</figure>

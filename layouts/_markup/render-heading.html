@@ -1,0 +1,38 @@
+{{- /* Level 2 opens a numbered section: its head carries the number (CSS counter) and, for a page with
+       a media, a button to the matching moment: {tc="00:12:30"} or {diapo="4"}. data-accroche is the
+       line of its cell in the contents (lecture/sections.html). The references are an unnumbered
+       apparatus heading. There is no fourth level: it falls back to the third. The only level 1 is
+       the title of the page, already shown. */ -}}
+{{- if eq .Level 1 }}
+{{- warnf "%s: level 1 heading ignored, the title of the page is in its front matter: %q" .PageInner.File.Path .PlainText }}
+{{- else if eq .Level 2 }}
+{{- if findRE `^(?:r[eé]f[eé]rences|bibliographie)$` .Anchor }}
+<div class="tete-appareil"><h2 id="{{ .Anchor }}">{{ .Text }}</h2></div>
+{{- else }}
+{{- $type := partial "media/type.html" .PageInner }}
+{{- $tc := .Attributes.tc }}
+{{- $plage := "" }}
+{{- if eq $type "diaporama" }}{{ with .Attributes.diapo }}
+  {{- $diapo := int . }}
+  {{- range first 1 (where (partial "media/chapitres.html" $.PageInner) "debut" $diapo) }}
+    {{- $plage = printf "%s %02d" (i18n "diapositive") .debut }}
+    {{- if gt .fin .debut }}{{ $plage = i18n "diapositivesPlage" (dict "debut" (printf "%02d" .debut) "fin" (printf "%02d" .fin)) }}{{ end }}
+  {{- end }}
+{{- end }}{{ end }}
+{{- $accroche := "" }}
+{{- with $plage }}{{ $accroche = printf "%s." . }}{{ end }}
+{{- if eq $type "audio" }}{{ with $tc }}{{ $accroche = i18n "depuis" (dict "tc" .) }}{{ end }}{{ end }}
+<div class="tete-section"{{ with .Attributes.diapo }} data-diapo="{{ . }}"{{ end }}{{ with $accroche }} data-accroche="{{ . }}"{{ end }}>
+  {{- if and $type (ne $type "diaporama") }}{{ with $tc }}
+  <button type="button" class="repere lien-point label" data-tc="{{ partial "media/secondes.html" . }}" hidden><span class="point" aria-hidden="true"></span>{{ i18n (cond (eq $type "audio") "ecouter" "video") }}, {{ . }}</button>
+  {{- end }}{{ end }}
+  {{- with $plage }}
+  <button type="button" class="repere lien-point label" data-aller-diapo="{{ $.Attributes.diapo }}" hidden><span class="point" aria-hidden="true"></span>{{ . }}</button>
+  {{- end }}
+  <h2 id="{{ .Anchor }}">{{ .Text }}</h2>
+</div>
+{{- end }}
+{{- else }}
+{{- if gt .Level 3 }}{{ warnf "%s: heading level %d rendered as level 3: %q" .PageInner.File.Path .Level .PlainText }}{{ end }}
+<h3 id="{{ .Anchor }}">{{ .Text }}</h3>
+{{- end }}

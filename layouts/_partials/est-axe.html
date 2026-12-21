@@ -1,0 +1,7 @@
+{{- /* True for the three research lines: the sub-sections of /recherches named in data/axes.
+       Other sub-sections of /recherches (ressources) are plain folders. */ -}}
+{{- $r := false }}
+{{- if .IsSection }}{{ with .Parent }}{{ if eq .Path "/recherches" }}
+  {{- $r = isset hugo.Data.axes.fr (path.Base $.Path) }}
+{{- end }}{{ end }}{{ end }}
+{{- return $r }}

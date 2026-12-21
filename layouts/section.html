@@ -1,0 +1,72 @@
+{{ define "corps" }}
+  {{- /* Section deck, after the tree: the path on the
+         left, the section itself in the first window, its children on the right as plain links (one
+         click opens a child, section or page), its siblings on the rail, its parent at the foot.
+         Windows: 0 the section; then its views, opened from the first window: the four blocks of a
+         research line, the timeline of /recherches, the methods taught on /transmission/enseignements. */}}
+  {{- $s := . }}
+  {{- $nav := partial "nav/contexte.html" . }}
+  {{- $surtitre := i18n "rubrique" }}
+  {{- with .Parent }}{{ if not .IsHome }}{{ $surtitre = partial "court.html" . }}{{ end }}{{ end }}
+  {{- $premier := dict "page" . "forme" "colonnes" "surtitre" $surtitre "contenu" true }}
+  {{- $extras := slice }}
+
+  {{- if partial "est-axe.html" . }}
+    {{- $fiche := index (index hugo.Data.axes site.Language.Lang | default dict) (path.Base .Path) | default dict }}
+    {{- $colonnes := slice }}
+    {{- range $i, $b := partial "pont/axe.html" . }}
+      {{- $titre := .section | humanize }}{{ with site.GetPage (printf "/%s" .section) }}{{ $titre = .LinkTitle }}{{ end }}
+      {{- if eq .section "recherches" }}{{ $titre = i18n "productions" }}{{ end }}
+      {{- $noms := slice }}{{ $crans := slice }}
+      {{- range .groupes }}{{ $noms = $noms | append (printf (cond (eq site.Language.Lang "fr") "%s : %d" "%s: %d") .titre (len .pages)) }}{{ $crans = $crans | append .titre }}{{ end }}
+      {{- $colonnes = $colonnes | append (dict "role" .role "titre" $titre "detail" (delimit $noms ", " | default (i18n "aucuneEntree")) "partie" (add $i 1)) }}
+      {{- $legende := cond (gt .total 0) (i18n "entrees" .total) (i18n "aucuneEntree") }}
+      {{- if eq .section "recherches" }}
+        {{- /* What the line produces are its children: an index of them, not a second list, each a
+               plain link. */}}
+        {{- $index := slice }}
+        {{- range $nav.enfants }}{{ $c := .page }}
+          {{- $index = $index | append (dict "role" (cond $c.IsSection (partial "format.html" $c) (partial "nature.html" $c)) "titre" $c.LinkTitle "detail" ($c.Description | default "") "url" $c.RelPermalink) }}
+        {{- end }}
+        {{- $extras = $extras | append (dict "page" $s "forme" "colonnes" "titre" .role "surtitre" $s.LinkTitle "legende" $legende "blocs" $index) }}
+      {{- else }}
+        {{- $extras = $extras | append (dict "page" $s "forme" "groupes" "titre" .role "texte" $s.LinkTitle "legende" $legende "groupes" .groupes "sansAxe" true) }}
+      {{- end }}
+    {{- end }}
+    {{- $premier = dict "page" . "forme" "colonnes" "blocs" $colonnes "surtitre" (printf "%s %d" (i18n "axe" 1) $nav.rang) "legende" $fiche.periode "texte" (.Description | default $fiche.question) "contenu" true }}
+  {{- else }}
+    {{- $ajout := dict }}
+    {{- if eq .Path "/recherches" }}{{ $ajout = dict "titre" (i18n "chronologie") "groupes" (partial "pont/chronologie.html" .) }}{{ end }}
+    {{- if eq .Path "/transmission/enseignements" }}{{ $ajout = dict "titre" (i18n "methodesEnseignees") "groupes" (partial "pont/enseignes.html" .) }}{{ end }}
+    {{- with $ajout.groupes }}
+      {{- $total := 0 }}{{ range . }}{{ $total = add $total (len .pages) }}{{ end }}
+      {{- $premier = merge $premier (dict "blocs" (slice (dict "role" (i18n "vue") "titre" $ajout.titre "detail" (i18n "entrees" $total) "partie" 1))) }}
+      {{- $extras = $extras | append (dict "page" $s "forme" "groupes" "titre" $ajout.titre "legende" (i18n "entrees" $total) "texte" (partial "court.html" $s) "groupes" .) }}
+    {{- end }}
+    {{- if eq .Path "/auteur" }}{{ with index hugo.Data.accueil site.Language.Lang }}{{ with .portrait }}{{ $premier = dict "portrait" . }}{{ end }}{{ end }}{{ end }}
+  {{- end }}
+
+  {{- $panneaux := slice $premier | append $extras }}
+  {{- $cellules := slice }}
+  {{- range $i, $e := $nav.enfants }}
+    {{- $c := .page }}
+    {{- $accroche := $c.Description | default (cond $c.IsSection (partial "format.html" $c) (partial "nature.html" $c)) }}
+    {{- if partial "est-axe.html" $c }}{{ $accroche = printf "%s %d" (i18n "axe" 1) (add $i 1) }}{{ end }}
+    {{- $cellules = $cellules | append (dict "folio" (add $i 1) "titre" $c.LinkTitle "accroche" $accroche "url" $c.RelPermalink "groupe" .groupe) }}
+  {{- end }}
+
+  <main id="contenu" class="scene scene--arbre grille" data-pont>
+    {{ partial "nav/chemin.html" (dict "chemin" $nav.chemin) }}
+    <div class="scene-contenu">
+      {{- range $i, $o := $panneaux }}
+      {{- if .portrait }}
+      {{ partial "pont/portrait.html" (dict "p" .portrait "rang" $i "programme" -1 "volets" true) }}
+      {{- else }}
+      {{ partial "pont/panneau.html" (merge $o (dict "rang" $i "niveau" (cond (eq $i 0) 1 2))) }}
+      {{- end }}
+      {{- end }}
+    </div>
+    {{ partial "pont/parties.html" (dict "cellules" $cellules "nom" (i18n "dansRubrique") "nav" "enfants") }}
+  </main>
+  {{ partial "nav/rail.html" (merge $nav (dict "page" .)) }}
+{{ end }}

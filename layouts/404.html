@@ -1,0 +1,13 @@
+{{ define "corps" }}
+  <main id="contenu" class="perdu">
+    <div class="grille">
+      <p class="label">404</p>
+      <h1 class="enonce">{{ i18n "erreur404" }}</h1>
+      <div class="perdu-texte">
+        <p>{{ i18n "erreur404Texte" }}</p>
+        <a class="lien-point label" href="{{ site.Home.RelPermalink }}"><span class="point" aria-hidden="true"></span>{{ i18n "retourAccueil" }}</a>
+      </div>
+    </div>
+    <p class="geant" aria-hidden="true"><span>404</span></p>
+  </main>
+{{ end }}

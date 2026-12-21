@@ -1,0 +1,134 @@
+{{- /* One CSL-JSON entry in APA 7. Context: dict with ref and suffixe (letter of the year, optional).
+       Returns dict appel ("Foucault, 1969"), item (the entry, both as HTML) and tri (sort key). */ -}}
+{{- $r := .ref }}
+{{- $suffixe := .suffixe | default "" }}
+{{- $fr := eq site.Language.Lang "fr" }}
+{{- $type := $r.type | default "" }}
+{{- $conteneur := index $r "container-title" | default "" | htmlEscape }}
+{{- $revue := and $conteneur (or (strings.HasPrefix $type "article-") (in (slice "review" "review-book" "post-weblog") $type)) }}
+{{- $partie := and $conteneur (or (strings.HasPrefix $type "entry") (in (slice "chapter" "paper-conference") $type)) }}
+
+{{- /* Date: the year, and the day for what appears or takes place on a given day. */}}
+{{- $annee := "" }}{{ $jour := "" }}
+{{- with $r.issued }}
+  {{- $annee = or .literal .raw "" | htmlEscape }}
+  {{- with index . "date-parts" }}{{ with index . 0 }}
+    {{- $d := slice }}{{ range . }}{{ $d = $d | append (int (strings.TrimLeft "0" (printf "%v" .))) }}{{ end }}
+    {{- $annee = string (index $d 0) }}
+    {{- if and (gt (len $d) 1) (in (slice "article-newspaper" "article-magazine" "post-weblog" "post" "webpage" "speech" "motion_picture" "broadcast") $type) }}
+      {{- $quantieme := 0 }}{{ if gt (len $d) 2 }}{{ $quantieme = index $d 2 }}{{ end }}
+      {{- $mois := time.AsTime (printf "%04d-%02d-01" (index $d 0) (index $d 1)) | time.Format "January" }}
+      {{- $jour = $mois }}
+      {{- if $quantieme }}{{ $jour = cond $fr (printf "%v %s" (cond (eq $quantieme 1) "1er" (string $quantieme)) $mois) (printf "%s %d" $mois $quantieme) }}{{ end }}
+    {{- end }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- if not $annee }}{{ $annee = i18n "sansAnnee" }}{{ with $suffixe }}{{ $suffixe = printf "-%s" . }}{{ end }}{{ end }}
+{{- $annee = print $annee $suffixe }}
+
+{{- /* Title: italic when the work stands alone. Zotero keeps <i>, <sub> and <sup> in titles. */}}
+{{- $titre := $r.title | default "" | htmlEscape | replaceRE `&lt;(/?(?:i|b|sub|sup))&gt;` "<$1>" }}
+{{- $titreCourt := printf "« %s »" $titre }}{{ if not $fr }}{{ $titreCourt = printf "“%s”" $titre }}{{ end }}
+{{- if not (or $revue $partie) }}{{ $titre = printf "<i>%s</i>" $titre }}{{ $titreCourt = $titre }}{{ end }}
+
+{{- /* Authors, or else the editors, or else the title. */}}
+{{- $editeurs := $r.editor }}
+{{- $noms := $r.author | default $editeurs }}
+{{- $tete := "" }}{{ $nomAppel := $titreCourt }}
+{{- with $noms }}
+  {{- $tete = partial "lecture/apa-noms.html" (dict "noms" . "inverse" true) }}
+  {{- if not $r.author }}{{ $tete = printf "%s (%s)" $tete (i18n "directeur" (len .)) }}{{ end }}
+  {{- $familles := slice }}
+  {{- range . }}{{ $familles = $familles | append (trim (printf "%s %s" (index . "non-dropping-particle" | default "") (.literal | default .family)) " ") }}{{ end }}
+  {{- $nomAppel = index $familles 0 }}
+  {{- if eq (len .) 2 }}{{ $nomAppel = delimit $familles (cond $fr " et " " & ") }}{{ end }}
+  {{- if gt (len .) 2 }}{{ $nomAppel = printf "%s et al." $nomAppel }}{{ end }}
+  {{- $nomAppel = $nomAppel | htmlEscape }}
+{{- end }}
+
+{{- /* What follows the title in parentheses, then in brackets. */}}
+{{- $precisions := slice }}
+{{- if not $revue }}
+  {{- with $r.edition }}{{ $n := string . }}
+    {{- if findRE `^\d+$` $n }}{{ $n = cond $fr (printf "%s%s" $n (cond (eq $n "1") "re" "e")) (humanize $n) }}{{ end }}
+    {{- $precisions = $precisions | append (i18n "edition" (dict "n" $n)) }}
+  {{- end }}
+  {{- with $r.volume }}{{ $precisions = $precisions | append (printf "%s %v" (i18n "volume") .) }}{{ end }}
+  {{- with $r.version }}{{ $precisions = $precisions | append (printf "%s %v" (i18n "version") .) }}{{ end }}
+{{- end }}
+{{- $pages := $r.page | default "" | replaceRE `\s*-+\s*` "–" }}
+{{- if and $partie $pages }}
+  {{- $precisions = $precisions | append (printf "%s\u00a0%s" (cond (and (not $fr) (in $pages "–")) "pp." "p.") $pages) }}
+{{- end }}
+{{- $precisions = delimit $precisions ", " | htmlEscape }}
+{{- with $precisions }}{{ $precisions = printf " (%s)" . }}{{ end }}
+{{- $genre := "" }}
+{{- if in (slice "thesis" "speech" "software" "dataset" "motion_picture") $type }}
+  {{- $genre = $r.genre | default (i18n (printf "genre-%s" $type)) }}
+  {{- if eq $type "thesis" }}{{ with $r.publisher }}{{ $genre = printf "%s, %s" $genre . }}{{ end }}{{ end }}
+  {{- $genre = printf " [%s]" ($genre | htmlEscape) }}
+{{- end }}
+
+{{- /* Source: the journal, the volume that holds the text, or the publisher. */}}
+{{- $source := slice }}
+{{- if $revue }}
+  {{- $s := printf "<i>%s</i>" $conteneur }}
+  {{- with $r.volume }}{{ $s = printf "%s, <i>%v</i>" $s . }}{{ end }}
+  {{- with $r.issue }}{{ $s = printf "%s%s(%v)" $s (cond (isset $r "volume") "" ", ") . }}{{ end }}
+  {{- with $pages }}{{ $s = printf "%s, %s" $s . }}{{ end }}
+  {{- $source = $source | append $s }}
+{{- else }}
+  {{- if $partie }}
+    {{- $s := "" }}
+    {{- if $r.author }}{{ with $editeurs }}{{ $s = printf "%s (%s), " (partial "lecture/apa-noms.html" (dict "noms" .)) (i18n "directeur" (len .)) }}{{ end }}{{ end }}
+    {{- $source = $source | append (printf "%s %s<i>%s</i>%s" (i18n "dans") $s $conteneur $precisions) }}
+  {{- else }}
+    {{- with $conteneur }}{{ $source = $source | append . }}{{ end }}
+    {{- $lieu := slice }}{{ range slice ($r.event | default (index $r "event-title")) (index $r "event-place") }}{{ with . }}{{ $lieu = $lieu | append (htmlEscape .) }}{{ end }}{{ end }}
+    {{- with $lieu }}{{ $source = $source | append (delimit . ", ") }}{{ end }}
+  {{- end }}
+  {{- if ne $type "thesis" }}{{ with $r.publisher | htmlEscape }}{{ if ne . $nomAppel }}{{ $source = $source | append . }}{{ end }}{{ end }}{{ end }}
+{{- end }}
+
+{{- /* Without a name the title comes first, before the date. */}}
+{{- $oeuvre := print $titre (cond (eq $partie "") $precisions "") $genre }}
+{{- $date := printf "(%s%s)" $annee (cond (eq $jour "") "" (printf ", %s" $jour)) }}
+{{- $phrases := slice (printf "%s %s" (cond (eq $tete "") $oeuvre $tete | replaceRE `([^.?!>])((?:</i>)?)$` "$1.$2") $date) }}
+{{- if $tete }}{{ $phrases = $phrases | append $oeuvre }}{{ end }}
+{{- $item := "" }}
+{{- range $phrases | append $source }}
+  {{- $item = printf "%s%s%s " $item . (cond (findRE `[.?!](?:</i>)?$` . | len | eq 0) "." "") }}
+{{- end }}
+{{- $lien := "" }}
+{{- with $r.DOI }}{{ $lien = printf "https://doi.org/%s" (replaceRE `^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)` "" .) }}{{ else }}{{ $lien = $r.URL | default "" }}{{ end }}
+{{- with $lien | htmlEscape }}{{ $item = printf `%s<a href="%s" rel="noopener">%s</a>` $item . . }}{{ end }}
+
+{{- return (dict "appel" (printf "%s, %s" $nomAppel $annee) "item" (trim $item " ") "tri" (printf "%s %s %s" ($tete | default ($r.title | default "")) $annee ($r.title | default ""))) }}
+
+{{- /* "Nom, P." or "P. Nom", joined as APA 7 does. Context: dict with noms and inverse. Returns HTML. */ -}}
+{{- define "_partials/lecture/apa-noms.html" }}
+  {{- $fr := eq site.Language.Lang "fr" }}
+  {{- $inverse := .inverse }}
+  {{- $liste := slice }}
+  {{- range .noms }}
+    {{- $nom := .literal | default .family }}
+    {{- with index . "non-dropping-particle" }}{{ $nom = printf "%s %s" . $nom }}{{ end }}
+    {{- if and (not .literal) .given }}
+      {{- $initiales := "" }}
+      {{- range findRESubmatch `(?:^|([\s.-]+))(\p{L})` .given }}
+        {{- $initiales = printf "%s%s%s." $initiales (cond (in (index . 1) "-") "-" (cond (eq $initiales "") "" " ")) (upper (index . 2)) }}
+      {{- end }}
+      {{- with index . "dropping-particle" }}{{ $initiales = printf "%s %s" $initiales . }}{{ end }}
+      {{- $nom = cond (eq $inverse true) (printf "%s, %s" $nom $initiales) (printf "%s %s" $initiales $nom) }}
+      {{- with .suffix }}{{ $nom = printf "%s, %s" $nom . }}{{ end }}
+    {{- end }}
+    {{- $liste = $liste | append $nom }}
+  {{- end }}
+  {{- $dernier := " et " }}
+  {{- if not $fr }}{{ $dernier = cond (or (eq $inverse true) (gt (len $liste) 2)) ", & " " & " }}{{ end }}
+  {{- if gt (len $liste) 20 }}
+    {{- $dernier = ", … " }}
+    {{- $liste = first 19 $liste | append (index (last 1 $liste) 0) }}
+  {{- end }}
+  {{- return (delimit $liste ", " $dernier | htmlEscape) }}
+{{- end }}

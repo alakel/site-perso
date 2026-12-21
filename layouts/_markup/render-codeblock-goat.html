@@ -1,0 +1,11 @@
+{{- /* GoAT diagram (```goat in the Markdown), drawn at build time into its own SVG file so that it
+       stays out of the page weight. Attributes from the info string: alt (text alternative, advised),
+       caption (optional). Drawn in black; CSS inverts it in dark mode. */ -}}
+{{- with diagrams.Goat (trim .Inner "\n\r") }}
+{{- $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" color="#000" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14">%s</svg>` .Width .Height .Width .Height .Inner }}
+{{- $r := resources.FromString (printf "schemas/%s.svg" (md5 $svg)) $svg }}
+<figure class="goat">
+  <img src="{{ $r.RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ or $.Attributes.alt "" }}" loading="lazy">
+  {{- with $.Attributes.caption }}<figcaption class="composant-titre">{{ . }}</figcaption>{{ end }}
+</figure>
+{{- end }}

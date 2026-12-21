@@ -1,0 +1,28 @@
+# Order of the entries of a section, as in the site plan (v0.6). Keys are section paths, values are
+# folder or file names. Entries left out follow, by file name; a section without a key is sorted by
+# file name (sessions are numbered, productions start with their year, authors go by surname).
+auteur: [profil, cv]
+auteur/profil: [parcours, fonctions, encadrement, identifiants-et-contact]
+auteur/cv: [produits, activites, formation-recherche, hceres-2022-2026, anr]
+savoirs: [auteurs, notions, lectures, epistemologie]
+savoir-faire: [concevoir-une-recherche, constituer-des-donnees, analyser-des-donnees, analyser-des-reseaux, analyser-des-textes, travailler-avec-l-ia, maitriser-ses-outils]
+savoir-faire/concevoir-une-recherche: [demarche-rationnelle, du-probleme-aux-hypotheses, revue-de-litterature-en-shs, concevoir-et-conduire-une-enquete, fiches]
+savoir-faire/concevoir-une-recherche/fiches: [echantillonner-l-invisible, conditions-de-l-interpretabilite]
+savoir-faire/constituer-des-donnees: [structurer-et-stocker-ses-donnees, preparer-et-recoder-au-tableur, constituer-ses-donnees-avec-r, veille-et-intelligence-strategique, fiches]
+savoir-faire/constituer-des-donnees/fiches: [focus-crawling, donnees-seo-et-api]
+savoir-faire/analyser-des-donnees: [decrire-une-variable, raisonner-face-au-hasard, croiser-deux-variables, modeliser-par-la-regression, resumer-et-classer, visualiser-decider-restituer, mesurer-la-communication, etudes-de-cas]
+savoir-faire/analyser-des-reseaux: [premiers-pas-en-analyse-de-reseaux, analyse-structurale-des-reseaux, modeles-avances-de-reseaux, percolation-diffusion-viralite, fiches]
+savoir-faire/analyser-des-reseaux/fiches: [blockmodeling-etat-de-l-art, lois-de-puissance-critiques]
+savoir-faire/analyser-des-textes: [coder-des-donnees-qualitatives, fouiller-un-corpus-de-textes, recoder-un-corpus-avec-un-llm-ed, fiches]
+savoir-faire/analyser-des-textes/fiches: [analyse-de-contenu-tradition-classique, methodologie-d-analyse-de-corpus, lda-le-texte-comme-donnee]
+savoir-faire/travailler-avec-l-ia: [classer-et-predire, reseaux-de-neurones-bases, architecture-des-llm, llm-engineering, rag, fine-tuning-des-modeles-ouverts, evaluation-des-llm, gnn-pour-les-sciences-sociales, environnement-agentique-ed, fiches]
+savoir-faire/travailler-avec-l-ia/fiches: [genealogie-des-gnn, qdrant, langchain, autorecherche]
+# The three lines come first: their rank in this list is their number (Axe 1, 2, 3).
+recherches: [gouvernance-du-numerique, corpus-et-reseaux, hermeneutique-computationnelle, ressources]
+recherches/ressources: [lexique, bibliographie]
+recherches/hermeneutique-computationnelle/ouvrages/hdr: [ouverture, partie-1, partie-2, partie-3, cloture]
+recherches/hermeneutique-computationnelle/ouvrages/hdr/cloture: [conclusion-generale, perspectives]
+transmission: [enseignements, conferences-publiques, presse, medias, tribunes]
+
+# Shared by the three research lines
+axe: [ouvrages, publications, communications, projets, logiciels, donnees, cartes, concepts, notes, entretiens, bibliographies]

@@ -1,0 +1,15 @@
+{{- /* Lists under a heading each, one rail step per group.
+       Context: dict with groupes (slice of dict titre, url, pages), niveau (heading level), sansAxe. */ -}}
+{{- $ctx := . }}
+{{- range $j, $g := .groupes }}
+<div class="groupe" data-ligne="{{ $j }}">
+  {{ printf "<h%d class=\"groupe-titre label\">" $ctx.niveau | safeHTML }}<span class="point" aria-hidden="true"></span>{{ with $g.url }}<a href="{{ . }}">{{ $g.titre }}</a>{{ else }}{{ $g.titre }}{{ end }}<span class="groupe-nombre">{{ len $g.pages }}</span>{{ printf "</h%d>" $ctx.niveau | safeHTML }}
+  <ol class="lignes">
+    {{- range $k, $p := $g.pages }}
+    {{- $code := printf "%02d" (add $k 1) }}
+    {{- if in (slice "publication" "communication" "ouvrage" "projet" "conference" "presse" "carte") .Params.nature }}{{ $code = partial "annee.html" . | default (i18n "sansAnnee") }}{{ end }}
+    {{ partial "pont/ligne.html" (dict "page" . "code" $code "etape" -1 "sansAxe" $ctx.sansAxe) }}
+    {{- end }}
+  </ol>
+</div>
+{{- end }}

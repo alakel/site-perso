@@ -1,0 +1,13 @@
+{{- $pont := partial "est-pont.html" . }}
+{{- $ton := partial "ton.html" . -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang }}" data-page="{{ cond $pont "pont" "lecture" }}"{{ with $ton }} data-theme="{{ . }}"{{ end }}>
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="page-{{ cond $pont "pont" "lecture" }}">
+  <a class="lien-evitement label" href="#contenu">{{ i18n "evitement" }}</a>
+  {{ partial "entete.html" . }}
+  {{ block "corps" . }}{{ end }}
+</body>
+</html>

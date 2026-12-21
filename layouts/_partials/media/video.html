@@ -1,0 +1,53 @@
+{{- /* Video behind a still image (F7): nothing is requested from the host before the click.
+       params.media: source (embed address, or a YouTube page), duree, vignette (page resource),
+       sous_titres (true when the YouTube video has captions), transcription (page resource or "#anchor"). */ -}}
+{{- $m := .Params.media }}
+{{- $source := $m.source | default "" }}
+{{- range findRESubmatch `^https://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]+)` $source 1 }}
+{{- $source = printf "https://www.youtube-nocookie.com/embed/%s" (index . 1) }}
+{{- end }}
+{{- $vignette := "" }}
+{{- with $m.vignette }}{{ with $.Resources.Get . }}{{ $vignette = .RelPermalink }}{{ else }}{{ errorf "%s: params.media.vignette %q not found in the page folder" $.File.Path . }}{{ end }}{{ end }}
+<figure class="media" data-media="video">
+  <div class="media-ecran{{ if not $vignette }} media-carton{{ end }}" data-ecran data-titre="{{ .Title }}">
+    {{- with $vignette }}
+    <img src="{{ . }}" alt="">
+    {{- else }}
+    {{ partial "inline/media-carton.html" . }}
+    {{- end }}
+    {{- with $source }}
+    <a class="lecture-bouton label" href="{{ . }}" data-lire>{{ partial "media/bouton.html" $ }}{{ i18n "lireMedia" }}</a>
+    {{- end }}
+  </div>
+  <div class="media-barre grille-9">
+    <span class="media-gauche label">{{ with $m.duree }}<span data-temps>{{ replaceRE `\d` "0" . }}</span> / {{ . }}{{ end }}</span>
+    <div class="media-ligne">
+      {{- with $m.duree }}
+      {{- $total := partial "media/secondes.html" . }}
+      {{- range $i, $c := partial "media/chapitres.html" $ }}
+      <button type="button" class="media-chapitre label" disabled style="{{ printf "--x: %.2f%%" (mul 100 (div (float $c.secondes) $total)) | safeCSS }}" data-tc="{{ $c.secondes }}" aria-label="{{ $c.titre }}, {{ $c.tc }}">{{ printf "%02d" (add $i 1) }}</button>
+      {{- end }}
+      {{- end }}
+    </div>
+    <div class="media-droite">
+      {{- if and $m.sous_titres (strings.Contains $source "youtube") }}
+      <button type="button" class="label" data-sous-titres aria-pressed="false" hidden>{{ i18n "sousTitres" }}</button>
+      {{- end }}
+      {{- with $m.transcription }}
+      {{- if hasPrefix . "#" }}
+      <a class="label" href="{{ . }}">{{ i18n "transcription" }}</a>
+      {{- else }}{{ with $.Resources.Get . }}
+      <a class="label" href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ i18n "transcription" }}<span class="sr">, {{ i18n "nouvelOnglet" }}</span></a>
+      {{- else }}{{ errorf "%s: params.media.transcription %q not found in the page folder" $.File.Path . }}{{ end }}{{ end }}
+      {{- end }}
+      <button type="button" class="label" data-plein-ecran hidden>{{ i18n "pleinEcran" }}</button>
+    </div>
+  </div>
+</figure>
+{{- /* Nature and axis of the page in place of a missing image, here and on slides. The title is
+       right below, the path right above: nothing to read aloud. */ -}}
+{{ define "_partials/inline/media-carton.html" -}}
+{{- $surtitre := slice }}
+{{- range slice (partial "nature.html" .) (partial "axes-codes.html" .) }}{{ with . }}{{ $surtitre = $surtitre | append . }}{{ end }}{{ end }}
+{{- with $surtitre }}<span class="label" aria-hidden="true">{{ delimit . " · " }}</span>{{ end }}
+{{- end }}

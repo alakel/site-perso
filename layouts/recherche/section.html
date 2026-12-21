@@ -1,0 +1,58 @@
+{{ define "corps" }}
+  {{- /* Search in the titles of the site: the parts filter by section, the rail by research line.
+         recherche.js reads a small index built here. Full-text search (Pagefind) is step 10. */}}
+  {{- $axes := slice }}
+  {{- with site.GetPage "/recherches" }}{{ $axes = partial "ordre.html" (dict "page" . "pages" .Sections) }}{{ end }}
+  {{- $index := slice }}
+  {{- range $m := site.Menus.main }}{{ with .Page }}
+    {{- range (slice .) | append .RegularPagesRecursive | append (where site.Pages "Section" .Section | intersect (where site.Pages "Kind" "section")) }}
+      {{- $numeros := slice }}
+      {{- $page := . }}
+      {{- range $i, $a := $axes }}{{ if in ($page.Params.axes | default slice) (path.Base $a.Path) }}{{ $numeros = $numeros | append (add $i 1) }}{{ end }}{{ end }}
+      {{- $index = $index | append (dict "t" (partial "lecture/insecables.html" .LinkTitle) "u" .RelPermalink "s" .Section "a" $numeros "n" (partial "nature.html" .)) }}
+    {{- end }}
+  {{- end }}{{ end }}
+  {{- $donnees := resources.FromString (printf "js/recherche.%s.json" site.Language.Lang) ($index | uniq | jsonify) | fingerprint }}
+  <main id="contenu" class="scene grille" data-recherche="{{ $donnees.RelPermalink }}">
+    <nav class="parties parties--dense" aria-label="{{ i18n "navParties" }}">
+      <span class="filet-v" aria-hidden="true"></span>
+      <div class="parties-liste">
+        <button type="button" class="partie" data-filtre="" data-libelle="{{ i18n "toutLeSite" }}" data-folio="01" aria-pressed="true">{{ partial "cellule-corps.html" (dict "folio" 1 "titre" (i18n "toutLeSite")) }}</button>
+        {{- range $i, $m := site.Menus.main }}{{ with .Page }}
+        <button type="button" class="partie" data-filtre="{{ .Section }}" data-libelle="{{ $m.Name }}" data-folio="{{ printf "%02d" (add $i 2) }}" aria-pressed="false">{{ partial "cellule-corps.html" (dict "folio" (add $i 2) "titre" $m.Name) }}</button>
+        {{- end }}{{ end }}
+      </div>
+    </nav>
+    <div class="scene-contenu">
+      <section class="panneau panneau--liste est-actif" aria-labelledby="titre-recherche">
+        <div class="grille-9">
+          <div class="panneau-legende">
+            <h1 class="label" id="titre-recherche">{{ .Title }}</h1>
+            <p class="legende">{{ i18n "rechercheLegende" }}</p>
+            <p class="legende" role="status" data-recherche-nombre></p>
+          </div>
+          <div class="panneau-liste">
+            <input class="recherche-champ" type="search" aria-label="{{ i18n "rechercheChamp" }}" placeholder="{{ i18n "rechercheChamp" }}" autocomplete="off" spellcheck="false" data-recherche-champ>
+            <noscript><p>{{ i18n "rechercheSansScript" }}</p></noscript>
+            <ol class="lignes" data-recherche-liste data-rien="{{ i18n "rechercheRien" }}" data-echec="{{ i18n "rechercheEchec" }}" data-axe="{{ i18n "axe" 1 }}" data-axes="{{ i18n "axe" 2 }}"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="rail" data-rail>
+    <div class="rail-ligne grille">
+      <p class="rail-nom"><span class="folio" data-rail-folio>01</span><span class="label" data-rail-nom>{{ i18n "toutLeSite" }}</span></p>
+      <nav class="rail-piste" aria-label="{{ i18n "axe" 2 }}" data-rail-piste>
+        <div class="rail-voie" aria-hidden="true"><span class="rail-loco"></span></div>
+        <div class="rail-groupe est-actif" data-rail-groupe>
+          <button type="button" class="rail-cran label" data-axe-filtre="0" aria-pressed="true"><span>{{ i18n "tousLesAxes" }}</span></button>
+          {{- range $i, $a := $axes }}
+          <button type="button" class="rail-cran label" data-axe-filtre="{{ add $i 1 }}" aria-pressed="false" title="{{ .LinkTitle }}"><span>{{ partial "court.html" . }}</span></button>
+          {{- end }}
+        </div>
+      </nav>
+      <div class="rail-outils"><span class="rail-compteur label" role="status" data-rail-compteur></span></div>
+    </div>
+  </footer>
+{{ end }}

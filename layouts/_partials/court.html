@@ -1,0 +1,7 @@
+{{- /* Name of a page where room is scarce: its short name (data/nomenclature/courts.yaml, French
+       only), its name in the main menu, or its title. */ -}}
+{{- $r := .LinkTitle }}
+{{- $p := . }}
+{{- range site.Menus.main }}{{ $nom := .Name }}{{ with .Page }}{{ if .Eq $p }}{{ $r = $nom }}{{ end }}{{ end }}{{ end }}
+{{- if eq site.Language.Lang "fr" }}{{ with index (hugo.Data.nomenclature.courts | default dict) (strings.TrimPrefix "/" .Path) }}{{ $r = . }}{{ end }}{{ end }}
+{{- return $r }}

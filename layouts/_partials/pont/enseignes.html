@@ -1,0 +1,8 @@
+{{- /* Modules of /savoir-faire taught in a degree (params.enseigne), grouped by family.
+       Returns a slice of dict titre, url, pages. */ -}}
+{{- $groupes := slice }}
+{{- with site.GetPage "/savoir-faire" }}{{ range partial "ordre.html" (dict "page" . "pages" .Sections) }}
+  {{- $pages := slice }}{{ range partial "ordre.html" (dict "page" . "pages" .Pages) }}{{ if .Params.enseigne }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+  {{- if $pages }}{{ $groupes = $groupes | append (dict "titre" .LinkTitle "url" .RelPermalink "pages" $pages) }}{{ end }}
+{{- end }}{{ end }}
+{{- return $groupes }}

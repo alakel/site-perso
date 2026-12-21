@@ -1,0 +1,7 @@
+{{- /* The record of a page, in columns at the bottom of a panel or of a reading page.
+       Context: the slice returned by lecture/notice-donnees.html. */ -}}
+<dl class="notice colonnes" data-notice style="--colonnes: {{ partial "colonnes.html" (len .) }}">
+  {{- range $j, $e := . }}
+  <div class="colonne" data-ligne="{{ $j }}"><dt class="colonne-code label"><span class="point" aria-hidden="true"></span>{{ .terme }}</dt>{{ range .valeurs }}<dd class="colonne-titre">{{ if .url }}<a href="{{ .url }}"{{ if .externe }} target="_blank" rel="noopener"{{ end }}>{{ .libelle }}{{ if .externe }} <span aria-hidden="true">↗</span><span class="sr">, {{ i18n "nouvelOnglet" }}</span>{{ end }}</a>{{ else }}{{ .libelle }}{{ end }}</dd>{{ end }}</div>
+  {{- end }}
+</dl>

@@ -1,0 +1,26 @@
+{{- /* Rail of a deck, driven by pont.js: one group of steps per panel.
+       Context: dict with folio, nom (current part) and groupes (slice of dict etapes = slice of
+       labels, lien = optional dict libelle, url). */ -}}
+<footer class="rail" data-rail>
+  <div class="rail-ligne grille">
+    <p class="rail-nom"><span class="folio" data-rail-folio>{{ printf "%02d" .folio }}</span><span class="label" data-rail-nom>{{ .nom }}</span></p>
+    <nav class="rail-piste" aria-label="{{ i18n "sousMenus" }}" data-rail-piste>
+      <div class="rail-voie" aria-hidden="true"><span class="rail-loco"></span></div>
+      {{- range $i, $g := .groupes }}
+      <div class="rail-groupe{{ if eq $i 0 }} est-actif{{ end }}" data-rail-groupe data-cols="{{ partial "colonnes.html" (len $g.etapes) }}" style="--cols: {{ partial "colonnes.html" (len $g.etapes) }}">
+        {{- range $g.etapes }}
+        <button type="button" class="rail-cran label" data-etape title="{{ . }}"><span>{{ . }}</span></button>
+        {{- end }}
+        {{- with $g.lien }}
+        <a class="rail-cran label" href="{{ .url }}"><span>{{ .libelle }}</span></a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </nav>
+    <div class="rail-outils">
+      <span class="rail-compteur label" data-rail-compteur></span>
+      <button type="button" class="fleche" data-rail-prec aria-label="{{ i18n "etapePrecedente" }}">←</button>
+      <button type="button" class="fleche" data-rail-suiv aria-label="{{ i18n "etapeSuivante" }}">→</button>
+    </div>
+  </div>
+</footer>

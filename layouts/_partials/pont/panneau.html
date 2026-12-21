@@ -1,0 +1,87 @@
+{{- /* One panel of a deck. Its form decides the layout:
+       - "colonnes": statement on top, entries (entrees) or blocks (blocs) in columns at the bottom;
+       - "notice": the same, with what is known of a page that has no text yet;
+       - "liste": label and legend in the margin, entries in rows (lignes, from pont/liste.html);
+       - "groupes": the same, rows under a heading each.
+       Context: dict with page, rang (0-based), niveau (1 or 2: heading level), forme, the entries
+       named above, and optional surtitre, titre, texte, contenu (bool), legende, sansAxe (bool) and
+       lien (dict libelle, url). */ -}}
+{{- $p := .page }}
+{{- $o := . }}
+{{- $id := printf "titre-partie-%d" (add .rang 1) }}
+{{- $titre := partial "lecture/insecables.html" (.titre | default $p.LinkTitle) }}
+{{- $texte := .texte | default $p.Description }}{{ with $texte }}{{ $texte = partial "lecture/insecables.html" . }}{{ end }}
+{{- $colonnes := in (slice "colonnes" "notice") .forme }}
+{{- $legende := .legende }}
+{{- if and (not $legende) $p.IsSection }}{{ $legende = i18n "aucuneEntree" }}{{ if $p.Pages }}{{ $legende = partial "format.html" $p }}{{ end }}{{ end }}
+{{- $contenu := "" }}{{ if .contenu }}{{ $contenu = partial "lecture/contenu.html" $p }}{{ end }}
+<section class="panneau panneau--{{ cond $colonnes "colonnes" "liste" }}{{ if eq .rang 0 }} est-actif{{ end }}" id="partie-{{ add .rang 1 }}" data-partie aria-labelledby="{{ $id }}">
+  <div class="grille-9">
+    <div class="panneau-legende">
+      {{- if $colonnes }}
+      {{- with .surtitre }}
+      <p class="label">{{ . }}</p>
+      {{- end }}
+      {{- else }}
+      {{ printf "<h%d class=\"label\" id=\"%s\">" .niveau $id | safeHTML }}{{ $titre }}{{ printf "</h%d>" .niveau | safeHTML }}
+      {{- with $texte }}
+      <p class="legende">{{ . }}</p>
+      {{- end }}
+      {{- end }}
+      {{- with $legende }}
+      <p class="legende">{{ . }}</p>
+      {{- end }}
+      {{- if not $colonnes }}{{ with .lien }}
+      <a class="lien-point label" href="{{ .url }}"><span class="point" aria-hidden="true"></span>{{ .libelle }}</a>
+      {{- end }}{{ end }}
+    </div>
+    {{- if $colonnes }}
+    {{ printf "<h%d class=\"enonce\" id=\"%s\">" .niveau $id | safeHTML }}{{ $titre }}{{ printf "</h%d>" .niveau | safeHTML }}
+    {{- if or $texte $contenu .lien }}
+    <div class="panneau-propos">
+      {{- with $texte }}
+      <p>{{ . }}</p>
+      {{- end }}
+      {{- with $contenu }}
+      <div class="panneau-contenu">{{ . }}</div>
+      {{- end }}
+      {{- with .lien }}
+      <a class="lien-point label" href="{{ .url }}"><span class="point" aria-hidden="true"></span>{{ .libelle }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- else }}
+    <div class="panneau-liste">
+      {{- with $contenu }}
+      <div class="panneau-contenu">{{ . }}</div>
+      {{- end }}
+      {{- if eq .forme "groupes" }}
+      {{- partial "pont/groupes.html" (dict "groupes" .groupes "niveau" (add .niveau 1) "sansAxe" .sansAxe) }}
+      {{- else }}{{ with .lignes }}
+      <ol class="lignes">
+        {{- range . }}
+        {{ partial "pont/ligne.html" (merge . (dict "sansAxe" $o.sansAxe)) }}
+        {{- end }}
+      </ol>
+      {{- end }}{{ end }}
+    </div>
+    {{- end }}
+  </div>
+  {{- if $colonnes }}
+  {{- with .entrees }}
+  <ol class="colonnes" style="--colonnes: {{ partial "colonnes.html" (len .) }}">
+    {{- range $j, $e := . }}
+    <li data-ligne="{{ $j }}"><a class="colonne" href="{{ .RelPermalink }}"><span class="colonne-code label"><span class="point" aria-hidden="true"></span>{{ printf "%02d" (add $j 1) }}</span><span class="colonne-titre">{{ partial "lecture/insecables.html" .LinkTitle }}</span><span class="legende">{{ .Description | default (partial "format.html" .) }}</span></a></li>
+    {{- end }}
+  </ol>
+  {{- end }}
+  {{- with .blocs }}
+  <ol class="colonnes" style="--colonnes: {{ partial "colonnes.html" (len .) }}">
+    {{- range $j, $b := . }}
+    <li data-ligne="{{ $j }}"><a class="colonne" {{ with .url }}href="{{ . }}"{{ else }}href="#partie-{{ add $b.partie 1 }}" data-vers-partie="{{ $b.partie }}"{{ end }}><span class="colonne-code label"><span class="point" aria-hidden="true"></span>{{ .role }}</span><span class="colonne-titre">{{ .titre }}</span><span class="legende">{{ .detail }}</span></a></li>
+    {{- end }}
+  </ol>
+  {{- end }}
+  {{- with .notice }}{{ partial "lecture/notice.html" . }}{{ end }}
+  {{- end }}
+</section>

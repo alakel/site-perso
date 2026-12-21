@@ -1,0 +1,35 @@
+{{- /* Margin of the title: only the fields the page carries. The terms are read aloud, not shown.
+       A media adds its own: params.media.cadre (seminar, place, date) and the number of slides;
+       params.media.invite and relue for a podcast, which has no reading time. */ -}}
+{{- $type := partial "media/type.html" . }}
+{{- $m := .Params.media | default dict }}
+<dl class="titre-meta">
+  <div><dt class="sr">{{ i18n "auteur" }}</dt><dd>{{ site.Params.auteur }}</dd></div>
+  {{- if eq $type "audio" }}{{ with $m.invite }}
+  <div><dt class="sr">{{ i18n "invite" }}</dt><dd>{{ i18n "avecInvite" . }}</dd></div>
+  {{- end }}{{ end }}
+  {{- if eq $type "diaporama" }}{{ with $m.cadre }}
+  <div><dt class="sr">{{ i18n "cadre" }}</dt><dd>{{ . }}</dd></div>
+  {{- end }}{{ end }}
+  {{- if not .Date.IsZero }}
+  <div><dt class="sr">{{ i18n "publie" }}</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></dd></div>
+  {{- end }}
+  {{- if eq $type "audio" }}{{ if $m.relue }}
+  <div><dt class="sr">{{ i18n "transcription" }}</dt><dd>{{ i18n "transcriptionRelue" }}</dd></div>
+  {{- end }}{{ end }}
+  {{- if eq $type "diaporama" }}{{ with .Resources.Match ($m.images | default "diapos/*") }}
+  <div><dt class="sr">{{ i18n "diapositives" }}</dt><dd>{{ i18n "nombreDiapositives" (len .) }}</dd></div>
+  {{- end }}{{ end }}
+  {{- if and .Content (ne $type "audio") }}
+  <div><dt class="sr">{{ i18n "lecture" }}</dt><dd>{{ i18n "lecture" }} : {{ i18n "minutes" .ReadingTime }}</dd></div>
+  {{- end }}
+  {{- with .Params.axes }}{{ range . }}{{ with site.GetPage (printf "/recherches/%s" .) }}
+  <div><dt class="sr">{{ i18n "axe" 1 }}</dt><dd><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></dd></div>
+  {{- end }}{{ end }}{{ end }}
+  {{- with .Params.hal }}
+  <div><dt class="sr">{{ i18n "depot" }}</dt><dd><a href="https://hal.science/{{ . }}">HAL {{ . }}</a></dd></div>
+  {{- end }}
+  {{- with .Params.doi }}
+  <div><dt class="sr">{{ i18n "doi" }}</dt><dd><a href="https://doi.org/{{ . }}">DOI {{ . }}</a></dd></div>
+  {{- end }}
+</dl>

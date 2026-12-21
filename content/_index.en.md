@@ -1,0 +1,8 @@
+---
+title: "Amar Lakel"
+draft: false
+params:
+  nature: index
+  etat: R
+  verifie: false
+---

@@ -1,0 +1,4 @@
+{{- /* "HH:MM:SS" or "MM:SS" to seconds. */ -}}
+{{- $s := 0 }}
+{{- range split . ":" }}{{ $s = add (mul $s 60) (int (strings.TrimLeft "0" . | default "0")) }}{{ end }}
+{{- return $s }}

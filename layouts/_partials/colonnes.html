@@ -1,0 +1,5 @@
+{{- /* Number of columns for n entries: the rail and the bottom row of a panel share it, so that
+       the locomotive stays above the same entry. */ -}}
+{{- $n := 4 }}
+{{- if eq . 5 }}{{ $n = 5 }}{{ end }}
+{{- return $n }}

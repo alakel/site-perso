@@ -1,0 +1,55 @@
+{{- /* A chart drawn at build time as SVG, no script. Inner: data, one "label;value" line per point
+       (decimal point). Params: titre (required), type "barres" (default) or "courbe", unite (shown
+       after values), source (optional), max (optional upper bound of the axis). The data also stay
+       readable in a table. */ -}}
+{{- $titre := .Get "titre" -}}
+{{- if not $titre }}{{ errorf "The %q shortcode requires a 'titre' argument. See %s" .Name .Position }}{{ end -}}
+{{- $type := .Get "type" | default "barres" -}}
+{{- $unite := .Get "unite" | default "" -}}
+{{- $rows := transform.Unmarshal (dict "delimiter" ";" "format" "csv") (strings.TrimSpace .Inner) -}}
+{{- $max := 0.0 }}{{ range $rows }}{{ $v := float (strings.TrimSpace (index . 1)) }}{{ if gt $v $max }}{{ $max = $v }}{{ end }}{{ end -}}
+{{- with .Get "max" }}{{ $max = float . }}{{ end -}}
+{{- if le $max 0.0 }}{{ $max = 1.0 }}{{ end -}}
+{{- $n := len $rows -}}
+<figure class="graphique graphique-{{ $type }}">
+  <figcaption class="composant-titre">{{ $titre | .Page.RenderString }}</figcaption>
+  {{- if eq $type "courbe" }}
+  {{- $w := 600.0 }}{{ $h := 220.0 }}{{ $g := 40.0 }}{{ $haut := 24.0 }}{{ $bas := 36.0 }}
+  {{- $pas := 0.0 }}{{ if gt $n 1 }}{{ $pas = div (sub $w (mul 2 $g)) (sub $n 1) }}{{ end }}
+  {{- $pts := slice }}
+  <svg class="graphique-svg" viewBox="0 0 {{ $w }} {{ add $h (add $haut $bas) }}" role="img" aria-label="{{ $titre | plainify }}">
+    <line class="axe" x1="{{ $g }}" y1="{{ add $haut $h }}" x2="{{ sub $w $g }}" y2="{{ add $haut $h }}"/>
+    {{- range $i, $r := $rows }}
+    {{- $v := float (strings.TrimSpace (index $r 1)) }}
+    {{- $x := add $g (mul $i $pas) }}{{ $y := sub (add $haut $h) (div (mul $v $h) $max) }}
+    {{- $pts = $pts | append (printf "%.1f,%.1f" $x $y) }}
+    <circle class="point" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="4"/>
+    <text class="valeur" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $y 10) }}" text-anchor="middle">{{ replace (strings.TrimSpace (index $r 1)) "." "," }}{{ $unite }}</text>
+    <text class="libelle" x="{{ printf "%.1f" $x }}" y="{{ add $haut (add $h 24) }}" text-anchor="middle">{{ strings.TrimSpace (index $r 0) }}</text>
+    {{- end }}
+    <polyline class="trace" points="{{ delimit $pts " " }}"/>
+  </svg>
+  {{- else }}
+  {{- $lh := 34.0 }}{{ $lab := 200.0 }}{{ $w := 600.0 }}{{ $zone := sub (sub $w $lab) 70 }}
+  <svg class="graphique-svg" viewBox="0 0 {{ $w }} {{ mul $n $lh }}" role="img" aria-label="{{ $titre | plainify }}">
+    {{- range $i, $r := $rows }}
+    {{- $v := float (strings.TrimSpace (index $r 1)) }}
+    {{- $y := mul $i $lh }}{{ $bw := div (mul $v $zone) $max }}
+    <text class="libelle" x="{{ sub $lab 10 }}" y="{{ add $y 21 }}" text-anchor="end">{{ strings.TrimSpace (index $r 0) }}</text>
+    <rect class="barre" x="{{ $lab }}" y="{{ add $y 7 }}" width="{{ printf "%.1f" $bw }}" height="20"/>
+    <text class="valeur" x="{{ printf "%.1f" (add $lab (add $bw 6)) }}" y="{{ add $y 21 }}">{{ replace (strings.TrimSpace (index $r 1)) "." "," }}{{ $unite }}</text>
+    {{- end }}
+  </svg>
+  {{- end }}
+  <details class="graphique-donnees">
+    <summary>{{ i18n "voirDonnees" }}</summary>
+    <table>
+      <tbody>
+      {{- range $rows }}
+        <tr><th scope="row">{{ strings.TrimSpace (index . 0) }}</th><td>{{ replace (strings.TrimSpace (index . 1)) "." "," }}{{ $unite }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table>
+  </details>
+  {{- with .Get "source" }}<p class="graphique-source">{{ i18n "graphiqueSource" }} : {{ . | $.Page.RenderString }}</p>{{ end }}
+</figure>

@@ -1,0 +1,10 @@
+# English version of fr.yaml. Translation to be reviewed by Amar.
+gouvernance-du-numerique:
+  periode: "Since the 2005 thesis; resumed in 2025-2026."
+  question: "Technology, society and governance: from the cybernetic State and electronic government to the governance of artificial discursive agents."
+corpus-et-reseaux:
+  periode: "Since 2009."
+  question: "Building structured web corpora with MyWebIntelligence, and reading them through network analysis."
+hermeneutique-computationnelle:
+  periode: "Launched with the HDR (2026), in preparation since 2020."
+  question: "A method for interpreting corpora, including hybrid corpora, where texts produced by LLMs mix with the web."

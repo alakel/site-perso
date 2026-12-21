@@ -1,0 +1,35 @@
+/* Kept out of minification in head.html: Hugo's CSS minifier drops @view-transition.
+   Registered colours let the page glide from light to dark when a part changes. */
+@view-transition {
+  navigation: auto;
+}
+
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
+}
+
+@property --slate {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #53585e;
+}
+
+@property --mist {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ededed;
+}
+
+@property --rule {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e4e4e4;
+}

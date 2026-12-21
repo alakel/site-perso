@@ -1,0 +1,1360 @@
+/* Reading pages: header and rail stay in view, the text runs on nine columns, the contents on three. */
+
+.page-lecture {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.page-lecture .entete {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.page-lecture .rail {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+
+.lecture {
+  position: relative;
+  flex: 1 0 auto;
+  padding: 0 var(--m);
+  align-items: start;
+}
+
+.lecture-corps {
+  grid-column: 1 / 10;
+  min-width: 0;
+  padding-bottom: 96px;
+  scroll-margin-top: var(--entete);
+}
+
+.lecture-cote {
+  grid-column: 10 / 13;
+  position: sticky;
+  top: var(--entete);
+  max-height: calc(100vh - var(--entete) - var(--rail));
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+
+/* Middle of the gutter between columns nine and ten */
+.lecture > .filet-v {
+  left: calc(var(--m) + (100% - 2 * var(--m) + var(--g)) * 0.75 - var(--g) / 2);
+  top: 0;
+  bottom: 0;
+}
+
+.lecture-cote .partie {
+  min-height: 96px;
+  padding: 12px 0;
+}
+
+.lecture-cote .partie-titre {
+  font-size: 18px;
+}
+
+/* Headings of the current section, below its cell */
+.cote-sous {
+  margin: 0 0 12px;
+  padding: 0 0 0 56px;
+  list-style: none;
+}
+
+.lecture-cote .partie:not([aria-current]) + .cote-sous {
+  display: none;
+}
+
+.cote-sous a {
+  display: block;
+  padding: 6px 0;
+  color: var(--slate);
+}
+
+.cote-sous a[aria-current] {
+  color: var(--ink);
+}
+
+/* Path, title, standfirst: the path at the head of the margin, the kind of page beside it */
+
+.chemin {
+  padding-top: 24px;
+  align-items: start;
+}
+
+.chemin > .arbre {
+  grid-column: 1 / 3;
+}
+
+.chemin-genre {
+  grid-column: 3 / 10;
+  margin: 0;
+  padding-top: 8px;
+  color: var(--slate);
+}
+
+.titre {
+  row-gap: 32px;
+  padding-top: 48px;
+}
+
+.lecture-corps > article > .titre:nth-child(2) {
+  padding-top: 24px;
+}
+
+.titre-meta {
+  grid-column: 1 / 3;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--slate);
+  overflow-wrap: break-word;
+}
+
+.titre-meta dd {
+  margin: 0;
+}
+
+.titre-meta > div:first-child {
+  color: var(--ink);
+}
+
+.titre .enonce {
+  grid-column: 3 / 10;
+}
+
+.chapo {
+  grid-column: 3 / 8;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.a-venir {
+  grid-column: 3 / 8;
+  margin: 0;
+  color: var(--slate);
+}
+
+/* Text: every block sits on columns three to seven, notes on eight and nine */
+
+.texte {
+  margin-top: 48px;
+  row-gap: 24px;
+  align-items: start;
+  counter-reset: section figure;
+}
+
+.texte > * {
+  grid-column: 3 / 8;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.texte > .katex {
+  overflow-x: auto;
+}
+
+.texte p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.texte a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.texte a:hover {
+  color: var(--slate);
+}
+
+/* Section head: 2 px rule across the nine columns, number in the margin */
+.texte > .tete-section {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-top: 72px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  counter-increment: section;
+  --retrait: calc((100% + var(--g)) / 9 * 2);
+}
+
+.texte > .tete-section:first-child {
+  margin-top: 48px;
+}
+
+/* The button of the margin is out of the flow: keep its height free above a first line of speech. */
+@media (min-width: 901px) {
+  .tete-section:has(.repere:not([hidden])):has(+ .replique) {
+    min-height: 90px;
+  }
+}
+
+.tete-section::before {
+  content: counter(section, decimal-leading-zero) / "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--folio);
+}
+
+.tete-section h2 {
+  margin: 0 0 0 var(--retrait);
+  max-width: calc((100% + var(--g)) / 9 * 5 - var(--g));
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tete-section .repere {
+  position: absolute;
+  left: 0;
+  top: 44px;
+}
+
+.texte [id] {
+  scroll-margin-top: 72px;
+}
+
+/* The anchor is on the title, 14 px below the rule of the section: the rule stops at 72 px. */
+.texte .tete-section h2[id] {
+  scroll-margin-top: 86px;
+}
+
+.texte h3 {
+  margin-top: 16px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.texte sup {
+  font-size: 12px;
+  line-height: 0;
+}
+
+.texte sup:has(.footnote-ref) {
+  font-weight: 700;
+}
+
+.texte sup a {
+  text-decoration: none;
+}
+
+/* Lists */
+.texte ul,
+.texte ol {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.texte li {
+  position: relative;
+  padding: 10px 0 10px 24px;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.5;
+}
+
+.texte ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+
+.texte ol > li {
+  padding-left: 40px;
+}
+
+.texte ol > li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  font-size: 12px;
+  line-height: 27px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.texte li ul,
+.texte li ol {
+  margin: 10px 0 0;
+}
+
+.texte li li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Long quotation */
+.texte blockquote {
+  margin: 16px 0;
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.texte blockquote p {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.texte blockquote .source {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+/* Figure: caption in the margin, greyscale image on the text column (three to seven), never wider
+   than the paragraphs around it */
+.texte .figure {
+  grid-column: 1 / -1;
+  margin: 8px 0;
+  align-items: end;
+  counter-increment: figure;
+}
+
+.figure figcaption {
+  grid-column: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.figure-num::after {
+  content: " " counter(figure);
+}
+
+.figure img {
+  grid-column: 3 / 8;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--mist);
+  filter: grayscale(1);
+}
+
+/* References: label in the margin, list on seven columns, hanging indent */
+.texte > .tete-appareil {
+  grid-column: 1 / 3;
+  margin-top: 72px;
+}
+
+.tete-appareil h2 {
+  margin: 0;
+  padding-top: 20px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.texte > .tete-appareil + ul,
+.texte > .tete-appareil + ol {
+  grid-column: 3 / 10;
+  margin-top: 72px;
+  padding-top: 14px;
+  border-top: 0;
+}
+
+/* The rule crosses the gutter: it belongs to the heading and spans the nine columns. */
+.tete-appareil {
+  position: relative;
+}
+
+.tete-appareil::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc((100% - var(--g)) / 2 * 9 + 8 * var(--g));
+  height: 2px;
+  background: var(--ink);
+}
+
+.texte > .tete-appareil + ul > li,
+.texte > .tete-appareil + ol > li {
+  padding: 12px 0 12px 24px;
+  text-indent: -24px;
+  font-size: 15px;
+}
+
+.texte > .tete-appareil + ul > li::before,
+.texte > .tete-appareil + ol > li::before {
+  content: none;
+}
+
+/* Notes: endnotes by default; with the script, beside their call in the margin, or right after its
+   paragraph on phones */
+.texte .footnotes {
+  margin-top: 48px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.footnotes hr {
+  display: none;
+}
+
+.texte .footnotes li {
+  padding-left: 24px;
+  line-height: 1.35;
+}
+
+.texte .footnotes ol > li::before {
+  content: counter(list-item) ".";
+  line-height: 1.35;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.texte .footnotes p,
+.notes-marge p {
+  line-height: 1.35;
+}
+
+.texte > .notes-marge {
+  grid-column: 8 / 10;
+  padding-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.notes-marge b,
+.notes-marge a,
+.texte .footnotes a {
+  color: var(--ink);
+}
+
+.notes-marge p {
+  display: inline;
+}
+
+.avec-marges .footnotes {
+  display: none;
+}
+
+/* Tables and code */
+.tableau {
+  overflow-x: auto;
+}
+
+.texte table {
+  overflow-wrap: break-word;
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  font-size: 15px;
+}
+
+.texte th,
+.texte td {
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.texte th {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.texte pre {
+  overflow-x: auto;
+  padding: 16px;
+  background: var(--mist);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Documents, under the contents */
+.documents {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+
+.documents h2 {
+  margin: 0 0 4px;
+}
+
+.documents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.documents li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.document .label {
+  color: var(--slate);
+}
+
+.document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.document-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.citer summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.citer summary::-webkit-details-marker {
+  display: none;
+}
+
+.citer summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.citer .legende {
+  padding-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* Media at the head of the page: video, slides, podcast */
+
+.media {
+  margin: 0;
+  scroll-margin-top: 72px;
+}
+
+.media button:disabled {
+  cursor: default;
+}
+
+.media-barre {
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.media-barre button,
+.media-barre a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.media-gauche {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-media="video"] .media-gauche {
+  display: block;
+  white-space: nowrap;
+}
+
+[data-media="audio"] .media-barre {
+  border-top: 1px solid var(--rule);
+}
+
+[data-media="audio"] .media-gauche {
+  color: var(--slate);
+}
+
+[data-media="diaporama"] .media-gauche {
+  gap: 4px;
+}
+
+.media-barre .fleche {
+  font-size: 12px;
+}
+
+.media-barre [data-diapo-prec] {
+  justify-content: flex-start;
+}
+
+.media-centre {
+  grid-column: 3 / 7;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.media-droite {
+  grid-column: 7 / 10;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+}
+
+.media .lecture-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lecture-bouton svg {
+  fill: currentColor;
+}
+
+.media-ecran {
+  position: relative;
+  aspect-ratio: 2.39 / 1;
+  background: var(--mist);
+}
+
+.media-ecran img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.media-ecran iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.media-ecran.est-ouvert {
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.media-ecran .lecture-bouton {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+}
+
+/* Media without an image: the grey surface of the mock-up, with a short label. */
+.media-carton {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 16px;
+  background: var(--mist);
+}
+
+.media-carton .label:not(a) {
+  color: var(--slate);
+}
+
+.media-carton .lecture-bouton {
+  position: static;
+}
+
+.media-principal .media-carton {
+  aspect-ratio: 16 / 9;
+}
+
+/* Timeline: one line, one tick per chapter */
+.media-ligne {
+  grid-column: 3 / 7;
+  position: relative;
+  height: 44px;
+}
+
+/* Small laptops: the buttons on the right take a column from the timeline. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .media-ligne {
+    grid-column: 3 / 6;
+  }
+
+  .media-ligne + .media-droite {
+    grid-column: 6 / 10;
+    gap: 12px;
+  }
+}
+
+.media-ligne::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.media-ligne .media-chapitre {
+  position: absolute;
+  top: 15px;
+  left: var(--x);
+  align-items: flex-start;
+  min-width: 24px;
+  min-height: 0;
+  height: 29px;
+  padding: 12px 0 0 6px;
+  line-height: 1.2;
+  color: var(--slate);
+}
+
+.media-chapitre::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 13px;
+  background: var(--ink);
+}
+
+.media-progres {
+  --part: 0%;
+}
+
+.media-progres::before {
+  background: linear-gradient(to right, var(--ink) var(--part), var(--rule) var(--part));
+}
+
+.media-progres::after {
+  content: "";
+  position: absolute;
+  left: var(--part);
+  top: 15px;
+  width: 1px;
+  height: 13px;
+  background: var(--ink);
+}
+
+.media-tete {
+  align-items: end;
+  padding: 24px 0;
+}
+
+.media-tete--diapos {
+  align-items: start;
+  padding: 0;
+}
+
+.media-principal {
+  grid-column: 1 / 8;
+  min-width: 0;
+}
+
+.media-principal img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--mist);
+  filter: grayscale(1);
+}
+
+.media-temps {
+  margin: 0 0 16px;
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Podcast track: the peaks of the episode, or the hatching of the rail when they are not known.
+   The range input lies over it, transparent: only its playhead shows. */
+.media-onde-cadre {
+  position: relative;
+  height: 120px;
+}
+
+.media-onde-cadre svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media-onde-cadre path {
+  fill: none;
+  stroke: var(--slate);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.media-onde-piste {
+  position: absolute;
+  inset: 38px 0;
+  border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(110.5deg, var(--slate) 0 1px, transparent 1px 10px);
+}
+
+.media-onde {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.media-onde::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 120px;
+  background: var(--ink);
+}
+
+.media-onde::-moz-range-thumb {
+  width: 2px;
+  height: 120px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.media-onde:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.media-liste {
+  grid-column: 8 / 10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+/* The slide alone sets the height of the figure: a longer list scrolls beside it. */
+@media (min-width: 901px) {
+  .media-tete--diapos {
+    position: relative;
+  }
+
+  .media-tete--diapos .media-liste {
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+  }
+}
+
+.media-tete--diapos .media-liste button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.media-liste > li > * {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.media-liste .label {
+  flex: 0 0 auto;
+  min-width: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titles line up after the widest time: MM:SS, or HH:MM:SS. */
+[data-media="audio"] .media-liste .label {
+  min-width: 40px;
+}
+
+[data-media="audio"] .media-liste--heures .label {
+  min-width: 60px;
+}
+
+.media-liste [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.media-liste button:enabled:hover,
+.replique-temps:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+[data-sous-titres][aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+[data-suivre] .point {
+  opacity: 0;
+}
+
+[data-suivre][aria-pressed="true"] .point {
+  opacity: 1;
+}
+
+/* Podcast line of speech */
+.texte > .replique {
+  grid-column: 1 / 8;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: var(--g);
+}
+
+.replique-temps {
+  grid-column: 1 / 3;
+  justify-self: start;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+.replique-texte {
+  grid-column: 3 / 8;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.texte .replique-texte .label {
+  line-height: 1.2;
+  color: var(--slate);
+}
+
+.replique.est-entendue .replique-temps {
+  color: var(--ink);
+}
+
+.replique.est-entendue p:not(.label) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 900px) {
+  /* Not static: their hairlines are placed against them. */
+  .page-lecture .entete,
+  .page-lecture .rail {
+    position: relative;
+  }
+
+  .lecture-cote {
+    position: static;
+  }
+
+  .lecture-corps:has(.sans-texte) {
+    padding-bottom: 0;
+  }
+
+  .lecture {
+    display: block;
+  }
+
+  .lecture-cote {
+    max-height: none;
+    margin-top: 48px;
+  }
+
+  .chemin {
+    display: block;
+    padding-bottom: 16px;
+  }
+
+  .chemin-genre {
+    padding-top: 4px;
+  }
+
+  .titre,
+  .texte,
+  .texte .figure,
+  .texte > .replique,
+  .media .grille-9 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .titre .enonce {
+    order: -1;
+  }
+
+  .media .media-barre {
+    padding: 8px 0 16px;
+  }
+
+  .media-droite {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+
+  .media-centre {
+    flex-wrap: wrap;
+  }
+
+  /* 80 px, plus the 16 px of the gap */
+  .texte > .tete-section,
+  .texte > .tete-appareil {
+    margin-top: 80px;
+  }
+
+  .tete-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tete-section::before,
+  .tete-section .repere {
+    position: static;
+  }
+
+  .tete-section .repere {
+    margin-top: 4px;
+  }
+
+  .tete-section h2 {
+    margin: 16px 0 0;
+    max-width: none;
+  }
+
+  /* Number and button come above the title. */
+  .texte .tete-section h2[id] {
+    scroll-margin-top: 120px;
+  }
+
+  .texte > .tete-appareil + ul,
+  .texte > .tete-appareil + ol {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .tete-appareil::before {
+    width: 100%;
+  }
+
+  .texte .figure {
+    flex-direction: column-reverse;
+  }
+
+  .texte > .replique {
+    gap: 0;
+  }
+
+  .lecture-corps {
+    scroll-margin-top: 0;
+  }
+
+  .media-tete--diapos .media-liste {
+    /* Five slides and half of the sixth: the list shows that it goes on. */
+    position: relative;
+    max-height: 244px;
+    overflow: hidden auto;
+  }
+}
+
+@media print {
+  .lecture-cote,
+  .media {
+    display: none;
+  }
+}
+
+/* Teaching components written in the page (shortcodes etapes, verification, quiz, graphique;
+   GoAT diagrams). No script: everything is drawn at build time or by CSS alone. */
+
+.composant-titre {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.texte .etapes,
+.texte .verification,
+.texte .quiz,
+.texte .graphique,
+.texte .goat {
+  margin: 8px 0;
+}
+
+/* Process: numbered discs on a vertical rule */
+.etapes > ol {
+  border-top: 0;
+}
+
+.etapes > ol > li {
+  padding: 0 0 20px 56px;
+  border-bottom: 0;
+}
+
+.etapes > ol > li::before {
+  content: counter(list-item);
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-size: 16px;
+  line-height: 36px;
+  letter-spacing: 0;
+}
+
+.etapes > ol > li::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 40px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--rule);
+}
+
+.etapes > ol > li:last-child::after {
+  display: none;
+}
+
+.etapes > ol > li > p:first-child,
+.etapes > ol > li > strong:first-child {
+  display: block;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+/* Take stock: framed box, boxes the reader may tick */
+.verification {
+  padding: 16px 20px;
+  border: 2px solid var(--ink);
+}
+
+.verification ul {
+  border-top: 0;
+}
+
+.verification li {
+  padding-left: 32px;
+  border-bottom: 0;
+}
+
+.verification ul > li::before {
+  display: none;
+}
+
+.verification input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* Quiz: radio buttons, feedback shown by :checked */
+.quiz {
+  padding: 16px 20px;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  background: var(--mist);
+}
+
+.quiz legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.quiz-choix {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 6px 0;
+}
+
+.quiz-choix input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.quiz-choix label {
+  flex: 1 1 0;
+  min-width: 12em;
+  cursor: pointer;
+}
+
+.quiz-retour,
+.quiz-explication {
+  display: none;
+}
+
+.quiz-retour {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quiz-retour.faux {
+  color: var(--slate);
+  text-decoration: line-through;
+}
+
+.quiz input:checked ~ .quiz-retour {
+  display: inline;
+}
+
+.quiz:has(input:checked) .quiz-explication {
+  display: block;
+  clear: both;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Charts: SVG drawn at build time */
+.graphique-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.graphique-svg .barre,
+.graphique-svg .point {
+  fill: var(--ink);
+}
+
+.graphique-svg .trace {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.graphique-svg .axe {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.graphique-svg .libelle {
+  fill: var(--ink);
+}
+
+.graphique-svg .valeur {
+  fill: var(--slate);
+  font-weight: 700;
+}
+
+.graphique-donnees {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.graphique-donnees summary {
+  cursor: pointer;
+  color: var(--slate);
+}
+
+.graphique-source {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--slate);
+}
+
+/* GoAT diagrams: SVG file drawn in black at build time, inverted in dark mode */
+.goat img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+:root[data-theme="dark"] .goat img {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .goat img {
+    filter: invert(1);
+  }
+}
+
+@media print {
+  .quiz-retour,
+  .quiz-explication {
+    display: inline;
+  }
+}

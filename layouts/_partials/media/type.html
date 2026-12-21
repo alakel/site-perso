@@ -1,0 +1,9 @@
+{{- /* Media declared at the head of a page (params.media.type), or "". Unknown types stop the build. */ -}}
+{{- $type := "" }}
+{{- with .Params.media }}
+  {{- $type = .type | default "" }}
+  {{- if not (in (slice "video" "diaporama" "audio") $type) }}
+    {{- errorf "%s: params.media.type must be video, diaporama or audio, got %q" $.File.Path $type }}
+  {{- end }}
+{{- end }}
+{{- return $type }}

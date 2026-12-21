@@ -1,0 +1,42 @@
+{{- /* Rows of a list and the steps of its rail. Dated productions run from the newest, one step per
+       year; long lists get one step per initial, or one for sections and one for pages; short ones
+       have one step per entry.
+       Context: dict with page (the section) and pages (in order). Returns a dict: lignes (slice of
+       dict page, code, etape) and etapes (labels). */ -}}
+{{- $pages := .pages }}
+{{- $n := len $pages }}
+{{- $datees := 0 }}
+{{- range $pages }}{{ if partial "annee.html" . }}{{ $datees = add $datees 1 }}{{ end }}{{ end }}
+{{- $parAnnee := and (in (slice "recherches" "transmission") .page.Section) (gt $n 1) (ge (mul $datees 2) $n) }}
+{{- $numerotees := and $n (findRE `^\d\d?-` (path.Base (index $pages 0).Path)) }}
+{{- $mixte := false }}
+{{- if gt $n 12 }}{{ $k := len (where $pages "IsSection" true) }}{{ $mixte = and (gt $k 0) (lt $k $n) }}{{ end }}
+{{- if $parAnnee }}
+  {{- $avec := slice }}{{ $sans := slice }}
+  {{- range $pages }}
+    {{- $a := partial "annee.html" . }}
+    {{- if $a }}{{ $avec = $avec | append (dict "k" (partial "cle-date.html" .) "p" .) }}{{ else }}{{ $sans = $sans | append . }}{{ end }}
+  {{- end }}
+  {{- $pages = slice }}
+  {{- range sort $avec "k" "desc" }}{{ $pages = $pages | append .p }}{{ end }}
+  {{- range $sans }}{{ $pages = $pages | append . }}{{ end }}
+{{- else if $mixte }}
+  {{- $pages = where $pages "IsSection" true | append (where $pages "IsSection" false) }}
+{{- end }}
+{{- $etapes := slice }}
+{{- $lignes := slice }}
+{{- $derniere := "" }}
+{{- range $i, $p := $pages }}
+  {{- $code := printf "%02d" (add $i 1) }}
+  {{- $etape := partial "court.html" . }}
+  {{- if $parAnnee }}
+    {{- $a := partial "annee.html" . }}
+    {{- $code = $a | default (i18n "sansAnnee") }}
+    {{- $etape = $a | default (i18n "sansDate") }}
+  {{- else if $mixte }}{{ $etape = cond .IsSection (i18n "modules") (i18n "fiches") }}
+  {{- else if and (gt $n 12) (not $numerotees) }}{{ $etape = substr (path.Base .Path) 0 1 | upper }}
+  {{- end }}
+  {{- if or (eq $i 0) (ne $etape $derniere) }}{{ $etapes = $etapes | append $etape }}{{ $derniere = $etape }}{{ end }}
+  {{- $lignes = $lignes | append (dict "page" . "code" $code "etape" (sub (len $etapes) 1)) }}
+{{- end }}
+{{- return (dict "lignes" $lignes "etapes" $etapes) }}

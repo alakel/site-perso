@@ -1,0 +1,72 @@
+{{ define "corps" }}
+  {{- /* Reading page (F4), after the tree: the path
+         at the head of the left margin, then media, title, standfirst and text; on the right the
+         children of the page: the numbered sections of its text, with the headings of the current
+         one below it, then its documents; on the rail its siblings, its parent at the foot. */}}
+  {{- $page := . }}
+  {{- $nav := partial "nav/contexte.html" . }}
+  {{- $sections := partial "lecture/sections.html" . }}
+  {{- $groupes := partial "lecture/calcul.html" . }}
+
+  <div class="lecture grille">
+    <span class="filet-v" aria-hidden="true"></span>
+    <main id="contenu" class="lecture-corps">
+      <article{{ if not .Content }} class="sans-texte"{{ end }}>
+        <div class="chemin grille-9">
+          {{ partial "nav/chemin.html" (dict "chemin" $nav.chemin) }}
+          {{- $genre := slice }}
+          {{- with partial "nature.html" . }}{{ $genre = $genre | append . }}{{ end }}
+          {{- with partial "media/type.html" . }}{{ $genre = $genre | append (i18n (cond (eq . "audio") "podcast" .)) }}{{ end }}
+          {{- with $genre }}
+          <p class="chemin-genre label">{{ delimit . " · " }}</p>
+          {{- end }}
+        </div>
+        {{- with partial "media/type.html" . }}
+        {{ partial (printf "media/%s.html" .) $page }}
+        {{- end }}
+        <header class="titre grille-9">
+          {{ partial "lecture/meta.html" . }}
+          <h1 class="enonce">{{ partial "lecture/insecables.html" .Title }}</h1>
+          {{- with .Description }}
+          <p class="chapo">{{ partial "lecture/insecables.html" . }}</p>
+          {{- end }}
+          {{- if not (or .Content $groupes) }}
+          <p class="a-venir legende" data-a-venir>{{ i18n "texteAVenir" }}</p>
+          {{- end }}
+        </header>
+        {{- with partial "lecture/contenu.html" . }}
+        <div class="texte grille-9" data-texte>
+          {{ . }}
+        </div>
+        {{- end }}
+        {{- with $groupes }}
+        <div class="calcul grille-9"><div class="panneau-liste">
+          {{- partial "pont/groupes.html" (dict "groupes" . "niveau" 2) }}
+        </div></div>
+        {{- end }}
+        {{- if not .Content }}{{ with partial "lecture/notice-donnees.html" . }}
+        {{ partial "lecture/notice.html" . }}
+        {{- end }}{{ end }}
+      </article>
+    </main>
+    <div class="lecture-cote" data-nav="enfants">
+      {{- if $sections }}
+      <nav aria-label="{{ i18n "sommaire" }}">
+        {{- range $i, $s := $sections }}
+        {{- $sous := slice }}{{ range first 3 $s.sous }}{{ $sous = $sous | append .titre }}{{ end }}
+        {{ partial "cellule.html" (dict "folio" (add $i 1) "titre" $s.titre "accroche" ($s.accroche | default (delimit $sous ", ")) "url" (printf "#%s" $s.id) "courante" (eq $i 0) "etat" "location" "section" true) }}
+        {{- with $s.sous }}
+        <ol class="cote-sous label">
+          {{- range . }}
+          <li><a href="#{{ .id }}">{{ .titre }}</a></li>
+          {{- end }}
+        </ol>
+        {{- end }}
+        {{- end }}
+      </nav>
+      {{- end }}
+      {{ partial "lecture/documents.html" . }}
+    </div>
+  </div>
+  {{ partial "nav/rail.html" (merge $nav (dict "page" .)) }}
+{{ end }}

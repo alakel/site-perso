@@ -1,0 +1,24 @@
+{{- /* One multiple-choice question answered without script: CSS shows the feedback of the checked
+       option. Params: question (required), explication (optional). Inner: one option per line; the
+       right one starts with "=". */ -}}
+{{- $q := .Get "question" -}}
+{{- if not $q }}{{ errorf "The %q shortcode requires a 'question' argument. See %s" .Name .Position }}{{ end -}}
+{{- $id := printf "quiz-%d" .Ordinal -}}
+{{- $lignes := slice -}}
+{{- range split (strings.TrimSpace .Inner) "\n" }}{{ with strings.TrimSpace . }}{{ $lignes = $lignes | append . }}{{ end }}{{ end -}}
+{{- $justes := 0 }}{{ range $lignes }}{{ if hasPrefix . "=" }}{{ $justes = add $justes 1 }}{{ end }}{{ end -}}
+{{- if ne $justes 1 }}{{ errorf "The %q shortcode needs exactly one option starting with '='. See %s" .Name .Position }}{{ end -}}
+<fieldset class="quiz">
+  <legend>{{ $q | .Page.RenderString }}</legend>
+  {{- range $i, $l := $lignes }}
+  {{- $juste := hasPrefix $l "=" }}
+  <div class="quiz-choix">
+    <input type="radio" name="{{ $id }}" id="{{ $id }}-{{ $i }}">
+    <label for="{{ $id }}-{{ $i }}">{{ strings.TrimSpace (strings.TrimPrefix "=" $l) | $.Page.RenderString }}</label>
+    <span class="quiz-retour {{ cond $juste "juste" "faux" }}">{{ cond $juste (i18n "quizJuste") (i18n "quizFaux") }}</span>
+  </div>
+  {{- end }}
+  {{- with .Get "explication" }}
+  <p class="quiz-explication">{{ . | $.Page.RenderString }}</p>
+  {{- end }}
+</fieldset>

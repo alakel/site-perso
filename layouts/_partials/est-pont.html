@@ -1,0 +1,2 @@
+{{- /* Reports whether a page is drawn as a full-screen deck: the home page and every section. */ -}}
+{{- return (or .IsHome (eq .Kind "section")) }}

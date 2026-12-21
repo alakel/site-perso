@@ -1,0 +1,31 @@
+{{- /* Header: name, root menu, languages, light/dark switch. */ -}}
+{{- $page := . }}
+<header class="entete">
+  <div class="entete-ligne grille label">
+    <a class="entete-nom" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} data-debut{{ end }}>{{ site.Title }}</a>
+    <nav class="menu-racine" aria-label="{{ i18n "navPrincipale" }}">
+      <ul>
+        <li>
+          <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page" data-debut{{ end }}>
+            {{- if .IsHome }}<span class="point" aria-hidden="true"></span>{{ end }}<span>{{ i18n "accueil" }}</span></a>
+        </li>
+        {{- range site.Menus.main }}{{ $nom := .Name }}{{ with .Page }}
+        {{- $courante := and (not $page.IsHome) (eq .Section $page.Section) }}
+        <li>
+          <a href="{{ .RelPermalink }}"{{ if $courante }} aria-current="{{ cond (.Eq $page) "page" "true" }}"{{ end }}>
+            {{- if $courante }}<span class="point" aria-hidden="true"></span>{{ end }}<span>{{ $nom }}</span></a>
+        </li>
+        {{- end }}{{ end }}
+      </ul>
+    </nav>
+    <div class="entete-outils">
+      {{- with site.GetPage "/recherche" }}
+      <a class="entete-recherche" href="{{ .RelPermalink }}"{{ if .Eq $page }} aria-current="page"{{ end }}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="5"></circle><path d="M9.7 9.7 13.3 13.3"></path></svg><span class="sr">{{ i18n "rechercher" }}</span></a>
+      {{- end }}
+      {{- range .Translations }}
+      <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+      {{- end }}
+      <button type="button" class="bascule label" data-bascule hidden aria-label="{{ i18n "inverser" }}"><span class="bascule-clair">{{ i18n "clair" }}</span><span class="bascule-barre" aria-hidden="true">/</span><span class="bascule-sombre">{{ i18n "sombre" }}</span></button>
+    </div>
+  </div>
+</header>

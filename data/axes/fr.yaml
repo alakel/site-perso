@@ -1,0 +1,11 @@
+# Question and period of each research line, taken from the site plan (v0.6, section 2).
+# The description of the page, when it has one, replaces the question. To be reviewed by Amar.
+gouvernance-du-numerique:
+  periode: "Depuis la thèse de 2005 ; résurgence en 2025-2026."
+  question: "Technologies, société et gouvernance : de l’État cybernétique et de l’administration électronique à la gouvernance des agents discursifs artificiels."
+corpus-et-reseaux:
+  periode: "Depuis 2009."
+  question: "Constituer avec MyWebIntelligence des corpus web structurés, et les lire par l’analyse de réseaux."
+hermeneutique-computationnelle:
+  periode: "Lancée avec l’HDR (2026), préparée depuis 2020."
+  question: "La méthode pour interpréter les corpus, y compris les corpus hybrides, où les textes produits par les LLM se mêlent au web."

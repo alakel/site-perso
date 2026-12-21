@@ -1,0 +1,14 @@
+{{- /* Path: the ancestors of the page from level 1 down to its parent, one line each, to climb back
+       quickly. The home page (it heads the main menu) and the page itself (its title says where one
+       is) are left out; on level 1 there is no path. The locomotive stands on the last line, the
+       deepest ancestor. Context: dict with chemin (slice of pages). */ -}}
+{{- with .chemin }}
+<nav class="arbre" data-nav="chemin" aria-label="{{ i18n "chemin" }}">
+  <span class="arbre-voie" aria-hidden="true"></span>
+  <ol class="label">
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}" title="{{ .LinkTitle }}"><span class="folio">{{ printf "%02d" (partial "nav/rang.html" .) }}</span><span class="arbre-nom">{{ partial "court.html" . }}</span></a></li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}

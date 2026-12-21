@@ -1,0 +1,41 @@
+# English copy of fr.yaml, limited to the parts that exist in English. Translation to be reviewed by
+# Amar; bracketed text marks facts still to write.
+parties:
+  auteur:
+    accroche: "Who speaks, and from where."
+  recherches:
+    accroche: "The research programme and its three lines."
+    surtitre: "Research programme"
+
+portrait:
+  rail: ["Portrait", "Career", "Positions"]
+  geant: "Lakel"
+  identite:
+    - "Maître de conférences HDR (associate professor) in information and communication sciences."
+    - "Université Bordeaux Montaigne. MICA, E3D team. Head of IRASHS."
+  devise: ["Reading discourses.", "Measuring networks."]
+  vers_programme: "Read the programme"
+  photo: ""
+  photo_alt: "Portrait of Amar Lakel"
+  photo_vide: "Portrait, black and white"
+  parcours:
+    etapes:
+      - annee: "2026"
+        texte: "Habilitation à diriger des recherches (HDR), defended in January."
+      - annee: "[Year]"
+        texte: "[Position, institution]"
+      - annee: "[Year]"
+        texte: "[Doctorate, discipline, institution]"
+    lien: "Full career"
+  fonctions:
+    lignes:
+      - intitule: "Position"
+        texte: "Maître de conférences HDR, section 71, Université Bordeaux Montaigne."
+      - intitule: "Laboratory"
+        texte: "MICA, E3D team."
+      - intitule: "Head of"
+        texte: "IRASHS."
+      - intitule: "[Other]"
+        texte: "[Editorial and scientific responsibilities, to be completed]"
+    lien: "All positions"
+  cv: "CV"

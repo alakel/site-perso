@@ -1,0 +1,935 @@
+/* Deck pages (home and sections): the scene fills the window, content on nine columns, parts on three.
+   Without the script, the panels stack and every link works. */
+
+.scene {
+  position: relative;
+  padding: 0 var(--m);
+}
+
+.scene-contenu {
+  grid-column: 1 / 10;
+  position: relative;
+  min-width: 0;
+}
+
+.panneau {
+  padding: 24px 0;
+}
+
+.parties {
+  grid-column: 10 / 13;
+  position: relative;
+  /* Above the rail, so that the lower cross of the hairline stays whole. */
+  z-index: 1;
+  min-width: 0;
+}
+
+html:not(.js) button.partie,
+html:not(.js) .page-pont .rail:not(.rail--freres),
+html:not(.js) .portrait-volets {
+  display: none;
+}
+
+/* Sections: the path on columns one and two, the window on three to nine, the children on ten to
+   twelve. Inside the window the grid has seven columns. */
+.scene--arbre > .arbre {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 24px;
+}
+
+.scene--arbre .scene-contenu {
+  grid-column: 3 / 10;
+}
+
+.scene--arbre .grille-9 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.scene--arbre .panneau-legende {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+}
+
+.scene--arbre .panneau--colonnes .panneau-legende {
+  grid-row: auto;
+}
+
+.scene--arbre .panneau .enonce {
+  grid-column: 1 / -1;
+}
+
+.scene--arbre .panneau-propos {
+  grid-column: 1 / 6;
+}
+
+.scene--arbre .panneau--liste .panneau-legende {
+  grid-column: 1 / 3;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scene--arbre .panneau-liste {
+  grid-column: 3 / 8;
+}
+
+.scene--arbre .portrait-identite,
+.scene--arbre .portrait-devise {
+  grid-column: 1 / 5;
+}
+
+.scene--arbre .portrait-devise {
+  grid-row: 2;
+  padding-top: 0;
+}
+
+.scene--arbre .portrait-calques {
+  grid-column: 5 / 8;
+  grid-row: 1 / span 2;
+  margin-top: 24px;
+}
+
+/* The giant name fills seven columns instead of nine. */
+.scene--arbre .geant {
+  font-size: min(calc(13.6vw - 8px), 48vh);
+}
+
+.portrait-volets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+/* Children grouped by year or initial: a heading before each group */
+.parties-groupe {
+  margin: 0;
+  padding: 16px 0 4px;
+  color: var(--slate);
+}
+
+.parties-vide {
+  margin: 0;
+  padding: 24px 0;
+}
+
+.parties .partie[aria-current] .partie-titre {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.parties .filet-v {
+  left: calc(var(--g) / -2);
+  top: 0;
+  bottom: 0;
+}
+
+.parties-liste {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.parties-liste .partie {
+  flex: 1 1 0;
+  min-height: min-content;
+}
+
+/* More than five parts: number and title on one line */
+.parties--dense .partie {
+  padding: 10px 0;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+}
+
+.parties--dense .partie-tete {
+  flex: 0 0 40px;
+}
+
+.parties--dense .partie .point {
+  position: absolute;
+  right: 0;
+}
+
+.parties--dense .partie-texte {
+  flex: 1 1 auto;
+  padding-right: 24px;
+  gap: 2px;
+}
+
+.parties--dense .partie-titre {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+/* Head of a panel: label and legend on two columns, statement on seven */
+
+.panneau-legende {
+  grid-column: 1 / 3;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.panneau-legende > .label {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.panneau .enonce {
+  grid-column: 3 / 10;
+}
+
+.panneau-propos {
+  grid-column: 3 / 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.panneau-propos p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+/* Statement on top, entries in columns at the bottom */
+
+.panneau--colonnes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.panneau--colonnes .grille-9 {
+  row-gap: 40px;
+}
+
+/* The margin spans statement and text: its height does not push them apart. */
+.panneau--colonnes .panneau-legende {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.colonnes {
+  --colonnes: 4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  gap: 24px var(--g);
+}
+
+.colonne {
+  height: 100%;
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: break-word;
+}
+
+.colonne:hover {
+  text-decoration: none;
+}
+
+.colonne:hover .colonne-titre {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.colonne-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.colonne-code .point {
+  opacity: 0;
+}
+
+.est-courant .colonne-code .point {
+  opacity: 1;
+}
+
+.colonne-titre {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+/* Narrow columns: long words are cut with a hyphen. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .colonne-titre {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 13 5 4;
+  }
+}
+
+.js .panneau .colonnes > * {
+  color: var(--slate);
+}
+
+.js .panneau .colonnes > .est-courant,
+.js .panneau .colonnes > :hover {
+  color: var(--ink);
+}
+
+/* Record of a page (notice): the same columns, and a list of terms */
+
+.notice dd {
+  margin: 0;
+}
+
+.notice.colonnes > .colonne:hover .colonne-titre {
+  text-decoration: none;
+}
+
+.notice a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Entries in rows */
+
+.panneau--liste .panneau-legende {
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+
+.panneau-liste {
+  grid-column: 3 / 10;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.lignes li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 20px 0;
+}
+
+.ligne-code {
+  flex: 0 0 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--slate);
+}
+
+.ligne-code .point {
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+
+.est-courant .ligne-code {
+  color: var(--ink);
+}
+
+.est-courant .ligne-code .point {
+  opacity: 1;
+}
+
+.ligne-titre {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.ligne-type {
+  flex: 0 0 auto;
+  color: var(--slate);
+}
+
+/* Rows under a heading each, one rail step per group */
+
+.groupe + .groupe {
+  margin-top: 40px;
+}
+
+.groupe-titre {
+  margin: 0;
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--slate);
+}
+
+.groupe-titre .point {
+  flex-basis: 0;
+  width: 0;
+  margin-right: -8px;
+  transition: flex-basis 400ms var(--out), margin 400ms var(--out);
+}
+
+.est-courant > .groupe-titre {
+  color: var(--ink);
+}
+
+.est-courant > .groupe-titre .point {
+  flex-basis: 8px;
+  margin-right: 0;
+}
+
+.groupe-nombre {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.groupe .ligne {
+  padding: 14px 0;
+}
+
+.groupe .ligne-titre {
+  font-size: 18px;
+}
+
+/* Search */
+
+.recherche-champ {
+  width: 100%;
+  margin: -4px 0 24px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--ink);
+  font: 400 var(--enonce) / 1.1 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.recherche-champ::placeholder {
+  color: var(--slate);
+  opacity: 1;
+}
+
+.recherche-champ:focus-visible {
+  outline: none;
+  border-bottom-width: 4px;
+  padding-bottom: 10px;
+}
+
+/* The browser draws this cross in blue. */
+.recherche-champ::-webkit-search-cancel-button {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0);
+}
+
+/* A reading page without a text: the same composition as a deck, title on top, record at the bottom */
+
+.sans-texte .calcul {
+  margin-top: 48px;
+}
+
+.sans-texte .notice {
+  padding: 48px 0 24px;
+}
+
+/* Page not found */
+
+.perdu {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 24px var(--m) 0;
+  overflow: hidden;
+}
+
+.perdu .grille {
+  row-gap: 40px;
+}
+
+.perdu .label {
+  margin: 0;
+}
+
+.perdu > .grille > .label {
+  grid-column: 1 / 3;
+}
+
+.perdu .enonce {
+  grid-column: 3 / 10;
+}
+
+.perdu-texte {
+  grid-column: 3 / 7;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.perdu-texte p {
+  margin: 0 0 16px;
+}
+
+/* Figures are taller than capitals, and the 4 leans out on the left. */
+.perdu .geant {
+  height: 0.76em;
+  margin: 0;
+}
+
+.perdu .geant span {
+  margin: 0;
+}
+
+.panneau .lien-point {
+  align-self: flex-start;
+}
+
+.panneau-contenu {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Portrait: identity, statement, three layers, and the giant word */
+
+.panneau--portrait {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.portrait {
+  flex: 1 1 auto;
+}
+
+.portrait-identite {
+  grid-column: 1 / 3;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.portrait-identite p:first-child {
+  color: var(--ink);
+}
+
+.portrait-devise {
+  grid-column: 3 / 7;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.portrait-calques {
+  grid-column: 7 / 10;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.calque-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--mist);
+  filter: grayscale(1);
+}
+
+.calque-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.calque-photo:has(img) {
+  padding: 0;
+}
+
+.calque--texte {
+  padding-top: 24px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.calque--texte h2 {
+  margin: 0;
+}
+
+.fiche {
+  --terme: 64px;
+  width: 100%;
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.fiche--large {
+  --terme: 88px;
+}
+
+.fiche > div {
+  display: grid;
+  grid-template-columns: var(--terme) minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fiche dt {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.fiche dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.fiche sup {
+  line-height: 0;
+}
+
+.geant {
+  flex: 0 0 auto;
+  height: 0.7em;
+  overflow: hidden;
+  font-size: min(calc(17.6vw - 8px), 62vh);
+}
+
+.geant h1,
+.geant span {
+  display: block;
+  margin: -0.05em 0 0 -0.045em;
+  font-family: var(--font-display);
+  font-size: 1em;
+  line-height: 0.8;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* Full screen, one panel at a time */
+
+@media (min-width: 901px) {
+  .lecture-corps:has(.sans-texte) {
+    align-self: stretch;
+    padding-bottom: 0;
+  }
+
+  .sans-texte {
+    min-height: calc(100vh - var(--entete) - var(--rail));
+    min-height: calc(100dvh - var(--entete) - var(--rail));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sans-texte .notice {
+    margin-top: auto;
+  }
+
+  /* Very short windows: the page scrolls, down to its minimum height. */
+  html[data-page="pont"] {
+    overflow-y: auto;
+  }
+
+  /* Filters come first in the source, and sit beside the results. */
+  .scene[data-recherche] > * {
+    grid-row: 1;
+  }
+
+  .js .page-pont {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: var(--entete) minmax(0, 1fr) var(--rail);
+    /* Anything a browser extension slips into <body> lands in a zero-height row. */
+    grid-auto-rows: 0;
+  }
+
+  /* Rows are named by element, not by source order: an injected node cannot shift them. */
+  .js .page-pont > .entete { grid-row: 1; }
+  .js .page-pont > .scene { grid-row: 2; }
+  .js .page-pont > .rail { grid-row: 3; }
+
+  .js .scene,
+  .js .scene-contenu,
+  .js .parties {
+    min-height: 0;
+  }
+
+  .js .parties-liste {
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--slate) transparent;
+  }
+
+  /* 4 px bleed on each side, so that focus rings are not cut by the scrolling box */
+  .js .panneau {
+    position: absolute;
+    inset: 0 -4px;
+    padding-inline: 4px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+    transform: translateX(-106%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 480ms var(--in), opacity 160ms linear 320ms, visibility 0s linear 480ms;
+  }
+
+  .js .panneau.est-actif {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: transform 1000ms var(--out) 220ms, opacity 200ms linear 220ms, visibility 0s linear 220ms;
+  }
+
+  .js .portrait {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .js .portrait-calques {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .js .calque {
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--slate) transparent;
+    transform: translateY(101%);
+    visibility: hidden;
+    transition: transform 900ms var(--out), visibility 0s linear 900ms;
+  }
+
+  .js .calque.est-avant {
+    transform: translateY(-101%);
+  }
+
+  .js .calque.est-actif {
+    transform: none;
+    visibility: visible;
+    transition: transform 900ms var(--out), visibility 0s;
+  }
+
+  .js .calque-photo {
+    min-height: 0;
+  }
+}
+
+/* Short windows: the hooks go first, then the air */
+@media (min-width: 901px) and (max-height: 740px) {
+  .parties:not(.parties--dense) .partie {
+    padding: 12px 0;
+    gap: 4px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 780px) {
+  .fiche > div {
+    padding: 8px 0;
+  }
+
+  .calque--texte {
+    padding-top: 16px;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 660px) {
+  .parties .partie .legende {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-pont {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scene {
+    flex: 1 0 auto;
+    display: block;
+  }
+
+  .js .panneau:not(.est-actif) {
+    display: none;
+  }
+
+  /* A new part slides in as it is displayed; not on arrival, the whole scene does it then. */
+  .js .panneau.est-entrant.est-actif {
+    animation: de-gauche 700ms var(--out) backwards;
+  }
+
+  .panneau .grille-9,
+  .portrait {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .panneau--liste .panneau-legende {
+    position: static;
+  }
+
+  .panneau--portrait {
+    padding: 24px 0;
+    gap: 24px;
+  }
+
+  .portrait-calques {
+    margin-bottom: 0;
+  }
+
+  /* One frame for the three layers: a step never moves what follows. */
+  .js .portrait-calques {
+    display: grid;
+    align-items: start;
+    min-height: calc((100vw - 2 * var(--m)) * 1.25);
+  }
+
+  .calque-photo {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+
+  .js .calque:not(.est-actif) {
+    display: none;
+  }
+
+  .geant {
+    font-size: calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 2 * var(--m)) / 4.24);
+  }
+
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perdu .grille {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .parties {
+    margin-top: 24px;
+  }
+
+  .parties:not(.parties--dense) .partie {
+    min-height: 104px;
+  }
+
+  /* Search: the filters take one line that scrolls, the field stays in the first screen. */
+  [data-recherche] .parties {
+    margin-top: 0;
+  }
+
+  [data-recherche] .parties-liste {
+    flex-direction: row;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  [data-recherche] .parties--dense .partie {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 0;
+    border-top: 0;
+  }
+
+  [data-recherche] .partie::before {
+    top: auto;
+    bottom: 8px;
+    height: 1px;
+  }
+
+  [data-recherche] .partie-tete {
+    display: none;
+  }
+
+  [data-recherche] .parties--dense .partie-texte {
+    padding-right: 0;
+  }
+
+  [data-recherche] .parties--dense .partie-titre {
+    font-size: 15px;
+  }
+
+  .ligne {
+    flex-wrap: wrap;
+  }
+
+  .ligne-titre {
+    flex: 1 1 200px;
+    font-size: 18px;
+  }
+
+  /* Room for the sticky rail when a step brings its entry into view */
+  [data-ligne],
+  .calque {
+    scroll-margin: 16px 0 128px;
+  }
+
+  .page-pont .rail {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

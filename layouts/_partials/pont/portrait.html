@@ -1,0 +1,62 @@
+{{- /* First panel of the home page: identity, statement, three layers that slide vertically with the
+       rail steps (photo, path, functions), and the giant name.
+       Context: dict with p (portrait copy), rang, programme (index of the research panel, or -1),
+       volets (bool: the layers get their own buttons, where the rail shows the siblings). */ -}}
+{{- $p := .p }}
+{{- $n := add .rang 1 }}
+<section class="panneau panneau--portrait{{ if eq .rang 0 }} est-actif{{ end }}" id="partie-{{ $n }}" data-partie aria-labelledby="titre-partie-{{ $n }}">
+  <div class="portrait grille-9">
+    <div class="portrait-identite">
+      {{- range $p.identite }}
+      <p class="legende">{{ . | safeHTML }}</p>
+      {{- end }}
+    </div>
+    <div class="portrait-devise">
+      <p class="enonce">{{ delimit $p.devise "<br>" | safeHTML }}</p>
+      {{- if ge .programme 0 }}{{ with site.GetPage "/recherches" }}
+      <a class="lien-point label" href="{{ .RelPermalink }}" data-vers-partie="{{ $.programme }}"><span class="point" aria-hidden="true"></span>{{ $p.vers_programme }}</a>
+      {{- end }}{{ end }}
+      {{- if .volets }}
+      <div class="portrait-volets label" role="group" aria-label="{{ i18n "voletsPortrait" }}">
+        {{- range $j, $nom := $p.rail }}
+        <button type="button" class="rail-cran" data-etape aria-pressed="{{ if eq $j 0 }}true{{ else }}false{{ end }}"><span>{{ $nom }}</span></button>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <div class="portrait-calques">
+      <div class="calque est-actif" data-calque>
+        <div class="calque-photo">
+          {{- with $p.photo }}
+          <img src="{{ . | relURL }}" alt="{{ $p.photo_alt }}">
+          {{- else }}
+          <span class="legende">{{ $p.photo_vide }}</span>
+          {{- end }}
+        </div>
+      </div>
+      <div class="calque calque--texte" data-calque>
+        <h2 class="label">{{ index $p.rail 1 }}</h2>
+        <dl class="fiche">
+          {{- range $p.parcours.etapes }}
+          <div><dt>{{ .annee }}</dt><dd>{{ .texte | safeHTML }}</dd></div>
+          {{- end }}
+        </dl>
+        {{- with site.GetPage "/auteur/profil/parcours" }}
+        <a class="lien-point label" href="{{ .RelPermalink }}"><span class="point" aria-hidden="true"></span>{{ $p.parcours.lien }}</a>
+        {{- end }}
+      </div>
+      <div class="calque calque--texte" data-calque>
+        <h2 class="label">{{ index $p.rail 2 }}</h2>
+        <dl class="fiche fiche--large">
+          {{- range $p.fonctions.lignes }}
+          <div><dt>{{ .intitule }}</dt><dd>{{ .texte | safeHTML }}</dd></div>
+          {{- end }}
+        </dl>
+        {{- with site.GetPage "/auteur/profil/fonctions" }}
+        <a class="lien-point label" href="{{ .RelPermalink }}"><span class="point" aria-hidden="true"></span>{{ $p.fonctions.lien }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+  <div class="geant"><h1 id="titre-partie-{{ $n }}" aria-label="{{ site.Params.auteur }}">{{ $p.geant }}</h1></div>
+</section>

@@ -1,0 +1,9 @@
+{{- /* Year of a page: params.annee, its date, or the first year of its file name; "" when there is
+       none. The date of a section is skipped: Hugo takes it from its newest page. */ -}}
+{{- $a := "" }}
+{{- with .Params.annee }}{{ $a = string . }}
+{{- else }}
+  {{- if not (or .IsSection .Date.IsZero) }}{{ $a = .Date.Format "2006" }}
+  {{- else }}{{ with findRE `(?:19|20)\d\d` (path.Base .Path) 1 }}{{ $a = index . 0 }}{{ end }}{{ end }}
+{{- end }}
+{{- return $a }}

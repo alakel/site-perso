@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ .Title }}{{ if not .IsHome }} | {{ site.Title }}{{ end }}</title>
+{{- with .Description }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- /* Before first paint: mark that scripts run, play the entrances unless a page transition
+       does it, and apply what the reader chose: a fixed mode on reading pages, an inversion of
+       the alternating backgrounds on decks. */}}
+<script>(function(d){d.classList.add("js","entrees");try{if(d.dataset.page==="lecture"){var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}else if(localStorage.getItem("inverse")==="1"){d.dataset.inverse="1";d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"}}catch(e){}addEventListener("pagereveal",function(e){if(e.viewTransition)d.classList.remove("entrees")})})(document.documentElement);</script>
+<link rel="preload" href="{{ "fonts/InterTight-Variable-Latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $styles := slice
+  (resources.Get "css/tokens.css")
+  (resources.Get "css/base.css")
+  (resources.Get "css/pont.css")
+  (resources.Get "css/lecture.css")
+  | resources.Concat "css/styles.css" | minify }}
+{{- /* transitions.css is added after minification, which would drop @view-transition. */}}
+{{- $css := slice $styles (resources.Get "css/transitions.css") | resources.Concat "css/site.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $scripts := slice "js/site.js" }}
+{{- if partial "est-pont.html" . }}{{ $scripts = $scripts | append (cond (eq .Path "/recherche") "js/recherche.js" "js/pont.js") }}{{ end }}
+{{- if partial "media/type.html" . }}{{ $scripts = $scripts | append "js/media.js" }}{{ end }}
+{{- range $scripts }}
+{{- $js := resources.Get . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}

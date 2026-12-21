@@ -1,0 +1,15 @@
+{{- /* Research outputs of the site: pages of /recherches whose nature is in the list, sections
+       included (a book or a project may hold pages). What belongs to an output (chapters of a book,
+       sessions of a seminar) is not an output of its own.
+       Context: slice of natures. Returns a slice of pages. */ -}}
+{{- $toutes := slice "publication" "ouvrage" "communication" "projet" "logiciel" "donnees" "carte" }}
+{{- $natures := . }}
+{{- $r := slice }}
+{{- range where site.Pages "Section" "recherches" }}
+  {{- if in $natures .Params.nature }}
+    {{- $partie := false }}
+    {{- range .Ancestors }}{{ if in $toutes .Params.nature }}{{ $partie = true }}{{ end }}{{ end }}
+    {{- if not $partie }}{{ $r = $r | append . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return $r }}

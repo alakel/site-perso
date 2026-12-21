@@ -1,0 +1,6 @@
+{{- /* Rank of a page among the children of its parent, from 1; 0 for the home page.
+       Context: a page. */ -}}
+{{- $p := . }}
+{{- $r := 0 }}
+{{- with .Parent }}{{ range $i, $e := partialCached "nav/enfants.html" . .Path site.Language.Lang }}{{ if .page.Eq $p }}{{ $r = add $i 1 }}{{ end }}{{ end }}{{ end }}
+{{- return $r }}

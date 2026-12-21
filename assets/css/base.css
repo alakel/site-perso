@@ -1,0 +1,954 @@
+/* Fonts, base, and the frame shared by every page: header, column of parts, rail. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/Archivo-Variable-Latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/InterTight-Variable-Latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/InterTight-Italic-Variable-Latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+.js {
+  transition: --paper var(--fond), --ink var(--fond), --slate var(--fond), --mist var(--fond), --rule var(--fond);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* The page runs under the notch of a phone held sideways. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+[data-debut]:hover,
+[data-vers-partie].lien-point:hover {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Small parts of the system */
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+}
+
+.grille-9 {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: var(--g);
+}
+
+.label {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.legende {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.folio {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--folio);
+}
+
+.enonce {
+  margin: -4px 0 0;
+  font-size: var(--enonce);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.point {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+
+.lien-point {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: var(--m);
+  top: -100px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lien-evitement:focus {
+  top: 8px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header: name, root menu, light/dark switch, hairline */
+
+.entete {
+  position: relative;
+  background: var(--paper);
+  view-transition-name: entete;
+}
+
+.entete::after {
+  content: "";
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+}
+
+.entete-ligne {
+  height: var(--entete);
+  padding: 0 var(--m);
+  align-items: center;
+}
+
+.entete a,
+.bascule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.entete-nom {
+  grid-column: 1 / 3;
+  justify-self: start;
+}
+
+.menu-racine {
+  grid-column: 3 / 10;
+  min-width: 0;
+}
+
+.menu-racine ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 0 clamp(14px, 2.78vw, 40px);
+}
+
+.menu-racine [aria-current] > span:last-child {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.entete-outils {
+  grid-column: 10 / 13;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Small laptops and tablets: the menu needs more than its columns. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .entete-ligne {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 16px;
+  }
+
+  .menu-racine ul {
+    gap: 0 12px;
+  }
+
+  .entete-outils {
+    gap: 8px;
+  }
+}
+
+.bascule {
+  letter-spacing: 0.06em;
+}
+
+.entete .entete-recherche {
+  justify-content: center;
+  min-width: 44px;
+}
+
+.entete-recherche svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.entete-recherche[aria-current] svg {
+  stroke-width: 2.5;
+}
+
+.bascule-clair {
+  color: var(--mot-clair);
+}
+
+.bascule-sombre {
+  color: var(--mot-sombre);
+}
+
+.bascule-barre {
+  color: var(--slate);
+}
+
+/* Column of parts: cells under a hairline, a 2 px bar that draws itself, a dot on the current one */
+
+.partie {
+  position: relative;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.partie:first-child {
+  border-top-color: transparent;
+}
+
+.partie:hover {
+  text-decoration: none;
+}
+
+.partie::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--out);
+}
+
+.partie:hover::before,
+.partie:focus-visible::before,
+.partie[aria-current]::before,
+.partie[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+
+.partie:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.partie-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.partie .point {
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+
+.partie[aria-current] .point,
+.partie[aria-pressed="true"] .point {
+  opacity: 1;
+}
+
+.partie-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.partie-titre {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+
+.partie[aria-current] .partie-titre,
+.partie[aria-pressed="true"] .partie-titre {
+  font-weight: 600;
+}
+
+/* Vertical hairline with a cross at each end */
+
+.filet-v {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(var(--rule), var(--rule)) top / 1px 100% no-repeat;
+  pointer-events: none;
+}
+
+.filet-v::before,
+.filet-v::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 1px 9px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 9px 1px no-repeat;
+}
+
+.filet-v::before {
+  top: -5px;
+}
+
+.filet-v::after {
+  bottom: -5px;
+}
+
+/* Rail: part number, hatched track with its locomotive, steps four by four, arrows */
+
+.rail {
+  position: relative;
+  background: var(--paper);
+  view-transition-name: rail;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  top: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: right center;
+}
+
+.rail-ligne {
+  height: var(--rail);
+  padding: 0 var(--m);
+  align-items: center;
+}
+
+.rail-nom {
+  grid-column: 1 / 3;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.rail-nom .label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-piste {
+  --cols: 4;
+  --pos: 0;
+  grid-column: 3 / 10;
+  position: relative;
+  height: var(--rail);
+  min-width: 0;
+}
+
+.rail-voie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 7px;
+  border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(110.5deg, var(--slate) 0 1px, transparent 1px 10px);
+}
+
+.rail-loco {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / var(--cols));
+  height: 7px;
+  transform: translateX(calc(var(--pos) * 100%));
+  transition: transform 800ms var(--out);
+}
+
+.rail-loco::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 7px;
+  margin-left: 2px;
+  background: var(--ink);
+  transform: skewX(-20.5deg);
+}
+
+.rail-groupe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% / var(--cols));
+  overflow: hidden;
+  transform: translateY(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 200ms linear, opacity 200ms linear, visibility 0s linear 200ms;
+}
+
+/* Empty tail: the last page of steps can scroll to its own first column. */
+.rail-groupe::after {
+  content: "";
+  grid-column: span 4;
+}
+
+.rail-groupe.est-actif {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: transform 700ms var(--out) 260ms, opacity 300ms linear 260ms, visibility 0s linear 260ms;
+}
+
+.rail-cran {
+  justify-self: start;
+  max-width: calc(100% - 16px);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--slate);
+}
+
+.rail-cran > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+}
+
+.rail-cran:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rail-cran[aria-current],
+.rail-cran[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.rail-cran[aria-current] > span,
+.rail-cran[aria-pressed="true"] > span {
+  border-bottom-color: var(--ink);
+}
+
+.rail-cran:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.rail-outils {
+  grid-column: 10 / 13;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.rail-compteur {
+  margin-right: 12px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Search: no arrows after the counter */
+.rail-compteur:last-child {
+  margin-right: 0;
+}
+
+.fleche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 18px;
+}
+
+/* The last arrow ends on the margin; the forward one is hidden at the end of a section. */
+.fleche:last-child,
+.fleche:has(+ .fleche[hidden]) {
+  justify-content: flex-end;
+}
+
+.fleche:hover {
+  text-decoration: none;
+}
+
+/* Rail of siblings: the parent on the left, as a link. Each step fills its column, so that the
+   track moves by whole pages of four to the one that holds the current page (--page, set at build
+   time). */
+.rail--freres .rail-cran {
+  justify-self: stretch;
+  max-width: none;
+  transform: translateX(calc(var(--page, 0) * var(--cols) * -100%));
+}
+
+.rail--freres .rail-cran > span {
+  max-width: calc(100% - 16px);
+}
+
+.rail-nom a {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.rail-nom a:hover {
+  text-decoration: none;
+}
+
+.rail-nom a:hover .label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Path: a vertical track on the left, one line per ancestor, the locomotive on the deepest */
+.arbre {
+  position: relative;
+  min-width: 0;
+  padding-left: 24px;
+}
+
+.arbre-voie {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  border-right: 1px solid var(--rule);
+  background: repeating-linear-gradient(20.5deg, var(--slate) 0 1px, transparent 1px 10px);
+}
+
+.arbre ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arbre a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 36px;
+  padding: 8px 0;
+  color: var(--slate);
+}
+
+.arbre li:nth-child(2) a { padding-left: 12px; }
+.arbre li:nth-child(3) a { padding-left: 24px; }
+.arbre li:nth-child(4) a { padding-left: 36px; }
+.arbre li:nth-child(5) a { padding-left: 48px; }
+.arbre li:nth-child(6) a { padding-left: 60px; }
+
+.arbre a:hover,
+.arbre li:last-child a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.arbre-nom {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Absolutely placed without top: it stays at the height of its line, on the track. */
+.arbre li:last-child a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 7px;
+  height: 28px;
+  margin-top: -4px;
+  background: var(--ink);
+  transform: skewY(-20.5deg);
+}
+
+/* Entrances: hairlines draw themselves, then each block arrives from its own edge.
+   html.entrees is set before first paint, and dropped when a page transition plays instead. */
+
+@keyframes du-haut {
+  from {
+    transform: translateY(-110%);
+  }
+}
+
+/* Off by one full screen, not by its own width: a block that starts right of the path (columns
+   three to nine) would otherwise wait with its right edge showing over the path. */
+@keyframes de-gauche {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+
+@keyframes de-droite {
+  from {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes du-bas {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes trait-h {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes trait-v {
+  from {
+    background-size: 1px 0;
+  }
+}
+
+.entrees .entete::after {
+  animation: trait-h 900ms var(--out) backwards;
+}
+
+.entrees .rail::before {
+  animation: trait-h 900ms var(--out) 80ms backwards;
+}
+
+.entrees .filet-v {
+  animation: trait-v 900ms var(--out) 160ms backwards;
+}
+
+.entrees .entete-ligne {
+  animation: du-haut 900ms var(--out) 200ms backwards;
+}
+
+.entrees .scene-contenu,
+.entrees .lecture-corps:has(.sans-texte) {
+  animation: de-gauche 1200ms var(--out) 320ms backwards;
+}
+
+.entrees .partie,
+.entrees .parties-groupe {
+  animation: de-droite 1100ms var(--out) 460ms backwards;
+}
+
+.entrees .partie:nth-child(2) {
+  animation-delay: 540ms;
+}
+
+.entrees .partie:nth-child(3) {
+  animation-delay: 620ms;
+}
+
+.entrees .partie:nth-child(4) {
+  animation-delay: 700ms;
+}
+
+.entrees .partie:nth-child(n + 5) {
+  animation-delay: 780ms;
+}
+
+.entrees .rail-ligne {
+  animation: du-bas 900ms var(--out) 860ms backwards;
+}
+
+.entrees .entete,
+.entrees .rail {
+  overflow: clip;
+}
+
+/* From one page to the next, the frame stays, the content leaves by the left and the next one
+   enters, the column slides on the right. Browsers without support simply navigate. */
+
+.scene-contenu,
+.lecture-corps {
+  view-transition-name: contenu;
+}
+
+.parties,
+.lecture-cote {
+  view-transition-name: parties;
+}
+
+::view-transition-group(contenu),
+::view-transition-group(parties) {
+  animation: none;
+}
+
+::view-transition-old(contenu) {
+  animation: vt-gauche 480ms var(--in) both;
+}
+
+::view-transition-new(contenu) {
+  animation: de-gauche 1000ms var(--out) 320ms both;
+}
+
+::view-transition-old(parties) {
+  animation: vt-droite 480ms var(--in) both;
+}
+
+::view-transition-new(parties) {
+  animation: de-droite 1000ms var(--out) 320ms both;
+}
+
+@keyframes vt-gauche {
+  to {
+    transform: translateX(-100vw);
+  }
+}
+
+@keyframes vt-droite {
+  to {
+    transform: translateX(140%);
+  }
+}
+
+/* Phones and tablets: everything stacks */
+
+@media (max-width: 900px) {
+  .entete-ligne {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+
+  .entete-outils {
+    /* As wide as one line with the name allows, language link included */
+    gap: clamp(8px, calc(50vw - 170px), 20px);
+    margin-left: auto;
+  }
+
+  .menu-racine {
+    order: 3;
+    flex: 1 1 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu-racine ul {
+    gap: 0 24px;
+  }
+
+  .filet-v,
+  .rail-loco {
+    display: none;
+  }
+
+  .rail-ligne {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+  }
+
+  .rail-nom {
+    flex: 1 1 0;
+  }
+
+  .rail-piste {
+    order: 3;
+    flex: 1 1 100%;
+    height: auto;
+    padding-top: 22px;
+  }
+
+  .rail-groupe {
+    position: static;
+    display: none;
+    transition: none;
+  }
+
+  .rail-groupe::after {
+    content: none;
+  }
+
+  .rail-groupe.est-actif {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    transition: none;
+  }
+
+  .rail-cran,
+  .rail--freres .rail-cran {
+    flex: 0 0 auto;
+    max-width: 80vw;
+    transform: none;
+  }
+
+  /* The path takes one line that scrolls, levels separated by a chevron. */
+  .arbre {
+    padding-left: 0;
+  }
+
+  .arbre-voie,
+  .arbre li:last-child a::before,
+  .arbre .folio {
+    display: none;
+  }
+
+  /* Room for the focus ring, which the scrolling line would cut. */
+  .arbre ol {
+    display: flex;
+    margin: 0 -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .arbre li {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .arbre li:not(:last-child)::after {
+    content: "›" / "";
+    margin: 0 10px;
+    color: var(--slate);
+  }
+
+  .arbre li:nth-child(n) a {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .entete-outils,
+  .menu-racine,
+  .rail,
+  .filet-v {
+    display: none;
+  }
+}

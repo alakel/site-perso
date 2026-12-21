@@ -1,0 +1,6 @@
+{{- /* Label of the nature of a page (params.nature), or "". Under /auteur, "portrait" and "parcours"
+       only serve the templates: shown, they would repeat or contradict the titles. */ -}}
+{{- $r := "" }}
+{{- $muet := and (eq .Section "auteur") (in (slice "portrait" "parcours") .Params.nature) }}
+{{- with .Params.nature }}{{ if not $muet }}{{ $r = i18n (printf "nature-%s" .) | default (replace . "-" " " | strings.FirstUpper) }}{{ end }}{{ end }}
+{{- return $r }}

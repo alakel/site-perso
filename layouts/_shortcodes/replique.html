@@ -1,0 +1,2 @@
+{{- /* One line of speech of a podcast transcript: tc (time), qui (speaker), text inside. */ -}}
+{{ partial "media/replique.html" (dict "tc" (.Get "tc") "qui" (.Get "qui") "texte" (.Inner | strings.TrimSpace | .Page.RenderString)) }}

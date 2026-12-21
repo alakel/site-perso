@@ -1,0 +1,16 @@
+{{- /* Background of a page: "light", "dark", or "" for the reader's preference.
+       The home page alternates from part to part; a section keeps, at every depth, the tone its
+       part has there (even ranks of the main menu are dark). A podcast is dark. */ -}}
+{{- $ton := "" }}
+{{- if partial "est-pont.html" . }}
+  {{- $ton = "light" }}
+  {{- $section := .Section }}
+  {{- if not .IsHome }}
+  {{- range $i, $e := site.Menus.main }}{{ with $e.Page }}
+    {{- if and (eq .Section $section) (modBool (add $i 1) 2) }}{{ $ton = "dark" }}{{ end }}
+  {{- end }}{{ end }}
+  {{- end }}
+{{- else if eq (partial "media/type.html" .) "audio" }}
+  {{- $ton = "dark" }}
+{{- end }}
+{{- return $ton }}

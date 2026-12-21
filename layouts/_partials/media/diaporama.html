@@ -1,0 +1,39 @@
+{{- /* Slides: one image per slide among the page resources, and the whole set as a PDF.
+       params.media: images (pattern, for example "diapos/*.webp"), pdf (page resource). */ -}}
+{{- $m := .Params.media }}
+{{- $images := .Resources.Match ($m.images | default "diapos/*") }}
+{{- $total := len $images }}
+<figure class="media" data-media="diaporama">
+  <div class="media-tete media-tete--diapos grille-9">
+    <div class="media-principal">
+      {{- range $i, $r := $images }}
+      <img src="{{ .RelPermalink }}" alt="{{ i18n "diapositive" }} {{ add $i 1 }} : {{ .Title }}" data-diapo="{{ add $i 1 }}"{{ if $i }} loading="lazy"{{ end }}>
+      {{- else }}
+      <div class="media-carton">{{ partial "inline/media-carton.html" . }}</div>
+      {{- end }}
+    </div>
+    {{- with $images }}
+    <ol class="media-liste" aria-label="{{ i18n "diapositives" }}">
+      {{- range $i, $r := . }}
+      <li><button type="button" disabled data-aller-diapo="{{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}><span class="label">{{ printf "%02d" (add $i 1) }}</span><span>{{ .Title }}</span></button></li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </div>
+  <div class="media-barre grille-9 label">
+    <div class="media-gauche" data-commandes hidden>
+      <button type="button" class="fleche" data-diapo-prec aria-label="{{ i18n "diapoPrecedente" }}">←</button>
+      <span data-diapo-compteur>{{ printf "01 / %02d" $total }}</span>
+      <button type="button" class="fleche" data-diapo-suiv aria-label="{{ i18n "diapoSuivante" }}">→</button>
+    </div>
+    {{- with $images }}
+    <div class="media-ligne media-progres" aria-hidden="true" data-progres></div>
+    {{- end }}
+    <div class="media-droite">
+      <button type="button" class="label" data-suivre aria-pressed="true" hidden><span class="point" aria-hidden="true"></span>{{ i18n "suivreTexte" }}</button>
+      {{- with $m.pdf }}{{ with $.Resources.Get . }}
+      <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ i18n "pdfDiaporama" }} <span aria-hidden="true">↗</span><span class="sr">, {{ i18n "nouvelOnglet" }}</span></a>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+</figure>

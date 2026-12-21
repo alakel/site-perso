@@ -1,0 +1,2 @@
+<span class="partie-tete"><span class="folio">{{ printf "%02d" .folio }}</span><span class="point" aria-hidden="true"></span></span>
+<span class="partie-texte"><span class="partie-titre">{{ partial "lecture/insecables.html" .titre }}</span>{{ with .accroche }}<span class="legende">{{ partial "lecture/insecables.html" . }}</span>{{ end }}</span>

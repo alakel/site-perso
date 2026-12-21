@@ -1,0 +1,66 @@
+/* Design tokens of the "lakel" system (tokens.json), strict monochrome.
+   Dark swaps paper and ink. <html data-theme> is set by the template on deck pages, by the
+   reader's stored choice on reading pages; without it, the system preference applies. */
+
+:root {
+  /* Colour */
+  --paper: #ffffff;
+  --ink: #000000;
+  --slate: #53585e;
+  --mist: #ededed;
+  --rule: #e4e4e4;
+  --folio: #818181;
+
+  /* Light/dark switch: the active word is ink, the other slate. */
+  --mot-clair: var(--ink);
+  --mot-sombre: var(--slate);
+
+  /* Type */
+  --font-display: "Archivo", "Arial Black", "Helvetica Neue", sans-serif;
+  --font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --enonce: clamp(30px, 3.33vw, 64px);
+
+  /* Grid: 12 columns, 40 px gutter, 16 px page margin */
+  --g: 40px;
+  --m: 16px;
+  --entete: 56px;
+  --rail: 72px;
+
+  /* Motion: one curve in, one curve out */
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --in: cubic-bezier(0.7, 0, 0.84, 0);
+  --fond: 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #000000;
+  --ink: #ffffff;
+  --slate: #d8dbe4;
+  --mist: #313439;
+  --rule: #313439;
+  --mot-clair: var(--slate);
+  --mot-sombre: var(--ink);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #000000;
+    --ink: #ffffff;
+    --slate: #d8dbe4;
+    --mist: #313439;
+    --rule: #313439;
+    --mot-clair: var(--slate);
+    --mot-sombre: var(--ink);
+    color-scheme: dark;
+  }
+}
+
+/* Phones and small tablets: tighter gutters. */
+@media (max-width: 900px) {
+  :root {
+    --g: 24px;
+  }
+}

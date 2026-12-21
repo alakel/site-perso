@@ -1,0 +1,110 @@
+baseURL = "https://amar.lakel.net/"
+title = "Amar Lakel"
+defaultContentLanguage = "fr"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+# Le squelette porte seulement les titres. Une page validée pourra définir draft: false.
+[cascade]
+draft = true
+
+[languages.fr]
+label = "Français"
+weight = 1
+
+# French quotation marks; the non-breaking spaces before ; : ! ? are set in lecture/contenu.html.
+# The markup table of a language replaces the common one: keep all these settings in step with
+# [markup] at the end of this file.
+[languages.fr.markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[languages.fr.markup.goldmark.parser.attribute]
+block = true
+
+[languages.fr.markup.goldmark.extensions.typographer]
+leftDoubleQuote = "«&nbsp;"
+rightDoubleQuote = "&nbsp;»"
+
+# Formulas: $$…$$ on their own, \(…\) in a line (layouts/_markup/render-passthrough.html).
+[languages.fr.markup.goldmark.extensions.passthrough]
+enable = true
+
+[languages.fr.markup.goldmark.extensions.passthrough.delimiters]
+block = [["$$", "$$"]]
+inline = [['\(', '\)']]
+
+# HTML of the texts is kept (superscripts): they are trusted repository content, and
+# lecture/contenu.html refuses embedded frames and scripts.
+[languages.fr.markup.goldmark.renderer]
+unsafe = true
+
+# Classes instead of inline colours: code stays monochrome.
+[languages.fr.markup.highlight]
+noClasses = false
+
+[[languages.fr.menus.main]]
+name = "Auteur"
+pageRef = "/auteur"
+weight = 10
+
+[[languages.fr.menus.main]]
+name = "Savoirs"
+pageRef = "/savoirs"
+weight = 20
+
+[[languages.fr.menus.main]]
+name = "Savoir-faire"
+pageRef = "/savoir-faire"
+weight = 30
+
+[[languages.fr.menus.main]]
+name = "Recherches"
+pageRef = "/recherches"
+weight = 40
+
+[[languages.fr.menus.main]]
+name = "Transmission"
+pageRef = "/transmission"
+weight = 50
+
+[languages.en]
+label = "English"
+weight = 2
+
+[[languages.en.menus.main]]
+name = "Author"
+pageRef = "/auteur"
+weight = 10
+
+[[languages.en.menus.main]]
+name = "Research"
+pageRef = "/recherches"
+weight = 40
+
+[params]
+auteur = "Amar Lakel"
+
+# Standalone images render as numbered figures (layouts/_markup/render-image.html).
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+# Block attributes mark the source line of a long quotation: {.source}.
+[markup.goldmark.parser.attribute]
+block = true
+
+# Formulas: $$…$$ on their own, \(…\) in a line (layouts/_markup/render-passthrough.html).
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [["$$", "$$"]]
+inline = [['\(', '\)']]
+
+# HTML of the texts is kept (superscripts): they are trusted repository content, and
+# lecture/contenu.html refuses embedded frames and scripts.
+[markup.goldmark.renderer]
+unsafe = true
+
+# Classes instead of inline colours: code stays monochrome.
+[markup.highlight]
+noClasses = false

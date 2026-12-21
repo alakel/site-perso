@@ -1,0 +1,9 @@
+---
+title: "Entretiens"
+draft: false
+params:
+  axes: [gouvernance-du-numerique]
+  nature: index
+  etat: R
+  verifie: false
+---

@@ -1,0 +1,21 @@
+{{- /* Panel of a page or of a section, as it appears in a deck: form, entries and rail steps.
+       Forms: "colonnes" (sections made of sub-sections), "liste" (lists of pages), "notice" (a page,
+       or a section without pages).
+       Context: dict with page. Returns a dict for pont/panneau.html, with etapes. */ -}}
+{{- $p := .page }}
+{{- /* Inside a research line, repeating its number on every row would say nothing. */}}
+{{- $options := dict "page" $p "sansAxe" (and (eq $p.Section "recherches") (ne $p.Path "/recherches")) }}
+{{- if and $p.IsSection $p.Pages }}
+  {{- $entrees := partial "ordre.html" (dict "page" $p "pages" $p.Pages) }}
+  {{- if and $p.Sections (le (len $entrees) 12) }}
+    {{- $etapes := slice }}{{ range $entrees }}{{ $etapes = $etapes | append (partial "court.html" .) }}{{ end }}
+    {{- $options = merge $options (dict "forme" "colonnes" "entrees" $entrees "etapes" $etapes) }}
+  {{- else }}
+    {{- $options = merge $options (dict "forme" "liste") (partial "pont/liste.html" (dict "page" $p "pages" $entrees)) }}
+  {{- end }}
+{{- else }}
+  {{- $notice := partial "lecture/notice-donnees.html" $p }}
+  {{- $etapes := slice }}{{ range $notice }}{{ $etapes = $etapes | append .terme }}{{ end }}
+  {{- $options = merge $options (dict "forme" "notice" "notice" $notice "etapes" $etapes) }}
+{{- end }}
+{{- return $options }}

@@ -1,0 +1,20 @@
+{{- /* Children of a page, in the order of its column of children: the main menu for the home page,
+       the sub-sections and pages of a section (order of pont/liste.html: plan order, then by year
+       for dated productions), nothing for a reading page.
+       Context: a page. Returns a slice of dict page, groupe (heading before the entry, or "" when it
+       continues the group of the previous one; empty everywhere when each entry is its own group).
+       Called through partialCached with the path and the language as variants. */ -}}
+{{- $r := slice }}
+{{- if .IsHome }}
+  {{- range site.Menus.main }}{{ with .Page }}{{ $r = $r | append (dict "page" . "groupe" "") }}{{ end }}{{ end }}
+{{- else if .IsSection }}
+  {{- $l := partial "pont/liste.html" (dict "page" . "pages" (partial "ordre.html" (dict "page" . "pages" .Pages))) }}
+  {{- $groupes := lt (len $l.etapes) (len $l.lignes) }}
+  {{- $vu := -1 }}
+  {{- range $l.lignes }}
+    {{- $g := "" }}
+    {{- if and $groupes (ne .etape $vu) }}{{ $g = index $l.etapes .etape }}{{ $vu = .etape }}{{ end }}
+    {{- $r = $r | append (dict "page" .page "groupe" $g) }}
+  {{- end }}
+{{- end }}
+{{- return $r }}

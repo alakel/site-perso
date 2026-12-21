@@ -1,0 +1,41 @@
+{{ define "corps" }}
+  {{- /* Home deck: one part per main-menu section, in menu order. Copy comes from
+         data/accueil/<language>.yaml; without it, titles and descriptions are enough. */}}
+  {{- $d := index (hugo.Data.accueil | default dict) site.Language.Lang | default dict }}
+  {{- $pages := slice }}
+  {{- $noms := slice }}
+  {{- $programme := -1 }}
+  {{- range site.Menus.main }}{{ $nom := .Name }}{{ with .Page }}
+    {{- if eq .Section "recherches" }}{{ $programme = len $pages }}{{ end }}
+    {{- $pages = $pages | append . }}
+    {{- $noms = $noms | append $nom }}
+  {{- end }}{{ end }}
+
+  {{- if $pages }}
+  {{- $cellules := slice }}
+  {{- $groupes := slice }}
+  <main id="contenu" class="scene grille" data-pont data-alterne>
+    <div class="scene-contenu">
+      {{- range $i, $p := $pages }}
+      {{- $nom := index $noms $i }}
+      {{- $info := index ($d.parties | default dict) $p.Section | default dict }}
+      {{- $cellules = $cellules | append (dict "folio" (add $i 1) "titre" $nom "accroche" $info.accroche "url" $p.RelPermalink "partie" $i "courante" (eq $i 0) "etat" "true") }}
+      {{- $groupe := dict }}
+      {{- if and (eq $p.Section "auteur") $d.portrait }}
+      {{ partial "pont/portrait.html" (dict "p" $d.portrait "rang" $i "programme" $programme) }}
+      {{- $groupe = dict "etapes" $d.portrait.rail }}
+      {{- with site.GetPage "/auteur/cv" }}{{ $groupe = merge $groupe (dict "lien" (dict "libelle" $d.portrait.cv "url" .RelPermalink)) }}{{ end }}
+      {{- else }}
+      {{- $groupe = partial "pont/options.html" (dict "page" $p) }}
+      {{ partial "pont/panneau.html" (merge $groupe (dict "rang" $i "niveau" (cond (eq $i 0) 1 2) "surtitre" ($info.surtitre | default $nom) "titre" ($info.titre | default $nom) "texte" $info.texte "lien" (dict "libelle" (i18n "ouvrirRubrique") "url" $p.RelPermalink))) }}
+      {{- end }}
+      {{- $groupes = $groupes | append $groupe }}
+      {{- end }}
+    </div>
+    {{ partial "pont/parties.html" (dict "cellules" $cellules "nom" (i18n "navParties")) }}
+  </main>
+  {{ partial "pont/rail.html" (dict "folio" 1 "nom" (index $noms 0) "groupes" $groupes) }}
+  {{- else }}
+  <main id="contenu"><h1>{{ .Title }}</h1>{{ partial "lecture/contenu.html" . }}</main>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,5 @@
+{{- /* File size in the page language: "320 Ko", "1,4 Mo". */ -}}
+{{- $mo := div (float .) 1048576 }}
+{{- $poids := printf "%s\u00a0%s" (lang.FormatNumber 0 (math.Max 1 (div (float .) 1024))) (i18n "ko") }}
+{{- if ge $mo 1.0 }}{{ $poids = printf "%s\u00a0%s" (lang.FormatNumber 1 $mo) (i18n "mo") }}{{ end }}
+{{- return $poids }}

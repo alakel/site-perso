@@ -1,0 +1,8 @@
+{{- /* One line of speech of a podcast transcript. Context: dict with tc (time), qui (speaker) and
+       texte (HTML), from the shortcode or from a "[00:00] **Nom** : texte" line. */ -}}
+<div class="replique"{{ with .tc }} data-replique="{{ partial "media/secondes.html" . }}"{{ end }}>
+  {{- with .tc }}
+  <button type="button" class="replique-temps label" data-tc="{{ partial "media/secondes.html" . }}">{{ . }}</button>
+  {{- end }}
+  <div class="replique-texte"><p class="label">{{ .qui }}</p><p>{{ .texte }}</p></div>
+</div>

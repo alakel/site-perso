@@ -1,0 +1,297 @@
+# Interface labels.
+evitement = "Skip to content"
+navPrincipale = "Main navigation"
+navParties = "Parts of the home page"
+navRubrique = "Parts of the section"
+filAriane = "Breadcrumb"
+chemin = "Path"
+niveauSuperieur = "Up one level"
+memeNiveau = "At the same level"
+dansRubrique = "In this section"
+voletsPortrait = "Parts of the portrait"
+vue = "View"
+accueil = "Home"
+clair = "Light"
+sombre = "Dark"
+inverser = "Light / dark: invert the background"
+precedent = "Previous"
+suivant = "Next"
+etapePrecedente = "Previous step"
+etapeSuivante = "Next step"
+sousMenus = "Steps of the current part"
+presentation = "Overview"
+rubrique = "Section"
+ouvrirRubrique = "Open section"
+aucuneEntree = "No page yet."
+memeRubrique = "In the same section"
+page = "Page"
+section = "Section"
+chapitre = "Chapter"
+tableau = "Table"
+sommaire = "Contents"
+texteAVenir = "Text to come."
+auteur = "Author"
+publie = "Published"
+lecture = "Reading"
+depot = "Repository"
+doi = "DOI"
+documents = "Documents"
+lire = "Read"
+telecharger = "Download"
+nouvelOnglet = "opens in a new tab"
+versionAuteur = "Author version"
+versionEditeur = "Publisher version"
+ko = "KB"
+mo = "MB"
+lireMedia = "Play"
+pause = "Pause"
+video = "Video"
+ecouter = "Listen"
+duree = "Length"
+pleinEcran = "Full screen"
+position = "Position in the episode"
+chapitres = "Chapters"
+vitesse = "Speed"
+diapositive = "Slide"
+diapositives = "Slides"
+diapoPrecedente = "Previous slide"
+diapoSuivante = "Next slide"
+suivreTexte = "Follow the text"
+pdfDiaporama = "Slides as PDF"
+
+# Teaching components (shortcodes etapes, verification, quiz, graphique).
+faitesLePoint = "Take stock"
+quizJuste = "Right."
+quizFaux = "No."
+voirDonnees = "Show the data"
+graphiqueSource = "Source"
+
+[minutes]
+one = "{{ .Count }} minute"
+other = "{{ .Count }} minutes"
+
+[axe]
+one = "Axis"
+other = "Axes"
+
+[entrees]
+one = "{{ .Count }} entry"
+other = "{{ .Count }} entries"
+
+[modules]
+other = "Modules"
+[fiches]
+other = "Notes"
+[fiche]
+other = "Record"
+[texte]
+other = "Text"
+[podcast]
+other = "Podcast"
+[diaporama]
+other = "Slides"
+[sansDate]
+other = "Undated"
+[type]
+other = "Type"
+[date]
+other = "Date"
+[annee]
+other = "Year"
+[enseigne]
+other = "Taught in"
+[reperes]
+other = "Landmarks"
+[productions]
+other = "Outputs"
+[chronologie]
+other = "Timeline"
+[methodesEnseignees]
+other = "Methods taught"
+[bloc-nourrit]
+other = "What feeds it"
+[bloc-outille]
+other = "What equips it"
+[bloc-produit]
+other = "What it produces"
+[bloc-transmet]
+other = "What passes it on"
+[rechercher]
+other = "Search"
+[rechercheLegende]
+other = "In the titles of every page."
+[rechercheChamp]
+other = "Title, author, concept"
+[rechercheSansScript]
+other = "Search needs JavaScript. Every part remains available from the menu."
+[rechercheRien]
+other = "No page matches."
+[toutLeSite]
+other = "Whole site"
+[tousLesAxes]
+other = "All lines"
+[erreur404]
+other = "This page does not exist"
+[erreur404Texte]
+other = "It may have moved. The menu leads to every other page."
+[retourAccueil]
+other = "Back to the home page"
+[groupe-ouvrage]
+other = "Books"
+[groupe-publication]
+other = "Publications"
+[groupe-communication]
+other = "Talks"
+[groupe-logiciel]
+other = "Software"
+[groupe-donnees]
+other = "Datasets"
+[groupe-carte]
+other = "Maps"
+[groupe-projet]
+other = "Projects"
+[nature-portrait]
+other = "Portrait"
+[nature-parcours]
+other = "Career"
+[nature-cv]
+other = "Curriculum vitae"
+[nature-auteur]
+other = "Author"
+[nature-notion]
+other = "Notion"
+[nature-lecture]
+other = "Reading note"
+[nature-epistemologie]
+other = "Epistemology"
+[nature-famille]
+other = "Module family"
+[nature-module]
+other = "Module"
+[nature-seance]
+other = "Session"
+[nature-fiche-methode]
+other = "Method note"
+[nature-fiche-technologie]
+other = "Technology note"
+[nature-fiche-outil]
+other = "Tool note"
+[nature-axe]
+other = "Line of research"
+[nature-publication]
+other = "Publication"
+[nature-ouvrage]
+other = "Book"
+[nature-communication]
+other = "Talk"
+[nature-projet]
+other = "Project"
+[nature-logiciel]
+other = "Software"
+[nature-donnees]
+other = "Data"
+[nature-carte]
+other = "Map"
+[nature-concept]
+other = "Concept"
+[nature-note]
+other = "Research note"
+[nature-bibliographie]
+other = "Bibliography"
+[nature-entretien]
+other = "Interview"
+[nature-cours]
+other = "Course"
+[nature-conference]
+other = "Public talk"
+[nature-presse]
+other = "Press"
+[nature-media]
+other = "Media"
+[nature-tribune]
+other = "Opinion piece"
+[nature-index]
+other = "Section"
+[citer]
+other = "Cite in APA 7"
+[transcription]
+other = "Transcript"
+[sousTitres]
+other = "Captions"
+[fluxRss]
+other = "RSS feed"
+[invite]
+other = "Guest"
+[avecInvite]
+other = "with {{ . }}"
+[cadre]
+other = "Setting"
+[transcriptionRelue]
+other = "Reviewed transcript"
+[pagesDocument]
+other = "{{ .Count }} p."
+[sansDateApa]
+other = "n.d."
+[dateApa]
+other = "2006, January 2"
+[document-diaporama]
+other = "Slides"
+[document-version-auteur]
+other = "Author version"
+[document-version-editeur]
+other = "Publisher version"
+[document-transcription]
+other = "Transcript"
+[document-donnees]
+other = "Code and data"
+[nombreDiapositives]
+one = "{{ .Count }} slide"
+other = "{{ .Count }} slides"
+[references]
+other = "References"
+[depuis]
+other = "From {{ .tc }}."
+[diapositivesPlage]
+other = "Slides {{ .debut }} to {{ .fin }}"
+[sansAnnee]
+other = "n.d."
+[dans]
+other = "In"
+[directeur]
+one = "Ed."
+other = "Eds."
+[edition]
+other = "{{ .n }} ed."
+[volume]
+other = "Vol."
+[version]
+other = "Version"
+[genre-thesis]
+other = "Thesis"
+[genre-speech]
+other = "Paper presentation"
+[genre-software]
+other = "Computer software"
+[genre-dataset]
+other = "Data set"
+[genre-motion_picture]
+other = "Video"
+
+# Levels of study, as named in the French system
+
+[niveau-L3]
+other = "Third-year undergraduate"
+
+[niveau-M1]
+other = "Master’s, first year"
+
+[niveau-M2]
+other = "Master’s, second year"
+
+[niveau-M]
+other = "Master’s"
+
+[niveau-ED]
+other = "Doctoral school"
+[rechercheEchec]
+other = "The index could not be loaded. Reload the page."

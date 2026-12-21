@@ -1,0 +1,17 @@
+{{- /* Column of parts of a deck: the five sections on the home page, the children of a section
+       elsewhere, with a heading before each group (years, initials) when there is one.
+       Context: dict with cellules (slice of dicts for cellule.html, optional groupe), nom (accessible
+       name) and nav (optional value of data-nav). */ -}}
+<nav class="parties{{ if gt (len .cellules) 5 }} parties--dense{{ end }}" aria-label="{{ .nom }}"{{ with .nav }} data-nav="{{ . }}"{{ end }}>
+  <span class="filet-v" aria-hidden="true"></span>
+  <div class="parties-liste" data-parties>
+    {{- range .cellules }}
+    {{- with .groupe }}
+    <p class="parties-groupe label">{{ . }}</p>
+    {{- end }}
+    {{ partial "cellule.html" . }}
+    {{- else }}
+    <p class="parties-vide legende">{{ i18n "aucuneEntree" }}</p>
+    {{- end }}
+  </div>
+</nav>

@@ -1,0 +1,8 @@
+{{- /* A "take stock" box. Inner: Markdown, usually a task list ("- [ ] ..."), whose boxes the reader
+       can tick (nothing is stored). Param: titre (default from i18n). No script. */ -}}
+{{- $corps := .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") -}}
+{{- $corps = replace $corps ` disabled=""` "" -}}
+<aside class="verification">
+  <p class="composant-titre">{{ .Get "titre" | default (i18n "faitesLePoint") }}</p>
+  {{ $corps | safeHTML }}
+</aside>

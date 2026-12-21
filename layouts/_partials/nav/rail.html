@@ -1,0 +1,37 @@
+{{- /* Rail of every page but the home page: the parent on the left, the siblings on the track with the
+       locomotive above the page itself, its rank and the arrows to the previous and next sibling.
+       Every part is a link and the page of four steps that holds the current one is shown by the
+       style sheet (--page): the rail needs no script. site.js only centres the strip on phones.
+       Context: the dict of nav/contexte.html, with page. */ -}}
+{{- $p := .page }}
+{{- $n := len .freres }}
+{{- $k := sub .rang 1 }}
+{{- $cols := math.Max 1 (math.Min 4 $n) }}
+<footer class="rail rail--freres" data-rail>
+  <div class="rail-ligne grille">
+    <p class="rail-nom" data-nav="parent">
+      {{- with .parent }}
+      <a href="{{ .RelPermalink }}" rel="up" title="{{ i18n "niveauSuperieur" }} : {{ cond .IsHome (i18n "accueil") .LinkTitle }}">
+        {{- if .IsHome }}<span class="folio" aria-hidden="true">↑</span><span class="label">{{ i18n "accueil" }}</span>
+        {{- else }}<span class="folio">{{ printf "%02d" (partial "nav/rang.html" .) }}</span><span class="label">{{ partial "court.html" . }}</span>{{ end }}</a>
+      {{- end }}
+    </p>
+    <nav class="rail-piste" aria-label="{{ i18n "memeNiveau" }}" data-nav="freres" data-rail-piste data-rang="{{ $k }}" style="--cols: {{ $cols }}; --pos: {{ mod $k $cols }}; --page: {{ div $k $cols }}">
+      <div class="rail-voie" aria-hidden="true"><span class="rail-loco"></span></div>
+      <div class="rail-groupe est-actif" data-rail-freres>
+        {{- range .freres }}
+        <a class="rail-cran label" href="{{ .RelPermalink }}" title="{{ .LinkTitle }}"{{ if .Eq $p }} aria-current="page"{{ end }}><span>{{ partial "court.html" . }}</span></a>
+        {{- end }}
+      </div>
+    </nav>
+    <div class="rail-outils">
+      <span class="rail-compteur label" data-nav="rang">{{ printf "%02d / %02d" .rang $n }}</span>
+      {{- if gt $k 0 }}{{ with index .freres (sub $k 1) }}
+      <a class="fleche" href="{{ .RelPermalink }}" data-nav="precedent" aria-label="{{ i18n "precedent" }} : {{ .LinkTitle }}">←</a>
+      {{- end }}{{ end }}
+      {{- if lt (add $k 1) $n }}{{ with index .freres (add $k 1) }}
+      <a class="fleche" href="{{ .RelPermalink }}" data-nav="suivant" aria-label="{{ i18n "suivant" }} : {{ .LinkTitle }}">→</a>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,23 @@
+{{- /* Chapters of a media: level-2 headings that carry {tc="…"} in the source, or {diapo="…"} for
+       slides. Returns a slice of dict titre with tc and secondes, or with debut and fin (slides). */ -}}
+{{- $diaporama := eq (partial "media/type.html" .) "diaporama" }}
+{{- $attribut := cond $diaporama "diapo" "tc" }}
+{{- $chapitres := slice }}
+{{- range findRESubmatch (printf `(?m)^##[ \t]+(.+?)[ \t]*\{[^}\n]*%s="([0-9:]+)"[^}\n]*\}` $attribut) .RawContent }}
+  {{- $c := dict "titre" (index . 1 | markdownify | plainify | htmlUnescape) }}
+  {{- if $diaporama }}{{ $c = merge $c (dict "debut" (int (strings.TrimLeft "0" (index . 2)))) }}
+  {{- else }}{{ $c = merge $c (dict "tc" (index . 2) "secondes" (partial "media/secondes.html" (index . 2))) }}{{ end }}
+  {{- $chapitres = $chapitres | append $c }}
+{{- end }}
+{{- if $diaporama }}
+  {{- /* A chapter runs to the slide before the next one, the last to the end of the set. */}}
+  {{- $total := len (.Resources.Match (.Params.media.images | default "diapos/*")) }}
+  {{- $bornes := slice }}
+  {{- range $i, $c := $chapitres }}
+    {{- $fin := $total }}
+    {{- with index $chapitres (add $i 1) }}{{ $fin = sub .debut 1 }}{{ end }}
+    {{- $bornes = $bornes | append (merge $c (dict "fin" (int (math.Max $fin $c.debut)))) }}
+  {{- end }}
+  {{- $chapitres = $bornes }}
+{{- end }}
+{{- return $chapitres }}

@@ -1,0 +1,33 @@
+{{- /* Numbered sections of a text, with the headings below each. render-heading.html decides what a
+       section is: only the headings it numbered are kept, with the line it gives to their cell.
+       Returns a slice of dict id, titre, accroche, sous (slice of dict id, titre). */ -}}
+{{- $accroches := dict }}
+{{- range findRESubmatch `(?s)<div class="tete-section"([^>]*)>.*?<h2 id="([^"]*)"` .Content }}
+  {{- $accroche := "" }}
+  {{- range findRESubmatch `data-accroche="([^"]*)"` (index . 1) }}{{ $accroche = index . 1 | htmlUnescape }}{{ end }}
+  {{- $accroches = merge $accroches (dict (index . 2 | htmlUnescape) $accroche) }}
+{{- end }}
+{{- $niveau2 := slice }}
+{{- range .Fragments.Headings }}
+  {{- if eq .Level 2 }}{{ $niveau2 = $niveau2 | append . }}
+  {{- else }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $niveau2 = $niveau2 | append . }}{{ end }}{{ end }}{{ end }}
+{{- end }}
+{{- $sections := slice }}
+{{- range $niveau2 }}{{ if isset $accroches .ID }}
+  {{- $sections = $sections | append (dict "id" .ID "titre" (partial "lecture/titre-section.html" .) "accroche" (index $accroches .ID) "sous" (partial "lecture/sous-titres.html" .Headings)) }}
+{{- end }}{{ end }}
+{{- return $sections }}
+
+{{- define "_partials/lecture/titre-section.html" }}
+  {{- return (partial "lecture/insecables.html" (replaceRE `\s*\[@[^\]]+\]` "" (.Title | plainify | htmlUnescape))) }}
+{{- end }}
+
+{{- /* Every heading under a section, in the order of the text: a fourth level is shown as a third. */ -}}
+{{- define "_partials/lecture/sous-titres.html" }}
+  {{- $sous := slice }}
+  {{- range . }}
+    {{- if .ID }}{{ $sous = $sous | append (dict "id" .ID "titre" (partial "lecture/titre-section.html" .)) }}{{ end }}
+    {{- range partial "lecture/sous-titres.html" .Headings }}{{ $sous = $sous | append . }}{{ end }}
+  {{- end }}
+  {{- return $sous }}
+{{- end }}

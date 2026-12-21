@@ -1,0 +1,83 @@
+{{- /* Text of a page once Goldmark is done: speech lines of a podcast, citation keys with their
+       reference list, French spacing. Context: the page. Returns HTML, empty without a text. */ -}}
+{{- /* A "<" never opens a text run: tags, code and text runs can be told apart by their first sign. */}}
+{{- $jetons := `(?s)<pre.*?</pre>|<code.*?</code>|<!--.*?-->|<[^>]+>|[^<]+` }}
+{{- $cle := `\[@([^\],]+)(?:,\s*([^\]]+))?\]` }}
+{{- $h := string .Content }}
+{{- range findRE `(?i)<(?:iframe|script|object|embed)\b` $h 1 }}{{ errorf "%s: %s is not allowed in a text" $.File.Path . }}{{ end }}
+
+{{- if eq (partial "media/type.html" .) "audio" }}
+  {{- /* Lines written without a blank line between them share one paragraph. */}}
+  {{- $h = replaceRE `\n(\[[0-9:]+\] <strong>)` "</p>\n<p>$1" $h }}
+  {{- range findRESubmatch `(?s)<p>\[([0-9:]+)\] <strong>(.+?)</strong>[\s\x{A0}\x{202F}]*:[\s\x{A0}]*(.*?)</p>` $h }}
+    {{- $replique := partial "media/replique.html" (dict "tc" (index . 1) "qui" (index . 2 | plainify | htmlUnescape) "texte" (index . 3 | safeHTML)) }}
+    {{- $h = replace $h (index . 0) (string $replique) 1 }}
+  {{- end }}
+{{- end }}
+
+{{- $refs := dict }}
+{{- if in $h "[@" }}
+  {{- /* A key alone on the last line of a quotation is its source line. */}}
+  {{- range findRE `(?s)<blockquote.*?</blockquote>` $h }}
+    {{- $citation := replaceRE `(?:<br ?/?>)?\n(\[@[^\]]+\])</p>` "</p>\n<p>$1</p>" . }}
+    {{- $citation = replaceRE `<p>(\[@[^\]]+\])</p>` `<p class="source">$1</p>` $citation }}
+    {{- $h = replace $h . $citation 1 }}
+  {{- end }}
+  {{- $cles := slice }}
+  {{- range findRE $jetons $h }}{{ if not (strings.HasPrefix . "<") }}
+    {{- range findRESubmatch $cle . }}{{ $cles = $cles | append (index . 1) }}{{ end }}
+  {{- end }}{{ end }}
+  {{- $refs = partial "lecture/references.html" (dict "page" . "cles" (uniq $cles)) }}
+  {{- /* The list closes the text, before the notes; a heading left empty by the author receives it. */}}
+  {{- $liste := $refs.liste }}
+  {{- if in $h `<div class="tete-appareil">` }}
+    {{- with findRESubmatch `(?s)(<div class="tete-appareil">[^\n]*</div>)\s*(?:<div class="(?:footnotes|tete-)|$)` $h 1 }}
+      {{- $titre := index . 0 1 }}
+      {{- $h = replace $h $titre (printf "%s\n%s" $titre $liste) 1 }}
+    {{- else }}
+      {{- $liste = "" }}
+    {{- end }}
+  {{- else if $liste }}
+    {{- $bloc := printf "<div class=\"tete-appareil\"><h2 id=\"references\">%s</h2></div>\n%s\n" (i18n "references") $liste }}
+    {{- if in $h `<div class="footnotes"` }}
+      {{- $h = replace $h `<div class="footnotes"` (printf `%s<div class="footnotes"` $bloc) 1 }}
+    {{- else }}
+      {{- $h = printf "%s\n%s" $h $bloc }}
+    {{- end }}
+  {{- end }}
+  {{- $refs = merge $refs (dict "liste" $liste) }}
+{{- end }}
+
+{{- $sortie := slice }}
+{{- $precedent := "" }}
+{{- range findRE $jetons $h }}
+  {{- $jeton := . }}
+  {{- if not (strings.HasPrefix . "<") }}
+    {{- range findRESubmatch $cle . }}
+      {{- $appel := index ($refs.appels | default dict) (index . 1) }}
+      {{- if $appel }}
+        {{- /* Without a generated list there is no target to link to. */}}
+        {{- if $refs.liste }}{{ $appel = printf `<a href="#ref-%s">%s</a>` (index . 1) $appel }}{{ end }}
+        {{- with index . 2 }}{{ $appel = printf "%s, %s" $appel (replaceRE `^(pp?\.)\s+` "$1\u00a0" .) }}{{ end }}
+        {{- if ne $precedent `<p class="source">` }}{{ $appel = printf "(%s)" $appel }}{{ end }}
+        {{- $jeton = replace $jeton (index . 0) $appel 1 }}
+      {{- end }}
+    {{- end }}
+    {{- /* One work per pair of brackets, locator without formatting: anything else would show raw. */}}
+    {{- range findRE `\[(?:-?@|(?:voir|cf\.?|see)\s[^\[\]@]*@)[^\]]*` $jeton }}{{ errorf "%s: citation not understood: %q" $.File.Path . }}{{ end }}
+    {{- $jeton = partial "lecture/insecables.html" $jeton }}
+  {{- end }}
+  {{- $sortie = $sortie | append $jeton }}
+  {{- $precedent = . }}
+{{- end }}
+{{- return (delimit $sortie "" | safeHTML) }}
+
+{{- /* Non-breaking spaces of French double signs. Context: a run of text, without tags. */ -}}
+{{- define "_partials/lecture/insecables.html" }}
+  {{- $t := . }}
+  {{- if eq site.Language.Lang "fr" }}
+    {{- $t = replaceRE `\s+([;:!?»]|&raquo;)` "\u00a0$1" $t }}
+    {{- $t = replaceRE `(«|&laquo;)\s+` "$1\u00a0" $t }}
+  {{- end }}
+  {{- return $t }}
+{{- end }}

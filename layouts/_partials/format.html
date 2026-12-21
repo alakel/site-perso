@@ -1,0 +1,12 @@
+{{- /* What the reader will find: number of entries (of outputs for a research
+       line), medium at the head, text, or a record only. */ -}}
+{{- $r := i18n "fiche" }}
+{{- if partial "est-axe.html" . }}
+  {{- range where (partial "pont/axe.html" .) "section" "recherches" }}{{ $r = i18n "entrees" .total }}{{ end }}
+{{- else if and .IsSection .Pages }}{{ $r = i18n "entrees" (len .Pages) }}
+{{- else }}
+  {{- $type := partial "media/type.html" . }}
+  {{- if $type }}{{ $r = i18n (cond (eq $type "audio") "podcast" $type) }}
+  {{- else if .RawContent }}{{ $r = i18n "texte" }}{{ end }}
+{{- end }}
+{{- return $r }}

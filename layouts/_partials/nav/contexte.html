@@ -1,0 +1,21 @@
+{{- /* Place of a page in the tree, the one computation behind every navigation zone:
+       - chemin: the ancestors from level 1 down to the parent, the home page and the page itself
+         left out (empty on level 1);
+       - parent: the parent page (the home page for level 1, nil for the home page);
+       - enfants: the children (nav/enfants.html);
+       - freres: the children of the parent, the page included; rang: its rank among them, from 1.
+       Context: a page. Returns a dict. */ -}}
+{{- $p := . }}
+{{- $lang := site.Language.Lang }}
+{{- $chemin := slice }}
+{{- range .Ancestors.Reverse }}{{ if not .IsHome }}{{ $chemin = $chemin | append . }}{{ end }}{{ end }}
+{{- $enfants := partialCached "nav/enfants.html" . .Path $lang }}
+{{- $freres := slice }}
+{{- $rang := 0 }}
+{{- with .Parent }}
+  {{- range $i, $e := partialCached "nav/enfants.html" . .Path $lang }}
+    {{- $freres = $freres | append .page }}
+    {{- if .page.Eq $p }}{{ $rang = add $i 1 }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return (dict "chemin" $chemin "parent" .Parent "enfants" $enfants "freres" $freres "rang" $rang) }}
