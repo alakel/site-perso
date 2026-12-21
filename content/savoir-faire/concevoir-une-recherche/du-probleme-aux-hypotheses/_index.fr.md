@@ -1,5 +1,5 @@
 ---
-title: "Transformer une question en hypothèses vérifiables"
+title: "Transformer une question en hypothèses testables"
 draft: false
 params:
   nature: module

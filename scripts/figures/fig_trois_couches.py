@@ -6,14 +6,15 @@ Connaissant les m premiers facteurs, la part de prédictions justes vaut 1/2 + a
 où rho_m est la corrélation entre le prédicteur partiel et la variable latente (calcul exact).
 
 Poids (choix d'illustration) : 0,3^(k-1) pour la loi, k^-0,85 pour la statistique,
-k^-0,6 pour l'interprétation ; plafonds 93 %, 81 % et 85 %.
+k^-0,6 pour l'interprétation ; plafonds 93 %, 81 % et 75 %
+(le plafond baisse d'une couche à l'autre, comme l'incertitude croît).
 Repère : premier m couvrant 90 % de l'écart entre le hasard (50 %) et le plafond.
 
 Surajustement : régime statistique tronqué à 1 000 facteurs, 300 cas d'apprentissage,
 10 000 cas nouveaux, moindres carrés (norme minimale quand p >= n), 20 tirages, graine 20261221.
 
 Usage : python3 scripts/figures/fig_trois_couches.py  (écrit static/img/fig-trois-couches-facteurs.png)
-Résultats attendus : repères 2, 10 et 452 facteurs ; 20 facteurs -> 77 % de cas nouveaux,
+Résultats attendus : repères 2, 10 et 261 facteurs ; 20 facteurs -> 77 % de cas nouveaux,
 450 facteurs -> 100 % des cas connus et 60 % des cas nouveaux.
 """
 from pathlib import Path
@@ -27,7 +28,7 @@ SEED, K = 20261221, 5000
 k = np.arange(1, K + 1)
 REGIMES = [("Loi", 0.3 ** (k - 1), 0.93, "#1f3b73", "-"),
            ("Statistique", k ** -0.85, 0.81, "#b85c00", "--"),
-           ("Interprétation", k ** -0.6, 0.85, "#5a7d2a", ":")]
+           ("Interprétation", k ** -0.6, 0.75, "#5a7d2a", ":")]
 
 
 def courbe(w, plafond):
