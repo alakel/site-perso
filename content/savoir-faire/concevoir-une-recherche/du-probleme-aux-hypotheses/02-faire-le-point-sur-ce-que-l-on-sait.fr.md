@@ -3,11 +3,13 @@ title: "Faire le point sur ce que l’on sait déjà : sources fiables et état 
 draft: false
 params:
   nature: seance
-  etat: P
-  verifie: true
+  etat: V
+  verifie: false
 ---
 
 Tapez « effets des réseaux sociaux sur les jeunes » dans un moteur de recherche : vous obtiendrez en une seconde des millions de résultats. Articles de presse, billets de blog, rapports ministériels, études de cabinets, thèses, opinions de personnalités, vidéos. Certains de ces documents reposent sur des années de travail méthodique ; d’autres sur une impression. Tous se présentent avec la même assurance. Comment trier cette masse, et que faire de ce que l’on retient ? Dans une première partie, nous proposerons de décrire une source selon trois critères explicites. Nous reviendrons ensuite sur la manière de chercher, de lire et de noter. Enfin, nous montrerons comment organiser ce que l’on a retenu en un état de l’art qui serve l’étude, avant d’en marquer les limites.
+
+![Ligne des douze moments d’une étude, le moment 2 en noir.](b02-vous-etes-ici.svg "Vous êtes ici : lire l’état de l’art, moment 2 de la carte d’une étude.")
 
 ## Ce que vous saurez faire
 
@@ -70,9 +72,13 @@ La troisième échelle juge la source par rapport à votre étude, non dans l’
 
 On obtient pour chaque source un **profil** de trois notes, que l’on ne résume pas par un total. Additionner des notes de rang, qui disent un ordre et non une quantité, n’a guère de sens (Stevens, 1946) ; et les trois dimensions ne se compensent pas. Un article rigoureux mais hors sujet (3, 3, 0) totaliserait 6, davantage qu’un témoignage très pertinent (1, 1, 3), alors qu’il n’a rien à faire dans l’état de l’art. On raisonne donc par seuils. Une pertinence nulle exclut la source. Une méthode notée 0 ou 1 ne fonde aucune conclusion, même si la source peut nourrir la pré-enquête ou suggérer une hypothèse. Un rapport d’expert de méthode partielle, mais exactement sur votre question (2, 2, 3), mérite de figurer dans l’état de l’art, avec la mention de ses limites.
 
+![Trois sources notées de 0 à 3 sur trois échelles, légitimité, méthode, pertinence : l’article rigoureux hors sujet (3, 3, 0) est exclu ; le rapport d’expert ciblé (2, 2, 3) est retenu avec ses limites ; le témoignage très pertinent (1, 1, 3) ne sert qu’à la pré-enquête.](b02-un-profil-pas-un-total.svg "Un profil, pas un total : les trois notes ne se compensent pas, on raisonne par seuils.")
+
 La grille aide contre deux biais opposés, sans les supprimer. Le premier consiste à ne retenir que ce qui confirme ce que l’on pense déjà : c’est le biais de confirmation, dont la psychologie a montré la ténacité (Nickerson, 1998). Juger chaque source sur des critères annoncés à l’avance rend le tri plus transparent, sans neutraliser ce biais : le choix même des catégories engage des jugements. Faire noter les mêmes sources par deux personnes, puis comparer, rend le tri plus sûr. Le second consiste à accorder la même autorité à tout ce qui est publié. Un chiffre repris dans dix articles de presse qui citent tous la même étude n’a pas plus de valeur que cette étude, puisque ces reprises ne sont pas dix observations indépendantes.
 
 Il faut d’ailleurs toujours remonter à cette étude, et pour cela distinguer trois choses. La **source primaire** est l’étude originale, qui a recueilli les données et produit le résultat. La **source secondaire**, revue de littérature ou méta-analyse, synthétise méthodiquement des études primaires ; une bonne méta-analyse pèse souvent plus qu’une étude isolée. La **reprise de seconde main**, enfin, rapporte un résultat sans le produire ni le synthétiser : article de presse, billet, citation indirecte. Les chiffres se déforment souvent d’une reprise à l’autre ; on ne cite que ce que l’on a lu. Si l’original est vraiment introuvable, la norme APA prévoit une citation indirecte (« Dupont, 2010, cité dans Martin, 2018 »), qui signale au lecteur que l’on n’a pas contrôlé soi-même la source. Le statut d’un document dépend enfin de la question : un article de presse est une source primaire pour qui étudie le traitement médiatique d’un sujet, une reprise de seconde main pour qui cherche le résultat d’enquête qu’il rapporte.
+
+![Une étude originale, source primaire, alimente une méta-analyse, source secondaire, avec d’autres études primaires ; dix reprises de seconde main pointent toutes vers la même étude.](b02-dix-reprises-une-etude.svg "Primaire, secondaire, seconde main : dix reprises d’une même étude ne font qu’une observation.")
 
 ### Lire la méthode d’une étude
 
@@ -106,6 +112,8 @@ On procède **du plus général au plus spécifique**. C’est une stratégie d�
 
 Une requête se construit. On combine les termes par des **opérateurs booléens** : ET (AND) pour exiger deux notions, OU (OR) pour accepter des synonymes, SAUF (NOT) pour exclure un terme. On met entre guillemets une expression exacte, et l’on tronque un mot pour en couvrir les variantes : `inform*` retrouve information, informer, informationnel. Une requête sur notre exemple pourrait s’écrire `(jeunes OR adolescents) AND (TikTok OR "réseaux sociaux") AND (information OR actualité)`. Certaines bases proposent enfin un **vocabulaire contrôlé**, ou thésaurus, qui indexe les documents par des termes normalisés : chercher dans ce vocabulaire retrouve des textes qui n’emploient pas vos mots.
 
+![Trois paires de cercles : ET retient l’intersection (jeunes AND TikTok) ; OU retient la réunion (jeunes OR adolescents) ; SAUF retient le premier cercle privé du second (TikTok NOT Facebook).](b02-operateurs-booleens.svg "Les opérateurs booléens : chacun découpe autrement l’ensemble des documents.")
+
 Deux habitudes rendent ce travail traçable. La première est de tenir un **journal de recherche** : quelles requêtes, telles qu’exécutées dans chaque base, à quelle date, avec quels filtres, combien de résultats, lesquels retenus et pourquoi. Pour une revue systématique, la déclaration PRISMA 2020 fixe la manière d’en rendre compte, jusqu’au diagramme qui suit les références de la recherche initiale à la sélection finale (Page et al., 2021). La seconde est d’utiliser un logiciel de gestion bibliographique, comme Zotero, qui conserve les références, les fichiers et les notes, et produit les bibliographies dans la norme voulue. Le module « Revue de littérature en SHS », en préparation, montrera comment pousser cette démarche jusqu’à une revue systématique.
 
 Une précaution s’impose pourtant. Le moteur de recherche n’est pas une fenêtre neutre sur la littérature : il classe, il hiérarchise, il rend visible ce que ses algorithmes jugent pertinent. Lorsque nous avons constitué un corpus à partir des résultats de Google, nous avons dû constater que son algorithme, tout comme son index, restait inaccessible au chercheur (Lakel & Le Deuff, 2017). Ce que nous voyons du web est d’abord ce que le moteur nous en montre. Varier les bases, c’est aussi varier les points de vue sur un même savoir.
@@ -114,9 +122,13 @@ Une précaution s’impose pourtant. Le moteur de recherche n’est pas une fen�
 
 Une recherche documentaire produit vite plus de textes qu’on ne peut en lire en entier. On lit donc en **trois passes**, selon une méthode que Srinivasan Keshav (2007) a popularisée. La première, de quelques minutes, porte sur le titre, le résumé, les intertitres et la conclusion : elle permet un premier tri. Ce tri doit rester large : un résumé ambigu ne suffit pas à écarter un texte, que l’on garde alors pour la passe suivante. Il s’agit d’un conseil de pratique, non d’une procédure validée. La deuxième porte sur l’introduction et la méthode : elle permet de le noter sur les trois échelles. La troisième, la lecture complète, est réservée aux textes qui seront au cœur de l’état de l’art.
 
+![Cinq étapes d’un tri : 420 références identifiées dans quatre bases ; 312 après dédoublonnage ; 74 textes après la première passe ; 31 après la deuxième ; 15 textes au cœur de l’état de l’art après la lecture complète, 16 autres gardés en appui.](b02-flux-de-tri.svg "Le tri des sources sur un exemple fictif, dans la forme du diagramme PRISMA 2020 (Page et al., 2021) : un état de l’art dit comment il a choisi ses textes.")
+
 Pour chaque texte retenu, on rédige une **fiche de lecture** courte : la référence complète ; la question posée ; la méthode (population, échantillon, données, analyse) ; les principaux résultats ; les concepts et leurs définitions ; les notes sur les trois échelles ; ce que l’on en retient pour sa propre étude. Une fiche bien faite évite de relire le texte au moment d’écrire.
 
 Quand les fiches s’accumulent, on les rassemble dans une **matrice de synthèse**, que Jane Webster et Richard Watson (2002) recommandent d’organiser par concepts plutôt que par auteurs : un tableau dont les lignes sont les sources et les colonnes les facteurs ou les questions de l’étude. Dans chaque case, on consigne ce que la source dit du facteur : le sens de la relation et son ampleur quand elle est mesurée, ou le mécanisme décrit pour une étude qualitative ; le type d’étude ; la population ; les limites. On distingue un résultat nul d’une absence de résultat : une case vide dit seulement que la source ne traite pas le facteur. Il faut surtout résister à la tentation de compter les signes. Trois études qui trouvent une relation contre une qui n’en trouve pas ne font pas une preuve : ce décompte traite de la même manière une petite étude exploratoire et une enquête de grande ampleur, et il ignore la taille des effets (Borenstein et al., 2009). La matrice fait apparaître les facteurs sur lesquels les études convergent, ceux sur lesquels elles divergent, et ceux que les sources retenues n’abordent pas. Elle prépare directement la synthèse des résultats et le repérage des controverses.
+
+![Matrice de cinq sources sur quatre facteurs, âge, diplôme, ancienneté, usage du numérique : des cases marquées plus, moins ou zéro, une case qui décrit un mécanisme, et des cases grises pour les facteurs non traités.](b02-matrice-de-synthese.svg "La matrice de synthèse, sur un exemple fictif : un 0 est un résultat nul, une case vide une absence de résultat, et l’on ne compte pas les signes.")
 
 Elle a une limite qu’il faut connaître : elle ne voit que ce qui a été publié. Or les résultats nuls sont moins souvent publiés que les résultats significatifs ; ils restent, selon l’image de Robert Rosenthal (1979), dans les tiroirs des chercheurs. Une littérature où toutes les études convergent peut refléter ce **biais de publication** autant que la réalité.
 

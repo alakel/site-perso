@@ -3,8 +3,8 @@ title: "Choisir sa manière d’observer pour éclairer une décision"
 draft: false
 params:
   nature: seance
-  etat: P
-  verifie: true
+  etat: V
+  verifie: false
 ---
 
 Une mairie hésite à remplacer son magazine papier par une application. Une marque se demande si sa nouvelle campagne a changé l’image qu’en ont les étudiants. Une association veut savoir pourquoi ses bénévoles la quittent au bout d’un an. Ces trois questions appellent trois manières d’observer : une photographie de la situation, une comparaison avant et après, une compréhension en profondeur. Choisir la mauvaise, c’est produire des chiffres exacts qui ne répondent pas à la question. Comment choisir, avant toute collecte, la manière d’observer qui correspond à la décision à éclairer ? Dans une première partie, nous partirons de ce qu’une décision demande de connaître. Nous montrerons ensuite comment chaque intention, décrire, expliquer, comparer, suivre dans le temps, appelle un ou plusieurs plans d’observation, l’explication étant moins un plan qu’une visée qui s’appuie sur les autres. Enfin, nous reviendrons sur l’opposition entre approches ouvertes et fermées, avant de proposer une règle de choix en cinq questions.
@@ -57,7 +57,11 @@ Le plan **quasi expérimental** renonce au tirage au sort. Sa forme la plus cour
 
 L’étude **cas-témoins** procède à l’envers. On sélectionne des individus parce qu’ils présentent la caractéristique étudiée (les cas) ou parce qu’ils ne la présentent pas (les témoins), et l’on cherche en quoi ils se distinguent. Par exemple, on compare des bénévoles qui ont quitté l’association dans l’année à des bénévoles restés, pour repérer ce qui les sépare. En épidémiologie, d’où il vient, il sert surtout à étudier des phénomènes rares, et suppose que l’on sache quelles expositions passées rechercher. Dans les études de communication, on l’emploie aussi de façon plus exploratoire, quand on ne sait pas encore ce qui sépare les deux groupes. Comme on a fixé soi-même la proportion de cas et de témoins, il ne permet pas d’estimer la fréquence du phénomène, seulement la force d’une association, que l’on mesure par un rapport de cotes. Il ne doit pas être confondu avec l’essai randomisé : dans une étude cas-témoins, personne ne reçoit d’intervention, on observe des différences qui existent déjà. Deux biais le guettent. Les témoins doivent venir de la même population que les cas, faute de quoi on compare des mondes différents. Et l’on reconstruit le passé à partir des souvenirs : les bénévoles partis peuvent relire leur expérience à la lumière de leur départ, c’est le biais de mémorisation.
 
+![Une flèche du temps : l’étude de cohorte part de l’exposition et suit les personnes vers l’issue ; l’étude cas-témoins part de l’issue et remonte vers l’exposition, par les souvenirs et les archives.](a04-sens-du-temps.svg "Le sens du temps : l’étude cas-témoins remonte de l’issue vers l’exposition, d’où ses biais propres.")
+
 Ces comparaisons portent sur des groupes formés de personnes différentes. Elles sont souvent menées sur des **groupes indépendants**, mais pas toujours : dans une étude cas-témoins **appariée**, on associe à chaque cas un ou plusieurs témoins de même âge ou de même ancienneté, et l’on forme ainsi des paires de personnes différentes ; les essais par paires et les quasi-expériences par appariement procèdent de même. Les données appariées, qu’elles viennent de personnes associées deux à deux ou des mêmes personnes mesurées deux fois, appellent d’autres tests statistiques que les groupes indépendants.
+
+![Cinq plans en notation de Campbell et Stanley : transversal, avant-après, série temporelle interrompue, quasi expérimental, expérimental ; O note une observation, X l’action étudiée, R le tirage au sort des groupes ; à droite, ce que chaque plan permet de dire.](a04-notation-des-plans.svg "La notation des plans, d’après Campbell et Stanley (1966) : un plan se lit à ce que l’on observe, sur qui, et quand.")
 
 ## Suivre dans le temps : longitudinal, tendance, cohorte, panel
 
@@ -71,7 +75,11 @@ L’**étude de cohorte** suit une population définie par un événement commun
 
 L’**étude de panel** interroge les mêmes individus à chaque vague. C’est le plan le plus riche, puisqu’il permet de suivre les trajectoires individuelles, et le plus fragile. La **perte d’individus** d’une vague à l’autre, que l’on nomme attrition, peut fausser les résultats si ceux qui partent diffèrent de ceux qui restent. Et la répétition elle-même peut modifier certaines réponses : à force d’être interrogés, des participants perdent leur spontanéité ou apprennent à répondre. L’ampleur et le sens de cet effet varient selon le sujet et le protocole ; il peut être nul, ou rendre les réponses plus informées. C’est le **conditionnement de panel** : l’instrument d’observation finit par transformer ce qu’il observe. On prendra garde enfin au double sens du mot en communication : les instituts d’études appellent aussi panel un réservoir de volontaires dans lequel ils tirent des échantillons pour des enquêtes ponctuelles, qui ne suivent personne dans le temps.
 
+![Trois rangées de trois vagues : l’étude de tendance tire un nouvel échantillon à chaque vague ; l’étude de cohorte, un nouvel échantillon de la même cohorte ; le panel suit les mêmes individus, reliés d’une vague à l’autre, dont certains se perdent.](a04-tendance-cohorte-panel.svg "Tendance, cohorte, panel : suivre une population n’est pas suivre des individus.")
+
 Ces plans sont seuls à pouvoir aborder une difficulté que l’étude transversale laisse entière. Si les 18-25 ans lisent moins la newsletter, est-ce parce qu’ils sont jeunes et liront davantage en vieillissant (un effet d’âge), parce qu’ils appartiennent à une génération qui gardera ses habitudes (un effet de génération), ou parce que l’époque tout entière s’en détourne (un effet de période) ? Une photographie unique ne permet pas de trancher ; il faut comparer des générations à âge égal, à plusieurs dates (Chauvel, 1998). Encore cette comparaison ne suffit-elle pas d’elle-même : l’année de l’enquête est égale à l’année de naissance augmentée de l’âge, si bien qu’à âge égal, l’effet de génération et l’effet de période restent mêlés. On ne sépare les trois effets qu’au prix d’hypothèses supplémentaires, sur la forme de l’un d’eux ou à l’aide de variables qui mesurent directement le contexte de l’époque (Mason et al., 1973). Paradoxalement, la question la plus simple sur les jeunes est l’une des plus difficiles à résoudre.
+
+![Diagramme de Lexis : l’année de l’enquête en abscisse, l’âge en ordonnée, les générations en diagonales. Deux barres marquent les 18-25 ans en 2010, nés de 1985 à 1992, et les 18-25 ans en 2025, nés de 2000 à 2007.](a04-diagramme-de-lexis.svg "Le diagramme de Lexis : à âge égal, on change à la fois de génération et de période.")
 
 Le tableau suivant résume les plans présentés.
 
@@ -107,6 +115,8 @@ Le choix entre ouvert et fermé dépend d’abord de la question. **Plus elle po
 
 Les deux approches se combinent souvent dans une même étude ; on parle alors de **méthodes mixtes**, dont John Creswell et Vicki Plano Clark (2018) distinguent trois plans de base. Dans le plan exploratoire, des entretiens ouverts préparent le questionnaire : ils font apparaître le vocabulaire des personnes et l’éventail des réponses possibles. Dans le plan explicatif, des entretiens menés après l’enquête statistique permettent de comprendre un résultat inattendu en le soumettant aux personnes concernées. Dans le plan convergent, les deux sortes de données sont recueillies en même temps et confrontées. Entre les deux existent de nombreuses formes intermédiaires, comme l’entretien semi-directif ou la question ouverte ajoutée à un questionnaire fermé. L’ouvert prépare le fermé ; le fermé, à son tour, rouvre des questions que seul l’ouvert peut traiter. Les modules à venir sur l’entretien et sur le codage des réponses libres prolongeront cette partie.
 
+![Trois plans en boîtes et flèches : exploratoire, l’ouvert prépare le questionnaire fermé ; explicatif, l’ouvert éclaire un résultat inattendu du fermé ; convergent, deux recueils menés en même temps puis confrontés.](a04-methodes-mixtes.svg "Les trois plans de base des méthodes mixtes, d’après Creswell et Plano Clark (2018).")
+
 ## Choisir son plan en cinq questions
 
 Avant toute collecte, cinq questions suffisent à orienter le choix.
@@ -116,6 +126,8 @@ Avant toute collecte, cinq questions suffisent à orienter le choix.
 3. **Cherche-t-on à décrire, comparer, expliquer ou suivre ?** L’intention désigne la famille de plans.
 4. **Peut-on intervenir ?** Si l’on peut attribuer une action au hasard, comme dans un test A/B, le plan expérimental est le plus probant. Sinon, on se rabat sur la quasi-expérience ou sur la comparaison de groupes existants.
 5. **De combien de temps et de quel accès dispose-t-on ?** Un panel exige des mois et des personnes disponibles à chaque vague ; une étude transversale peut être conduite en quelques semaines.
+
+![Arbre de décision en cinq questions : quelle décision éclairer ; que cherche-t-on et que sait-on ; quelle intention ; peut-on intervenir ; de combien de temps dispose-t-on. Chaque réponse oriente vers une famille de plans.](a04-cinq-questions.svg "Choisir son plan en cinq questions : la question précède l’instrument.")
 
 Revenons aux trois situations du début. La mairie qui hésite à abandonner son magazine papier a besoin d’abord d’une description : qui le lit, quels usages numériques ont déjà les habitants, ce qu’ils font d’applications comparables, avec une approche fermée si les usages sont connus. Demander qui utiliserait une application qui n’existe pas encore mesure une intention, et l’intention prédit mal l’usage réel (Sheeran, 2002) ; un test de prototype auprès de quelques habitants en dira davantage. La marque qui veut connaître l’effet de sa campagne a besoin d’une mesure prise avant la campagne, puis d’une mesure après, idéalement complétées par un groupe non exposé. Si la campagne est déjà passée sans mesure préalable, l’avant-après est impossible : il reste à comparer des étudiants exposés et non exposés, ou à retrouver des mesures antérieures, comme un baromètre d’image. L’évaluation se prépare avant la décision. L’association qui perd ses bénévoles a besoin de comprendre avant de mesurer : des entretiens avec des bénévoles partis et des bénévoles restés, dans une logique cas-témoins, puis éventuellement un questionnaire. Trois décisions, trois plans : la question précède toujours l’instrument.
 

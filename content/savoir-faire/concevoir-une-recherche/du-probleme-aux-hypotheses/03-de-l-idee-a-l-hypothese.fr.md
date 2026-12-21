@@ -3,11 +3,13 @@ title: "Rendre une idée mesurable et en tirer des hypothèses testables"
 draft: false
 params:
   nature: seance
-  etat: P
-  verifie: true
+  etat: V
+  verifie: false
 ---
 
 « Les jeunes sont moins engagés. » La phrase revient dans de nombreuses demandes d’étude. Elle semble claire ; elle ne l’est pas. Engagés envers quoi : une cause, une marque, une institution ? Comment le voir : à ce qu’ils déclarent, à ce qu’ils font, à ce qu’ils publient ? Moins que qui, et depuis quand ? Tant que l’on n’a pas répondu à ces questions, l’idée ne peut être ni corroborée ni réfutée. Comment fait-on d’une impression une hypothèse que les données pourront mettre à l’épreuve ? Dans une première partie, nous montrerons comment une question générale se décompose en questions de recherche, et ce qu’est une hypothèse. Nous descendrons ensuite du concept à l’indicateur, puis à la donnée, en suivant la démarche de Paul Lazarsfeld. Enfin, nous écrirons une hypothèse complète, prête à être testée, avant de revenir sur la phrase de départ.
+
+![Ligne des douze moments d’une étude, les moments 4 et 5 en noir.](b03-vous-etes-ici.svg "Vous êtes ici : définir les hypothèses et constituer l’ensemble des variables, moments 4 et 5 de la carte d’une étude.")
 
 ## Ce que vous saurez faire
 
@@ -56,6 +58,8 @@ La relation qu’énonce une hypothèse peut prendre plusieurs formes, qu’il f
 
 Préciser la forme de la relation, c’est savoir à l’avance quel résultat on attend et quel outil d’analyse permettra de le mettre à l’épreuve.
 
+![Six petits schémas : nuage croissant, nuage décroissant, nuage en cloche, deux barres de hauteurs différentes, deux droites de pentes différentes selon l’ancienneté d’arrivée, et un schéma où l’ancienneté de résidence agit sur le suivi de l’information par la participation associative.](b03-formes-de-la-relation.svg "Six formes de relation, sur les exemples de la séance : chacune appelle une analyse différente. Schémas sans données.")
+
 Une hypothèse est toujours **provisoire**. Elle peut être modifiée tant que l’on conçoit l’étude ; une fois les données recueillies, la modifier pour l’ajuster aux résultats, puis la présenter comme si on l’avait posée d’avance, est une faute, que Norbert Kerr (1998) a nommée *HARKing* (formuler des hypothèses après avoir vu les résultats). Ce que les données suggèrent de nouveau devient une hypothèse à tester sur d’autres données, et on le présente comme tel. L’étude peut aussi réfuter l’hypothèse. Pour autant, une hypothèse réfutée n’est pas un échec : constater que l’âge ne joue pas de manière notable, une fois pris en compte l’ancienneté de résidence, est un résultat aussi utile que l’inverse, et il évite à la mairie de cibler ses efforts sur le mauvais public. Encore faut-il que l’étude ait eu les moyens de détecter un effet qui compterait : un résultat non significatif sur un petit échantillon ne prouve pas l’absence d’effet. En recherche, se tromper de façon contrôlable vaut mieux qu’avoir raison sans preuve.
 
 ## Trois niveaux : le concept, l’indicateur, la donnée
@@ -80,6 +84,8 @@ Prenons un problème que rencontre un établissement scolaire : repérer les é
 
 On lit ce tableau de gauche à droite pour concevoir l’étude, et de droite à gauche pour l’analyser. Les données brutes sont recueillies (chaque note, chaque absence, chaque incident) ; elles sont combinées en indicateurs par des opérations simples (une moyenne, un comptage) ; les indicateurs, réunis, forment un **indice** de risque qui permet de repérer les élèves exposés. Une précaution s’impose : ces dimensions ne sont pas des manifestations d’un décrochage déjà advenu, ce sont des signaux qui le précèdent. Elles composent le risque plutôt qu’elles ne le reflètent ; Kenneth Bollen et Richard Lennox (1991) ont montré que ces deux manières de mesurer, formative et réflexive, n’obéissent pas aux mêmes règles. Un tel repérage ne vaut pas diagnostic : il faut définir le critère du décrochage, justifier les seuils de l’indice et contrôler, sur les élèves des années passées, qu’il repère bien ceux qui ont effectivement décroché. Le module « Préparer un jeu de données propre avec un tableur », en préparation, montrera comment ces opérations se font concrètement.
 
+![Arbre de gauche à droite : le risque de décrochage scolaire se décompose en trois dimensions, difficultés scolaires, absentéisme, troubles du comportement ; puis en indicateurs, moyennes en mathématiques et en français, demi-journées d’absence, incidents entre élèves et avec l’autorité ; puis en données brutes.](b03-du-concept-aux-donnees.svg "Du concept aux données : on descend pour concevoir l’étude, on remonte pour l’analyser.")
+
 ### La démarche de Lazarsfeld
 
 Le sociologue Paul Lazarsfeld (1958/1965, p. 28) a décrit ce passage des concepts aux mesures en quatre opérations, qui restent une référence ; Luc Van Campenhoudt, Jacques Marquet et Raymond Quivy (2017) en font le cœur de la construction du modèle d’analyse.
@@ -99,6 +105,8 @@ La définition des notions est au centre de l’étude, car c’est elle qui per
 
 Chaque indicateur devient, dans les données, une ou plusieurs **variables** : une caractéristique qui prend des valeurs différentes selon les individus. Une question à choix multiples, ou une batterie d’items, donne ainsi plusieurs variables. Sa nature dépend de la manière dont on l’observe, et l’on distingue quatre niveaux de mesure (Stevens, 1946). Une variable **nominale** classe les individus dans des catégories sans ordre (le canal d’information principal : site, réseaux sociaux, magazine, bouche-à-oreille) ; la variable **binaire**, qui ne prend que deux valeurs (abonné ou non), en est un cas particulier. Une variable **ordinale** classe dans des catégories ordonnées (une tranche d’âge, un niveau de diplôme, un degré d’accord de « pas du tout » à « tout à fait ») ; c’est le cas de la plupart des questions d’opinion. Une variable **quantitative** mesure par un nombre, qui peut être discret (un nombre d’abonnements) ou continu (une durée), et dont les écarts, voire les rapports, ont un sens (le nombre d’années de résidence). Les indices, enfin, sont des variables calculées à partir d’autres variables, comme le score de 0 à 4. Choisir la forme d’un indicateur dès la conception, c’est décider des analyses que l’on pourra faire : on ne calcule pas une moyenne sur des catégories sans ordre, on ne la calcule sur des degrés d’accord qu’en supposant explicitement des écarts égaux entre eux, et l’on ne peut pas retrouver le nombre exact d’années de résidence si l’on a seulement demandé « plus ou moins de cinq ans ». Le module « Organiser ses données pour pouvoir les interroger », en préparation, reviendra sur ces types de données.
 
+![Trois marches : nominale, égal ou différent, le canal d’information, pas de moyenne ; ordinale, plus grand ou plus petit, le degré d’accord, moyenne sous hypothèse ; quantitative, écarts voire rapports, les années de résidence, moyenne possible.](b03-niveaux-de-mesure.svg "Les niveaux de mesure, d’après Stevens (1946) : le niveau d’une variable décide des calculs qu’elle autorise.")
+
 Le même travail vaut pour les corpus numériques. Dans notre étude de l’information de santé sur le web, la notion de prise de position n’était pas observable telle quelle ; nous l’avons rendue mesurable par des variables comme le type de locuteur et le type de plateforme, codées pour chaque page puis croisées entre elles (Lakel, 2019). Le concept ne se mesure pas : il se traduit.
 
 ### Un bon indicateur : fidèle et valide
@@ -110,6 +118,8 @@ Il est **fidèle** s’il donne des résultats stables lorsque la mesure est rep
 Il est **valide** s’il mesure bien ce qu’il est censé mesurer. Le nombre de « likes » est un indicateur peu valide de l’attachement à une marque : on peut « liker » par réflexe, ou pour participer à un concours. On juge la validité de trois manières (Carmines & Zeller, 1979). La validité de **contenu** demande si les indicateurs couvrent bien toutes les dimensions du concept. La validité de **critère** confronte l’indicateur à une mesure extérieure reconnue, quand il en existe une. La validité de **construit**, la plus importante en sciences humaines et sociales, où un tel critère manque presque toujours, vérifie que l’indicateur se comporte comme la théorie le prévoit : qu’il est lié aux concepts auxquels il devrait l’être, et non aux autres (Cronbach & Meehl, 1955). On valide ainsi l’interprétation que l’on fait d’une mesure dans un usage donné, plus qu’un instrument dans l’absolu.
 
 Les deux qualités ne sont pas symétriques. Un indicateur peu fidèle ne peut pas être valide ; mais un indicateur parfaitement fidèle peut ne pas l’être : une balance déréglée qui ajoute toujours cinq kilos donne des résultats très stables, et tous faux. La fidélité est nécessaire, elle n’est pas suffisante. En pratique, le prétest du questionnaire et la discussion avec les personnes interrogées pendant la pré-enquête permettent en outre de repérer les questions mal comprises, sans valider à eux seuls l’instrument.
+
+![Trois cibles : des tirs groupés au centre, fidèle et valide ; des tirs groupés hors du centre, fidèle mais non valide ; des tirs dispersés, ni fidèle ni valide.](b03-fidelite-et-validite.svg "Fidélité et validité : on peut mesurer de façon stable autre chose que ce que l’on vise.")
 
 ## L’hypothèse opérationnalisée
 
@@ -131,6 +141,8 @@ Ce tableau est le pont entre la problématique et la collecte. Chaque indicateur
 ## Vers le test
 
 Une hypothèse opérationnalisée annonce aussi la manière dont elle sera testée. Les statisticiens la mettent face à son contraire, l’**hypothèse nulle**. Pour une hypothèse qui annonce seulement un lien, l’hypothèse nulle est l’absence de relation ; pour une hypothèse orientée comme la nôtre, c’est l’absence de relation ou une relation de sens inverse. L’analyse consistera à se demander si les données s’écartent assez de cette hypothèse nulle pour qu’on puisse la rejeter, avec un risque connu de la rejeter à tort. Ce risque, fixé à l’avance (souvent 5 %), vaut si l’hypothèse nulle et les conditions du modèle sont vraies ; ce n’est pas la probabilité que la conclusion soit fausse. De même, la valeur *p* que donne un test n’est ni la probabilité que l’hypothèse étudiée soit vraie, ni celle que le hasard seul ait produit les données. On dira donc que les résultats étayent ou n’étayent pas l’hypothèse, et l’on présentera l’estimation de l’écart, son incertitude et la puissance du test avec la décision. Un autre risque existe, celui de ne pas la rejeter alors qu’une relation existe : il diminue quand l’échantillon grandit, et c’est pourquoi on dimensionne une étude en fonction de l’effet que l’on veut pouvoir détecter. Rejeter l’hypothèse nulle ne dit pas non plus si l’effet est important : un écart minuscule peut être statistiquement significatif sur un très grand échantillon. On rapporte donc toujours l’ampleur de l’effet à côté du test (Wasserstein & Lazar, 2016). Ce raisonnement sera présenté dans le module « Raisonner face au hasard », en préparation. Il suffit ici de retenir qu’une hypothèse bien écrite rend ce test possible : on sait ce que serait l’absence de relation, et donc ce que serait sa présence.
+
+![Tableau à deux entrées : en colonnes, l’absence ou l’existence d’une relation dans la réalité ; en lignes, le rejet ou non de l’hypothèse nulle. Rejeter à tort est l’erreur de première espèce, dont le risque est fixé à l’avance ; ne pas rejeter à tort est l’erreur de seconde espèce, qui diminue quand l’échantillon grandit.](b03-decider-avec-un-test.svg "Décider avec un test : le test contrôle un risque d’erreur, il ne prouve pas l’hypothèse.")
 
 ## Trois pièges à éviter
 

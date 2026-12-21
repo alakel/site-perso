@@ -1352,6 +1352,17 @@
   }
 }
 
+/* Course figures: black-and-white SVG on a white ground, inverted in dark mode */
+:root[data-theme="dark"] .figure img[src$=".svg"] {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .figure img[src$=".svg"] {
+    filter: invert(1);
+  }
+}
+
 @media print {
   .quiz-retour,
   .quiz-explication {
